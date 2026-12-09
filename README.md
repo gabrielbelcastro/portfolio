@@ -1,6 +1,6 @@
 # Portfolio: Gabriel Belcastro
 
-Voice AI, agents and automation. Self-contained static pages, no build step, vanilla JS, PT/EN toggle.
+Applied AI engineer: agents, automation and voice AI. Self-contained static pages, no build step, vanilla JS, PT/EN toggle.
 
 Design: résumé-first, light and quiet (Geist and Geist Mono, near-white background, ink text, one blue accent #2747E6, dark cards only for the test call and the contact). See `DESIGN.md`.
 
