@@ -1,163 +1,88 @@
 ---
 name: Gabriel Belcastro portfolio
-description: Airport wayfinding for a recruiter. Black signs in signal yellow point to the voice work, the systems and the contact.
+description: A résumé first, a showcase second. In the first screen a recruiter reads who Gabriel is, what he does and that he is available, and can play a real test call.
 colors:
-  concourse-grey: "#E4E6E3"
-  concourse-grey-deep: "#D7DAD6"
-  ticket-paper: "#F4F5F3"
-  sign-black: "#111214"
-  sign-black-raised: "#1D1F23"
-  sign-seam: "#33363C"
-  signal-yellow: "#FFC629"
-  signal-yellow-lit: "#FFD55C"
-  body-graphite: "#2A2D31"
-  caption-slate: "#565B62"
-  rule-grey: "#AEB2AD"
-  on-sign: "#ECEDEE"
-  on-sign-muted: "#A9AEB5"
-  wave-idle: "#6E737B"
+  background: "#FBFBFA"
+  surface: "#FFFFFF"
+  line: "#E3E5E8"
+  line-strong: "#D5D8DD"
+  ink: "#0E1116"
+  text: "#2B3038"
+  muted: "#5B616B"
+  accent: "#2747E6"
+  accent-hover: "#1A33B8"
+  accent-soft: "#8FA3FF"
+  dark: "#0E1116"
+  dark-raised: "#1A1E25"
+  ok-text: "#1F6B3A"
+  ok-surface: "#E8F4EC"
 typography:
   display:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(42px, 6.2vw, 88px)"
-    fontWeight: 800
-    lineHeight: 0.95
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "clamp(44px, 6.4vw, 76px)"
+    fontWeight: 600
+    letterSpacing: "-0.035em"
+    lineHeight: 1.02
   headline:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(38px, 5vw, 64px)"
-    fontWeight: 800
-    lineHeight: 1
-  title:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(28px, 2.8vw, 36px)"
-    fontWeight: 800
-    lineHeight: 1
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "clamp(28px, 3.4vw, 40px)"
+    fontWeight: 600
+    letterSpacing: "-0.03em"
   body:
-    fontFamily: "Barlow, Segoe UI, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.55
-  label:
-    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontFamily: "Geist, system-ui, sans-serif"
     fontSize: "16px"
-    fontWeight: 700
-    letterSpacing: "0.05em"
-rounded:
-  control: "3px"
-  panel: "6px"
-spacing:
-  gutter: "32px"
-  gutter-phone: "16px"
-  section: "112px"
-  section-phone: "80px"
-components:
-  button-sign:
-    backgroundColor: "{colors.signal-yellow}"
-    textColor: "{colors.sign-black}"
-    typography: "{typography.label}"
-    rounded: "{rounded.control}"
-    padding: "9px 16px"
-  button-sign-hover:
-    backgroundColor: "{colors.signal-yellow-lit}"
-  button-line:
-    textColor: "{colors.sign-black}"
-    rounded: "{rounded.control}"
-    padding: "8px 15px"
-  button-line-hover:
-    backgroundColor: "{colors.sign-black}"
-    textColor: "{colors.signal-yellow}"
-  call-sign:
-    backgroundColor: "{colors.sign-black}"
-    textColor: "{colors.on-sign}"
-    rounded: "{rounded.panel}"
-    padding: "32px 36px"
-  tag-measured:
-    backgroundColor: "{colors.signal-yellow}"
-    textColor: "{colors.sign-black}"
-    rounded: "{rounded.control}"
+    lineHeight: 1.6
+  label:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "12px"
+    letterSpacing: "0.06em"
+    textTransform: uppercase
+radius:
+  button: "10px"
+  card: "14px-16px"
+  pill: "999px"
 ---
 
-# Design System: Gabriel Belcastro portfolio
+# Design
 
-## Overview
+Redone in December 2026 with Claude Design. The previous version (airport signage: black
+plates, signal yellow, Barlow Condensed in every heading) read as a warning sign, not as a
+résumé, and opened on the voice demo instead of on the person.
 
-The page is airport wayfinding for one visitor: a recruiter who must find the voice work, the systems and the contact in seconds. Black sign panels set in signal yellow do the directing; everything else sits on a pale concourse grey, flat, ruled and quiet. The world comes from Gabriel's own ground (airline operations and the calls made to them), one step removed from the obvious airline artifacts. Anti-references: the cream editorial page with a terracotta accent this replaced, and the dark developer portfolio with a split hero over equal cards.
+## Principles
 
-## Colors
+1. **Résumé first.** The first screen answers who, what role, available or not, and how to
+   reach him. The test call sits beside that, not in place of it.
+2. **One accent.** Blue `#2747E6` only on the primary button, links in text and small labels.
+   Everything else is ink on near-white.
+3. **Dark only where it means something.** The call card (a real recording) and the contact box
+   are the only dark surfaces, so the eye lands on them.
+4. **Numbers in view.** Commits, projects and results sit in a stats strip under the hero, not
+   inside tables.
+5. **Screens carry the projects.** Each project card leads with a real screenshot; the text is
+   two lines and the stack.
 
-Committed strategy: signal yellow on sign black carries every sign (the band, the call sign, the contact close, the pictogram tiles); the concourse grey is the ground.
+## Page order (index.html)
 
-### Primary
-- **Signal Yellow** (#FFC629): the color of direction. Primary actions, the played part of the waveform, the "measured on real calls" tag, pictograms on black, the whole contact close. Never body text on grey.
-
-### Neutral
-- **Sign Black** (#111214): sign panels, the top band, headings, the route line, ink.
-- **Concourse Grey** (#E4E6E3): page ground. **Concourse Grey Deep** (#D7DAD6): row hover, the agent's lines in the transcript.
-- **Ticket Paper** (#F4F5F3): tables and the transcript box, the only "lifted" surfaces on the ground.
-- **Body Graphite** (#2A2D31): running text. **Caption Slate** (#565B62): captions and secondary lines (5.4:1 on the ground, 4.9:1 on a hovered row).
-- **Rule Grey** (#AEB2AD): hairline rules between directory rows and tag borders.
-- **On Sign** (#ECEDEE) and **On Sign Muted** (#A9AEB5): text on black panels.
-
-### Named Rules
-**The One Signal Rule.** Yellow means "go here" or "proven". It is never decoration and never a second accent's partner. In the content area play is the only yellow action; e-mail is yellow only in the band and the contact close.
-
-## Typography
-
-**Display font:** Barlow Condensed (fallback Arial Narrow)
-**Body font:** Barlow (fallback Segoe UI)
-
-One family in two widths, after highway and airport sign lettering. Condensed carries every sign, heading, label and button; the regular width carries reading.
-
-### Hierarchy
-- **Display** (800, clamp(42px, 6.2vw, 88px), 0.95): the one hero line.
-- **Headline** (800, clamp(38px, 5vw, 64px), 1): section signs, always beside a pictogram tile.
-- **Title** (700–800, 26–36px, 1–1.08): directory entries, route stops, the call title.
-- **Body** (400, 17px / 16px on phones, 1.55): prose, held to about 62–66ch.
-- **Label** (600–700, 16–19px, 0.05em, uppercase): status lines under titles and the tags. Never above a heading.
-
-### Named Rules
-**The No Kicker Rule.** No label sits above a heading; status and kind lines go under the title.
-
-## Layout
-
-Single column at 1200px max with a 32px gutter (16px on phones). Sections open 112px apart (80px on phones). The voice section splits 7:5 (route left, evidence right); directory rows run thumbnail 300px, text, action. Everything collapses to one column under 860–960px; nothing scrolls sideways at 390px.
-
-## Elevation & Depth
-
-Flat by default. Depth is tonal: black signs on grey, paper tables with a 2px ink border. The only shadow is under the hero call sign (`0 24px 48px -24px rgba(17,18,20,.55)`), to lift the demonstration off the ground.
-
-## Shapes
-
-Small, sign-like corners: 3px on controls and tags, 4–6px on panels and frames. Circles only for the play button and the numbered route stops. Rules do the grouping: 4px ink under group heads, 1px rule grey between rows.
+Nav · hero (name, role, pitch, buttons, location) + call card · stats strip · experience
+timeline · project grid + smaller list · voice AI section (steps with real/simulated tags,
+transcript) · how I work (skills in four groups) · contact · footer.
 
 ## Components
 
-### Buttons
-- **Shape:** 3px corners.
-- **Sign (primary):** signal yellow, sign black text, condensed 700, 9px 16px; hover lifts to #FFD55C.
-- **Line (secondary):** 2px ink border on the ground; hover fills black with yellow text.
-- **Dark (on yellow):** black with yellow text, used in the contact close.
+- **Buttons:** 44px high, 10px radius. Primary is accent on white text; ghost is a 1px
+  `line-strong` border. On dark surfaces: light button and outline button with a transparent
+  background.
+- **Labels:** Geist Mono, 12px, uppercase, 0.06em tracking, muted or accent.
+- **Cards and frames:** white surface, 1px `line` border, 14–16px radius, soft shadow only on
+  screenshot frames.
+- **Proof tags:** green `ok-text` on `ok-surface` for what is real; neutral for simulated.
 
-### Navigation
-The top band is the overhead sign: name with a yellow GB tile, directional links separated by seams with down arrows, the language switch, and a yellow e-mail sign (mailto). Active section turns yellow. Under 1000px the links fold away; under 640px a yellow mail tile stays beside the menu button, which opens a black panel.
+## Rules kept from before
 
-### Call sign (signature component)
-A full-width black sign: phone pictogram tile, the call title, a kind line, then the player. The waveform is the real call's loudness in 96 bars (48 on phones); unplayed bars are #6E737B (3.5:1 on the player), played bars turn yellow, the bars rise once on first view, and click, drag or arrow keys seek. The legend names the two voices in text only, because the bars show progress, not speaker. The measured-versus-simulated note sits beside it, inside the first viewport on desktop. On phones the call sign moves directly under the headline.
-
-### Directory rows
-Projects are rows, not cards: thumbnail, title, status line, text, and an action with an arrow (diagonal for external links). Hover tints the row and outlines the thumbnail.
-
-### Route
-The voice steps are a route: a 4px ink line through numbered black stops; the number is the real order of a call.
-
-## Do's and Don'ts
-
-- Do keep every arrow and pictogram as authored SVG at one stroke; don't use Unicode arrows or emoji.
-- Do label proof honestly: yellow tag for measured on real calls, outline tag for simulated.
-- Don't add cards, pills, tag clouds, glass, gradients, kickers or monospace costume. Lists of tools run as one line with slash separators.
-- Don't put yellow text on the grey ground.
-- Don't add a second accent color.
-
-## Assets
-
-Screenshots in `screenshots/` are captures of the real products (sample or empty data); `milesterminal-*.jpg` were taken from the project's own code with no data. `og.jpg` is rendered from HTML in this system. `audio/clara-ligacao-de-teste.mp3` is the public test call from domuspi.com.br.
+- No build step, vanilla JS. PT/EN: elements with `data-pt` hold text only; the script swaps
+  `textContent` and stores `data-en`.
+- The player keeps the real RMS peaks, click/drag/arrow seeking and the ARIA slider.
+- `prefers-reduced-motion` turns transitions off.
+- The subpages (`capturador-azul.html`, `miles-terminal.html`) use the same tokens and link
+  back to `./#projetos`.

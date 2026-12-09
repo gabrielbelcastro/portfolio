@@ -2,7 +2,7 @@
 
 Voice AI, agents and automation. Self-contained static pages, no build step, vanilla JS, PT/EN toggle.
 
-Design: airport-wayfinding signage (sign black, signal yellow, concourse grey; Barlow Condensed and Barlow). See `DESIGN.md`.
+Design: résumé-first, light and quiet (Geist and Geist Mono, near-white background, ink text, one blue accent #2747E6, dark cards only for the test call and the contact). See `DESIGN.md`.
 
 **Live:** https://gabrielbelcastro.labsaero.com/ (canonical). https://portfolio.labsaero.com/ keeps working: it is the GitHub Pages domain in `CNAME`, and the canonical address proxies it.
 
