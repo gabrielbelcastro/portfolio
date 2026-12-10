@@ -227,6 +227,7 @@
   .skills{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 24px; }
   @media(max-width:520px){ .skills{ grid-template-columns:1fr; } }
   .skills div p:last-child{ margin-top:8px; color:var(--ink); }
+  .skills .wide{ grid-column:1 / -1; }
 
   /* CONTACT */
   .contact{ margin-top:104px; }
@@ -298,7 +299,7 @@
       <p class="avail"><i aria-hidden="true"></i><span data-pt="Disponível para vagas remotas e freelance">Open to remote roles and freelance</span></p>
       <h1>Gabriel Belcastro</h1>
       <p class="role" data-pt="Engenheiro de IA aplicada · agentes, automação e IA de voz">Applied AI engineer · agents, automation and voice AI</p>
-      <p class="pitch" data-pt="Construo agentes, automações, painéis e assistentes de voz que fazem o trabalho de verdade numa operação real. Vim da linha de frente: dois anos emitindo passagens num balcão de milhas antes de automatizar o meu próprio trabalho, sozinho, com Claude Code.">I build agents, automations, dashboards and voice assistants that do the actual work in a real operation. I came from the front line: two years issuing flight tickets at a miles desk before I automated my own job, solo, with Claude Code.</p>
+      <p class="pitch" data-pt="Construo agentes, automações, painéis e assistentes de voz que fazem o trabalho de verdade numa operação real. Vim da linha de frente: quase três anos emitindo passagens num balcão de milhas antes de automatizar o meu próprio trabalho, sozinho, com Claude Code.">I build agents, automations, dashboards and voice assistants that do the actual work in a real operation. I came from the front line: almost three years issuing flight tickets at a miles desk before I automated my own job, solo, with Claude Code.</p>
       <div class="cta">
         <a href="mailto:gabrielbelcastro.contatos@gmail.com" class="btn btn-primary"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg><span data-pt="Mandar e-mail">Email me</span></a>
         <a href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn<svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a>
@@ -349,7 +350,7 @@
     <div class="sec-head"><h2 data-pt="Experiência">Experience</h2></div>
     <ol class="timeline">
       <li class="job">
-        <p class="when" data-pt="ago – nov 2026">Aug – Nov 2026</p>
+        <p class="when" data-pt="ago 2026 – hoje">Aug 2026 – present</p>
         <div>
           <h3>Domus <span class="at" data-pt="· Engenheiro de IA e automação (solo)">· AI and automation engineer (solo)</span></h3>
           <p data-pt="O sistema operacional de uma agência de milhas, construído sozinho com Claude Code. O código é privado.">The operating system of a miles agency, built solo with Claude Code. The code is private.</p>
@@ -369,9 +370,9 @@
         </div>
       </li>
       <li class="job">
-        <p class="when" data-pt="~2 anos, até 2026">~2 years, to 2026</p>
+        <p class="when">2023 – 2026</p>
         <div>
-          <h3 data-pt="Balcão de milhas de alto volume · Emissor até sênior">High-volume miles desk · Ticketing agent to senior</h3>
+          <h3 data-pt="Operação de milhas de alto volume · Emissor sênior e treinador de equipe">High-volume miles operation · Senior ticketing agent and team trainer</h3>
           <p data-pt="Cerca de 600 emissões por mês e uns 50 colegas treinados. Ali aprendi onde o tempo se perde: no telefone, no extrato que não fecha, na mesma tela aberta cem vezes. Comecei a automatizar o meu próprio trabalho e cortei pela metade o tempo de cada emissão.">About 600 tickets a month and some 50 colleagues trained. That's where I learned where time gets lost: on the phone, in statements that don't reconcile, in the same screen opened a hundred times. I started automating my own job and cut the time per ticket in half.</p>
         </div>
       </li>
@@ -427,10 +428,14 @@
     </div>
 
     <ul class="more">
-      <li><h4>WhatsApp Milhas</h4><p data-pt="Lê fotos de bilhetes no WhatsApp com IA e monta a planilha.">Reads ticket photos on WhatsApp with AI and builds the spreadsheet.</p></li>
-      <li><h4>Transcrevedor de Documentos</h4><p data-pt="Extrai dados de RG, CNH e passaporte por IA.">Extracts data from IDs, licenses and passports with AI.</p></li>
-      <li><a href="https://viajagencia.com.br" target="_blank" rel="noopener"><h4>Viajá Turismo<svg class="arw ne" width="14" height="14" aria-hidden="true"><use href="#i-ne"/></svg></h4><p data-pt="Site de viagens com cotação pelo WhatsApp.">Travel website with WhatsApp quoting.</p></a></li>
-      <li><h4>Turistaê</h4><p data-pt="Site para uma agência de viagens.">Website for a travel agency.</p></li>
+      <li><span class="mono">Domus</span><h4 data-pt="Leitura de saldo e extrato">Balance and statement reading</h4><p data-pt="Agentes que leem todo dia o saldo e o extrato das contas Azul e Smiles e alimentam o painel.">Agents that read the balance and statement of every Azul and Smiles account each day and feed the dashboard.</p></li>
+      <li><span class="mono">Domus</span><h4 data-pt="Conciliação de emissões">Ticket reconciliation</h4><p data-pt="Cruza cada localizador do extrato com o que foi vendido e marca o que fecha e o que ficou pendente.">Matches every booking code in the statement against what was sold and flags what closes and what is still pending.</p></li>
+      <li><span class="mono">Domus</span><h4 data-pt="Coleta de no-show">No-show collection</h4><p data-pt="Acha os bilhetes que não voaram e monta a fila de taxas de embarque que a Clara liga para pedir de volta.">Finds the tickets that were never flown and builds the queue of boarding fees Clara calls to get back.</p></li>
+      <li><span class="mono">Domus</span><h4 data-pt="Cadastro automático em promoções">Automatic promo enrollment</h4><p data-pt="Vigia as páginas oficiais de promoção e cadastra todas as contas da agência assim que uma promoção sai.">Watches the official promo pages and enrolls every account of the agency as soon as a promotion goes live.</p></li>
+      <li><span class="mono">Labs Aero</span><h4>WhatsApp Milhas</h4><p data-pt="Lê fotos de bilhetes no WhatsApp com IA e monta a planilha.">Reads ticket photos on WhatsApp with AI and builds the spreadsheet.</p></li>
+      <li><span class="mono">Labs Aero</span><h4>Transcrevedor de Documentos</h4><p data-pt="Extrai dados de RG, CNH e passaporte por IA.">Extracts data from IDs, licenses and passports with AI.</p></li>
+      <li><a href="https://viajagencia.com.br" target="_blank" rel="noopener"><span class="mono">Site</span><h4>Viajá Turismo<svg class="arw ne" width="14" height="14" aria-hidden="true"><use href="#i-ne"/></svg></h4><p data-pt="Site de viagens com cotação pelo WhatsApp.">Travel website with WhatsApp quoting.</p></a></li>
+      <li><span class="mono">Site</span><h4>Turistaê</h4><p data-pt="Site para uma agência de viagens.">Website for a travel agency.</p></li>
     </ul>
     <p class="more-note"><span data-pt="Outros bots, sites e ferramentas estão no">Other bots, websites and tools are on</span> <a class="ulink" href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a></p>
   </div>
@@ -517,6 +522,9 @@
         <div><p class="mono" data-pt="Automação">Automation</p><p data-pt="Playwright, Puppeteer, n8n, extensões do Chrome (MV3)">Playwright, Puppeteer, n8n, Chrome extensions (MV3)</p></div>
         <div><p class="mono" data-pt="Backend e dados">Backend and data</p><p>Python, Node.js, PHP 8, PostgreSQL, Supabase, Stripe</p></div>
         <div><p class="mono">Infra</p><p data-pt="Docker, VPS própria, testes automatizados">Docker, own VPS, automated tests</p></div>
+        <div><p class="mono" data-pt="Programas de fidelidade">Loyalty programs</p><p>LATAM Pass, Smiles, TudoAzul, TAP, AAdvantage, Iberia, Qatar Airways</p></div>
+        <div><p class="mono" data-pt="Idiomas">Languages</p><p data-pt="Português nativo, inglês intermediário (leitura técnica e documentação)">Native Portuguese, intermediate English (technical reading and docs)</p></div>
+        <div class="wide"><p class="mono" data-pt="Formação">Education</p><p data-pt="Técnico em Contabilidade, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)">Accounting technician, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)</p></div>
       </div>
     </div>
   </div>
