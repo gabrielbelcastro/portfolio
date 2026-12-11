@@ -8,7 +8,7 @@ Design: résumé-first, light and quiet (Geist and Geist Mono, near-white backgr
 
 ## Pages
 - `index.html`: home. Opens with the voice AI work: a player with a test call by Clara, the Domus voice assistant (`audio/clara-ligacao-de-teste.mp3`, 1:42, fictitious data, simulated agent), how the call center works and the full transcript. Then the Domus ecosystem, the Labs Aero tools, more projects, about and contact.
-- `miles-terminal.html`: case page for Miles Terminal (screenshots with no data, modules, stack). The terminal itself needs an authorized Google login.
+- `miles-terminal.html`: case page for Miles Terminal. Unlinked from the home since 11/12/2026 (the terminal is not available today); the file stays for when it comes back.
 - `capturador-azul.html`: case page for Capturador Azul, the Domus ticketing team's Chrome extension.
 - `og.jpg`: social preview image (1200x630).
 
