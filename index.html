@@ -167,6 +167,9 @@
   .how{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
   .how .l{display:flex;flex-direction:column;gap:10px}
   .how .l p{color:var(--txt-2)}
+  .how-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .how-list li{color:var(--txt-2);padding-left:14px;border-left:2px solid var(--linha);line-height:1.5}
+  .how-list b{color:var(--txt);font-weight:600}
   .stack{display:flex;flex-direction:column;gap:14px}
   .stack div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:baseline}
   .stack span:last-child{color:var(--txt-2)}
@@ -319,19 +322,19 @@
     <h2 class="rot" id="shotsTitle" data-pt="Telas reais, com dados fictícios">Real screens, with fictitious data</h2>
     <div class="shots">
       <a class="card shot" href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener">
-        <img src="screenshots/domus-painel.jpg" alt="Painel Domus em demonstração" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-painel.jpg" alt="Painel Domus em demonstração" loading="lazy" width="1280" height="800" />
         <span class="cap"><b><span data-pt="Painel Domus">Domus dashboard</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
       </a>
       <a class="card shot" href="central-de-atendimento.html">
-        <img src="screenshots/domus-central.jpg" alt="Página da Central de atendimento Domus" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-central.jpg" alt="Página da Central de atendimento Domus" loading="lazy" width="1280" height="800" />
         <span class="cap"><b><span data-pt="Central de atendimento">Call center</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
       </a>
       <a class="card shot" href="https://domuspi.com.br/servicos.html#t-provas" target="_blank" rel="noopener">
-        <img src="screenshots/domus-servicos.jpg" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-servicos.jpg" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" />
         <span class="cap"><b><span data-pt="Serviços da Domus">Domus services</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
       </a>
       <a class="card shot" href="capturador-azul.html">
-        <img src="screenshots/capturador-azul-card.jpg" alt="Capturador Azul, extensão da equipe" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-capturador-azul.jpg" alt="Capturador Azul, extensão da equipe" loading="lazy" width="1280" height="800" />
         <span class="cap"><b>Capturador Azul</b></span>
       </a>
       <a class="card shot" href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener">
@@ -444,13 +447,20 @@
     <span id="about" aria-hidden="true"></span>
     <div class="l">
       <h2 class="h3"><span class="ms" aria-hidden="true">memory</span><span data-pt="Como eu trabalho">How I work</span></h2>
-      <p data-pt="Vim da operação, então sei o que vale automatizar. Construo com Claude Code e testo antes de cada entrega.">I came from operations, so I know what's worth automating. I build with Claude Code and test before every release.</p>
+      <p data-pt="Vim do balcão de emissão de passagens. Hoje construo com IA o que essa operação usa todo dia, do pedido ao relatório.">I came from the airline-ticketing desk. Today I build with AI the tools that operation runs on every day, from order to report.</p>
+      <ul class="how-list">
+        <li><b data-pt="Especificação antes do código.">Spec before code.</b> <span data-pt="Cada tarefa começa pelo que é estar pronto. O agente implementa e repete até passar.">Every task starts with what "done" means. The agent builds and loops until it passes.</span></li>
+        <li><b data-pt="Agentes em paralelo.">Agents in parallel.</b> <span data-pt="Divido o trabalho entre subagentes, cada um no modelo que a tarefa pede: Haiku lê, Sonnet edita, Opus decide.">I split work across subagents, each on the model the task needs: Haiku reads, Sonnet edits, Opus decides.</span></li>
+        <li><b data-pt="Memória e regras.">Memory and rules.</b> <span data-pt="Hooks, skills e uma wiki em Obsidian guardam decisões e erros, para a IA não repetir o mesmo engano.">Hooks, skills and an Obsidian wiki keep decisions and mistakes, so the AI doesn't repeat them.</span></li>
+        <li><b data-pt="Prova antes da entrega.">Proof before release.</b> <span data-pt="Teste automatizado, navegador com Playwright e conferência no ar. Número sem fonte não entra.">Automated tests, Playwright in the browser and a live check. No number ships without a source.</span></li>
+        <li><b data-pt="Segredo fora da IA.">Secrets kept from the AI.</b> <span data-pt="Chaves vão direto ao 1Password, sem passar pelo modelo. Custo de cada agente medido em reais.">Keys go straight to 1Password, never through the model. Each agent's cost is tracked in reais.</span></li>
+      </ul>
     </div>
     <div class="stack">
+      <div><span class="rot" data-pt="Fluxo com IA">AI workflow</span><span data-pt="Claude Code com subagentes, hooks, skills e MCP; graphify; Obsidian">Claude Code with subagents, hooks, skills and MCP; graphify; Obsidian</span></div>
       <div><span class="rot" data-pt="IA e voz">AI and voice</span><span>Claude Code, Claude API, GPT-4.1, ElevenLabs, Millis AI, Whisper</span></div>
       <div><span class="rot" data-pt="Automação">Automation</span><span data-pt="Playwright, n8n, extensões do Chrome">Playwright, n8n, Chrome extensions</span></div>
       <div><span class="rot" data-pt="Backend e dados">Backend and data</span><span>Python, Node.js, PHP, PostgreSQL, Docker</span></div>
-      <div><span class="rot" data-pt="Domínio">Domain</span><span data-pt="LATAM Pass, Smiles, TudoAzul, TAP, AAdvantage">LATAM Pass, Smiles, TudoAzul, TAP, AAdvantage</span></div>
       <div><span class="rot" data-pt="Idiomas">Languages</span><span data-pt="Português nativo, inglês intermediário">Native Portuguese, intermediate English</span></div>
     </div>
   </section>
