@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browser automation behind bot protection · Gabriel Belcastro</title>
+<meta name="description" content="How Gabriel Belcastro built and tests the browser automation that reads a miles agency's own airline accounts every day, on sites with bot protection: real browser, persistent profiles, containers, guardrails and measurement." />
+<link rel="canonical" href="https://gabrielbelcastro.labsaero.com/automacao-de-navegador.html" />
+<meta name="theme-color" content="#0b151b" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b151b'/%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%23c5a059' stroke-width='1.2'/%3E%3Ctext x='16' y='20.5' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%23e9c176' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://gabrielbelcastro.labsaero.com/automacao-de-navegador.html" />
+<meta property="og:title" content="Browser automation behind bot protection · Gabriel Belcastro" />
+<meta property="og:description" content="Daily browser automation on airline sites with bot protection, on the agency's own accounts: how it is built, guarded and tested." />
+<meta property="og:image" content="https://portfolio.labsaero.com/og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
+    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
+    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
+    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
+    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--ouro);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
+  h1,h2,h3,p{margin:0}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
+  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px}
+  .selo{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+  .s-ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+  .s-at{background:color-mix(in srgb,var(--atencao) 12%,transparent);color:var(--atencao)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.2px;text-decoration:none!important;line-height:1.2}
+  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important}
+  .btn-p:hover{background:var(--ouro-forte)}
+  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
+  .btn-s:hover{border-color:var(--txt-3)}
+
+  /* top band */
+  .band{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+  .band-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--txt-2)}
+  .back:hover{color:var(--txt);text-decoration:none}
+  .back svg{transition:transform .2s}
+  .back:hover svg{transform:translateX(-3px)}
+  .brand{display:flex;align-items:center;gap:10px;color:inherit}
+  .brand:hover{text-decoration:none}
+  .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.3px solid var(--ouro-forte);padding:2px;background:var(--fundo)}
+  .brand-name{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ouro);white-space:nowrap}
+  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:1px solid var(--linha);border-radius:999px;padding:5px 12px;color:var(--txt-3);cursor:pointer;font-family:inherit}
+  .lang .on{color:var(--txt)}
+
+  /* hero */
+  .hero{padding:56px 0 0;display:flex;flex-direction:column;gap:16px}
+  .hero .rot{color:var(--ouro)}
+  .hero h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance;max-width:24ch}
+  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:4px 0}
+  .lead{font-size:clamp(16px,1.6vw,18px);color:var(--txt-2);max-width:66ch;text-wrap:pretty}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+  .stat{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+  .stat b{font-size:30px;font-weight:600;line-height:1;color:var(--txt-forte)}
+  .stat span{font-size:12.5px;color:var(--txt-3);line-height:1.45}
+
+  /* sections */
+  .sec{padding-top:64px;display:flex;flex-direction:column;gap:18px}
+  .sec-h{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
+  .sec-h h2{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance}
+  .sec-h p{color:var(--txt-2);max-width:70ch}
+  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .item{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+  .item h3{font-size:15px;font-weight:600;color:var(--txt)}
+  .item p{color:var(--txt-2);font-size:14px;text-wrap:pretty}
+  .item .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro)}
+
+  /* diagram */
+  .diag{padding:22px;display:flex;flex-direction:column;gap:14px}
+  .flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;gap:0}
+  .node{border:1px solid var(--linha);background:var(--sup-2);border-radius:8px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .node .t{font-size:13.5px;font-weight:600;color:var(--txt)}
+  .node .d{font-size:12px;color:var(--txt-3);line-height:1.45}
+  .node.box{border-color:var(--ouro-forte);box-shadow:inset 0 2px 0 var(--ouro-forte)}
+  .node.ext{border-style:dashed}
+  .arr{display:grid;place-items:center;color:var(--ouro-forte)}
+  .arr svg{width:20px;height:20px}
+  .zones{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--txt-3)}
+  .zones i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .zones .z1{border:1px solid var(--ouro-forte);box-shadow:inset 0 2px 0 var(--ouro-forte)}
+  .zones .z2{border:1px solid var(--linha);background:var(--sup-2)}
+  .zones .z3{border:1px dashed var(--linha)}
+  .side-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+
+  /* guardrails */
+  .rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rules li{padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+  .rules svg{flex-shrink:0;margin-top:3px;color:var(--ok)}
+  .rules .bd{display:flex;flex-direction:column;gap:3px}
+  .rules b{font-weight:600;color:var(--txt);font-size:14.5px}
+  .rules span{color:var(--txt-2);font-size:14px}
+
+  /* table */
+  .tb-wrap{overflow:hidden}
+  .tb{width:100%;border-collapse:collapse}
+  .tb th{text-align:left;padding:8px 14px;background:var(--sup-2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3);border-bottom:1px solid var(--linha)}
+  .tb td{padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 35%,transparent);font-size:14px;vertical-align:top;color:var(--txt-2)}
+  .tb tr:last-child td{border-bottom:none}
+  .tb td.v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--txt-forte);font-weight:500;white-space:nowrap}
+  .tb td.w{color:var(--txt-3);font-size:12.5px;white-space:nowrap}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--sup-3);border:1px solid color-mix(in srgb,var(--linha) 60%,transparent);color:var(--txt-2)}
+  .note{font-size:13px;color:var(--txt-3);max-width:76ch}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  footer{margin-top:72px;border-top:1px solid var(--linha);padding:22px 0 30px;font-size:12px;color:var(--txt-3)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media(max-width:900px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g3{grid-template-columns:1fr}
+    .flow{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+    .arr{height:26px}
+    .arr svg{transform:rotate(90deg)}
+    .side-row{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    .band .brand-name{display:none}
+    .hero{padding-top:36px}
+    .sec{padding-top:48px}
+    .g2,.rules{grid-template-columns:1fr}
+    .stat b{font-size:26px}
+    .diag{padding:16px}
+    .tb thead{display:none}
+    .tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 35%,transparent)}
+    .tb tr:last-child{border-bottom:0}
+    .tb td{padding:0;border:0}
+    .tb td.m{grid-column:1 / -1}
+    .tb td.v{grid-column:2;grid-row:1;text-align:right}
+    .tb td.w{grid-column:1;grid-row:1;white-space:normal}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back svg{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav class="band" aria-label="Page">
+  <div class="wrap band-in">
+    <a href="./#projetos" class="back"><svg width="18" height="18" aria-hidden="true"><use href="#i-left"/></svg><span data-pt="Voltar ao portfólio">Back to portfolio</span></a>
+    <a href="./" class="brand" aria-label="Gabriel Belcastro">
+      <img class="avatar" src="foto.jpg" alt="" width="32" height="32" />
+      <span class="brand-name">Gabriel Belcastro</span>
+    </a>
+    <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:16px">
+    <span class="rot" data-pt="Automação de navegador · em produção · projeto Domus">Browser automation · in production · Domus project</span>
+    <h1 data-pt="Automação de navegador em sites com proteção anti-bot">Browser automation on sites with bot protection</h1>
+    <hr />
+    <p class="lead" data-pt="A Domus é uma agência de milhas. Todo dia, agentes que eu construí entram nas contas da própria agência nos sites da Azul e da Smiles e leem saldo e extrato. Esses sites têm proteção anti-bot comercial e não oferecem API para isso. Construí a camada de navegador, o isolamento em container, as travas e os testes que deixam essa leitura rodar sozinha, todo dia, sem forçar a proteção de ninguém.">Domus is a miles agency. Every day, agents I built sign in to the agency's own accounts on the Azul and Smiles websites and read balances and statements. Those sites run commercial bot protection and offer no API for this. I built the browser layer, the container isolation, the guardrails and the tests that let this reading run on its own, every day, without forcing anyone's protection.</p>
+    <div class="stats">
+      <div class="card stat"><b class="num">515</b><span data-pt="logins na Azul em 11 dias, em duas máquinas (5 a 15/11/2026)">Azul sign-ins in 11 days, across two machines (Nov 5–15, 2026)</span></div>
+      <div class="card stat"><b class="num">29/30</b><span data-pt="contas Smiles lidas por dia, no fim de novembro de 2026">Smiles accounts read per day, late November 2026</span></div>
+      <div class="card stat"><b class="num">420</b><span data-pt="logins analisados para entender quando a proteção dispara">logins analyzed to learn when the protection triggers</span></div>
+      <div class="card stat"><b class="num">64</b><span data-pt="arquivos de teste automatizado no repositório da rodada da Azul">automated test files in the Azul runner repository</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" aria-labelledby="t-problem">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:18px">
+    <div class="sec-h">
+      <span class="rot" data-pt="O problema">The problem</span>
+      <h2 id="t-problem" data-pt="Ler, todo dia, contas que só existem atrás de um login">Read, every day, accounts that only exist behind a login</h2>
+    </div>
+    <div class="g3">
+      <div class="card item"><span class="k" data-pt="Sem API">No API</span><h3 data-pt="O dado só existe na página">The data only exists on the page</h3><p data-pt="Saldo, extrato e localizador de cada conta da agência só aparecem no site da companhia, depois do login.">Each agency account's balance, statement and booking codes only show up on the airline's website, after sign-in.</p></div>
+      <div class="card item"><span class="k" data-pt="Anti-bot">Bot protection</span><h3 data-pt="O site desconfia de automação">The site distrusts automation</h3><p data-pt="As duas companhias usam proteção anti-bot comercial. Um navegador automatizado mal montado é barrado no login, às vezes sem mensagem nenhuma.">Both airlines use commercial bot protection. A poorly set-up automated browser gets stopped at sign-in, sometimes with no message at all.</p></div>
+      <div class="card item"><span class="k" data-pt="Risco real">The real risk</span><h3 data-pt="Trancar a conta insistindo">Locking an account by insisting</h3><p data-pt="O pior desfecho não é o site cair: é a automação insistir e travar uma conta da agência. O desenho inteiro parte disso.">The worst outcome isn't the site going down: it's the automation insisting and locking an agency account. The whole design starts from that.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-how">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:18px">
+    <div class="sec-h">
+      <span class="rot" data-pt="Como foi resolvido">How it was solved</span>
+      <h2 id="t-how" data-pt="Camadas pequenas, cada uma com um dono">Small layers, each with one owner</h2>
+      <p data-pt="A lógica roda em container. O navegador é um Chrome real, com perfil próprio, na máquina. Tudo o que acontece deixa rastro num painel.">The logic runs in a container. The browser is a real Chrome, with its own profile, on the machine. Everything that happens leaves a trace on a dashboard.</p>
+    </div>
+    <div class="card diag" role="figure" aria-label="Architecture of the daily run">
+      <div class="flow">
+        <div class="node box"><span class="t" data-pt="Agendador">Scheduler</span><span class="d" data-pt="No container: horários fixos e uma volta por dia, com fim de dia.">In the container: fixed times and one pass a day, with an end of day.</span></div>
+        <div class="arr" aria-hidden="true"><svg><use href="#i-right"/></svg></div>
+        <div class="node box"><span class="t" data-pt="Rodada">Runner</span><span class="d" data-pt="Python e Node. Escolhe a conta, confere as travas, lê e grava.">Python and Node. Picks the account, checks the guardrails, reads and stores.</span></div>
+        <div class="arr" aria-hidden="true"><svg><use href="#i-right"/></svg></div>
+        <div class="node"><span class="t" data-pt="Chrome real">Real Chrome</span><span class="d" data-pt="Na máquina, perfil dedicado, controle só local. Nunca o navegador do dia a dia.">On the host, dedicated profile, local-only control. Never the everyday browser.</span></div>
+        <div class="arr" aria-hidden="true"><svg><use href="#i-right"/></svg></div>
+        <div class="node ext"><span class="t" data-pt="Site da companhia">Airline website</span><span class="d" data-pt="Contas da própria agência. Só leitura.">The agency's own accounts. Read only.</span></div>
+      </div>
+      <div class="side-row">
+        <div class="node"><span class="t" data-pt="Cofre">Vault</span><span class="d" data-pt="A credencial chega na hora do uso e nunca fica no código.">Credentials arrive at use time and never live in the code.</span></div>
+        <div class="node"><span class="t" data-pt="Detector de parede">Wall detector</span><span class="d" data-pt="Classifica a página: normal, bloqueio, login pedido ou erro. Recusa do site aciona o freio.">Classifies the page: normal, block, sign-in required or error. A refusal triggers the brake.</span></div>
+        <div class="node"><span class="t" data-pt="Batimento e painel">Heartbeat and dashboard</span><span class="d" data-pt="Cada login manda sinal ao servidor. Sem sinal de manhã, chega um alarme.">Every sign-in reports to the server. No signal by morning, an alarm goes out.</span></div>
+      </div>
+      <div class="zones">
+        <span><i class="z1" aria-hidden="true"></i><span data-pt="dentro do container">inside the container</span></span>
+        <span><i class="z2" aria-hidden="true"></i><span data-pt="na máquina ou no servidor">on the host or the server</span></span>
+        <span><i class="z3" aria-hidden="true"></i><span data-pt="fora do nosso controle">outside our control</span></span>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card item"><span class="k" data-pt="Uma camada de navegador">One browser layer</span><h3 data-pt="Três modos, uma interface">Three modes, one interface</h3><p data-pt="Um kit próprio em Node, sobre Playwright, que todo script usa para obter um navegador: descartável para teste, persistente para conta logada, ou conectado a um Chrome que já está aberto. O script declara o modo; o kit não decide o que fazer na página.">An in-house Node kit on top of Playwright that every script uses to get a browser: disposable for tests, persistent for signed-in accounts, or attached to a Chrome that is already open. The script declares the mode; the kit never decides what to do on the page.</p></div>
+      <div class="card item"><span class="k" data-pt="Perfis persistentes">Persistent profiles</span><h3 data-pt="Um perfil por trabalho, logado uma vez por uma pessoa">One profile per job, signed in once by a person</h3><p data-pt="Cada trabalho tem a sua pasta de perfil, que guarda a sessão entre rodadas. O primeiro login de cada perfil é feito à mão por uma pessoa, e o perfil nunca é o navegador do dia a dia de ninguém.">Each job has its own profile folder that keeps the session between runs. Each profile's first sign-in is done by hand by a person, and a profile is never anyone's everyday browser.</p></div>
+      <div class="card item"><span class="k" data-pt="Coerência, não disfarce">Consistency, not disguise</span><h3 data-pt="Menos remendo, não mais">Fewer patches, not more</h3><p data-pt="Medi que, num Chrome instalado de verdade, cada sinal remendado por cima vira uma contradição. O conserto foi tirar camadas do plugin de stealth e deixar o navegador real dizer o que ele é.">I measured that, on a genuinely installed Chrome, every signal patched on top becomes a contradiction. The fix was to remove layers from the stealth plugin and let the real browser report what it is.</p></div>
+      <div class="card item"><span class="k" data-pt="Containers">Containers</span><h3 data-pt="O teste decidiu o que entra no container">A test decided what goes in the container</h3><p data-pt="A rodada da Azul vive num container Docker desde outubro de 2026, com agendador e religamento automático. Um teste mostrou que o Chrome dentro do container era recusado no login sem aviso; por isso o navegador ficou na máquina e só a lógica foi para o container.">The Azul run has lived in a Docker container since October 2026, with a scheduler and automatic restart. A test showed that Chrome inside the container was silently refused at sign-in, so the browser stayed on the host and only the logic moved into the container.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-guard">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:18px">
+    <div class="sec-h">
+      <span class="rot" data-pt="Travas">Guardrails</span>
+      <h2 id="t-guard" data-pt="A proteção do site é respeitada, não contornada">The site's protection is respected, not bypassed</h2>
+      <p data-pt="O objetivo é ler as contas da agência sem parecer um ataque e sem ser um.">The goal is to read the agency's accounts without looking like an attack, and without being one.</p>
+    </div>
+    <ul class="rules">
+      <li class="card"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span class="bd"><b data-pt="Bloqueio se nomeia e se para">A block is named, then the run stops</b><span data-pt="Sem resolver CAPTCHA, sem serviço pago de CAPTCHA, sem rajada de pedidos.">No CAPTCHA solving, no paid CAPTCHA services, no request floods.</span></span></li>
+      <li class="card"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span class="bd"><b data-pt="Um login por conta por dia">One sign-in per account per day</b><span data-pt="Valendo para as duas máquinas: antes de logar, a rodada pergunta ao servidor quem já leu aquela conta hoje.">Across both machines: before signing in, the run asks the server who already read that account today.</span></span></li>
+      <li class="card"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span class="bd"><b data-pt="Freio na primeira recusa">A brake on the first refusal</b><span data-pt="A primeira recusa do site fecha a volta e pausa a máquina por três horas.">The site's first refusal closes the pass and pauses that machine for three hours.</span></span></li>
+      <li class="card"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span class="bd"><b data-pt="Orçamento de pedidos e ritmo humano">Request budget and human pace</b><span data-pt="Cada login conta seus pedidos por tipo, e as esperas entre as páginas são de segundos, sempre variadas.">Every sign-in counts its requests by type, and waits between pages last seconds, always varied.</span></span></li>
+      <li class="card"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span class="bd"><b data-pt="Navegador isolado">Isolated browser</b><span data-pt="Perfil próprio por trabalho e porta de controle aberta só para a própria máquina.">Its own profile per job and a control port open only to the machine itself.</span></span></li>
+      <li class="card"><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span class="bd"><b data-pt="Só as contas da agência">Only the agency's accounts</b><span data-pt="Credencial vinda do cofre, saída mascarada e nenhuma conta de terceiro.">Credentials from the vault, masked output and no third-party accounts.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-test">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:18px">
+    <div class="sec-h">
+      <span class="rot" data-pt="Como é testado">How it is tested</span>
+      <h2 id="t-test" data-pt="Medir antes de mexer">Measure before changing anything</h2>
+      <p data-pt="Bloqueio de anti-bot é fácil de explicar errado. Por isso cada mudança passa por um teste que separa “a minha ferramenta quebrou” de “o site barrou”.">Bot blocks are easy to explain wrong. So every change goes through a test that separates “my tool broke” from “the site blocked me”.</p>
+    </div>
+    <div class="g2">
+      <div class="card item"><span class="k">doctor</span><h3 data-pt="O kit se confere antes de ir ao site">The kit checks itself before visiting any site</h3><p data-pt="Abre uma página de teste de navegador, sem tocar a companhia, e mede se os sinais do navegador são coerentes entre si. Sai com código de erro se não forem.">It opens a browser-test page, without touching the airline, and checks that the browser's signals agree with each other. It exits with an error code if they don't.</p></div>
+      <div class="card item"><span class="k">probe</span><h3 data-pt="Sonda de página pública">Public-page probe</h3><p data-pt="Visita só a página inicial pública, espera o conteúdo aparecer e classifica o resultado como página normal ou parede, com JSON e captura de tela.">It visits only the public home page, waits for the content to render and classifies the result as a normal page or a wall, with JSON and a screenshot.</p></div>
+      <div class="card item"><span class="k" data-pt="A/B de uma variável">Single-variable A/B</span><h3 data-pt="Achar a causa, não um culpado">Find the cause, not a scapegoat</h3><p data-pt="Quando o login começou a ser barrado, fixei perfil, máquina, rede e conta e mudei só a forma de conectar a automação. Três células, uma resposta. O desenho da leitura mudou por causa disso.">When sign-ins started getting blocked, I held profile, machine, network and account fixed and changed only how the automation connected. Three cells, one answer. The reading design changed because of it.</p></div>
+      <div class="card item"><span class="k" data-pt="Suíte e ambiente isolado">Test suite and isolated environment</span><h3 data-pt="Teste que falha sem o conserto">Tests that fail without the fix</h3><p data-pt="64 arquivos de teste no repositório da rodada da Azul, mais testes de fumaça contra um banco Postgres descartável. Um teste só vale se reprova quando o conserto é tirado.">64 test files in the Azul runner repository, plus smoke tests against a disposable Postgres database. A test only counts if it fails when the fix is removed.</p></div>
+      <div class="card item"><span class="k" data-pt="Medição pelos registros">Measuring from the logs</span><h3 data-pt="Quando a proteção dispara">When the protection triggers</h3><p data-pt="Cruzei 420 logins com o uso de cada máquina. O maior risco não era o volume: era a primeira entrada depois de horas parada. Daí saíram o login único por dia, o orçamento de pedidos e o freio, sem tentar contornar a verificação.">I cross-checked 420 sign-ins against each machine's usage. The biggest risk wasn't volume: it was the first sign-in after hours idle. That produced the one-sign-in-a-day rule, the request budget and the brake, with no attempt to bypass the check.</p></div>
+      <div class="card item"><span class="k" data-pt="Revisão de incidentes">Incident review</span><h3 data-pt="111 incidentes, cinco causas">111 incidents, five causes</h3><p data-pt="Li 38 dias de histórico, 197 commits, e agrupei 111 incidentes em cinco causas estruturais. A ordem dos consertos saiu daí: primeiro o que avisa, depois o que previne, por último o que reorganiza.">I read 38 days of history, 197 commits, and grouped 111 incidents into five structural causes. The fix order came from that: first what alerts, then what prevents, last what reorganizes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-res">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:18px">
+    <div class="sec-h">
+      <span class="rot" data-pt="Resultados">Results</span>
+      <h2 id="t-res" data-pt="O que foi medido">What was measured</h2>
+    </div>
+    <div class="card tb-wrap">
+      <table class="tb">
+        <thead><tr><th data-pt="Quando">When</th><th data-pt="O que">What</th><th data-pt="Resultado">Result</th></tr></thead>
+        <tbody>
+          <tr><td class="w" data-pt="desde 26/10/2026">since Oct 26, 2026</td><td class="m" data-pt="Rodada diária da Azul num container Docker, com o Chrome na máquina">Azul daily run in a Docker container, with Chrome on the host</td><td class="v" data-pt="em produção">in production</td></tr>
+          <tr><td class="w" data-pt="5 a 15/11/2026">Nov 5–15, 2026</td><td class="m" data-pt="Logins na Azul registrados pelo batimento, em duas máquinas">Azul sign-ins recorded by the heartbeat, across two machines</td><td class="v">515</td></tr>
+          <tr><td class="w" data-pt="24 a 30/11/2026">Nov 24–30, 2026</td><td class="m" data-pt="Rodada da Smiles em duas máquinas">Smiles run on two machines</td><td class="v" data-pt="6 de 6 dias">6 of 6 days</td></tr>
+          <tr><td class="w" data-pt="fim de nov. 2026">late Nov 2026</td><td class="m" data-pt="Contas Smiles lidas por dia (a que falta aguarda um código da companhia)">Smiles accounts read per day (the missing one awaits a code from the airline)</td><td class="v">29/30</td></tr>
+          <tr><td class="w" data-pt="out. a nov. 2026">Oct–Nov 2026</td><td class="m" data-pt="Verificação anti-bot no primeiro login: depois de bloco leve, de bloco pesado e de máquina parada 3 h ou mais">Bot check on the first sign-in: after a light block, a heavy block, and a machine idle 3 h or more</td><td class="v">3% · 10% · 35%</td></tr>
+          <tr><td class="w" data-pt="set. 2026">Sep 2026</td><td class="m" data-pt="Doctor e sonda nas três companhias depois do conserto de coerência">Doctor and probe on three airlines after the consistency fix</td><td class="v" data-pt="coerente · 3 de 3 sem desafio">consistent · 3 of 3 unchallenged</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chips" aria-label="Stack">
+      <span>Node.js</span><span>Python</span><span>Playwright</span><span>playwright-extra</span><span>Docker · Compose</span><span>PostgreSQL</span><span>PowerShell</span><span>Claude Code</span>
+    </div>
+    <p class="note" data-pt="O código é privado e é da Domus. Esta página descreve a arquitetura e os resultados, não a técnica: não mostro script, configuração nem os sinais que a proteção observa. Nomes de máquinas, contas e endereços ficam de fora.">The code is private and belongs to Domus. This page describes the architecture and the results, not the technique: no scripts, configuration or the signals the protection looks at. Machine names, accounts and addresses are left out.</p>
+    <div class="cta">
+      <a href="./#projetos" class="btn btn-p"><span data-pt="Ver os outros projetos">See the other projects</span><svg width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <a href="./#contato" class="btn btn-s" data-pt="Falar comigo">Get in touch</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Gabriel Belcastro</span><a href="./">gabrielbelcastro.labsaero.com</a></div>
+</footer>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('[data-pt]');
+    els.forEach(function(e){ e.setAttribute('data-en', e.textContent); });
+    var lang=null;
+    try{ lang=localStorage.getItem('lang'); }catch(e){}
+    if(lang!=='pt' && lang!=='en') lang=((navigator.language||'en').toLowerCase().indexOf('pt')===0)?'pt':'en';
+    function apply(l){
+      lang=l;
+      els.forEach(function(e){ e.textContent=(l==='pt')?e.getAttribute('data-pt'):e.getAttribute('data-en'); });
+      document.documentElement.lang=(l==='pt')?'pt-BR':'en';
+      document.title=(l==='pt')?'Automação de navegador com anti-bot · Gabriel Belcastro':'Browser automation behind bot protection · Gabriel Belcastro';
+      document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+        b.querySelector('.l-en').classList.toggle('on', l==='en');
+        b.querySelector('.l-pt').classList.toggle('on', l==='pt');
+      });
+      try{ localStorage.setItem('lang',l); }catch(e){}
+    }
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click',function(){ apply(lang==='pt'?'en':'pt'); }); });
+    apply(lang);
+  })();
+</script>
+</body>
+</html>
