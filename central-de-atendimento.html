@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Central de atendimento · Gabriel Belcastro</title>
-<meta name="description" content="O aplicativo que comanda as ligações da Clara, assistente de voz com IA da Domus, tela a tela, com o áudio e a transcrição de uma ligação de teste." />
+<meta name="description" content="Como um pedido vira ligação: a demanda sai para o Lucas, entra na fila, a Clara liga e espera na linha, e o resultado volta à planilha. Com áudio e telas de teste." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
 <meta name="theme-color" content="#0b151b" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b151b'/%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%23c5a059' stroke-width='1.2'/%3E%3Ctext x='16' y='20.5' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%23e9c176' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
 <meta property="og:title" content="Central de atendimento · Gabriel Belcastro" />
-<meta property="og:description" content="O aplicativo que comanda as ligações da Clara, tela a tela, com o áudio e a transcrição de uma ligação de teste." />
+<meta property="og:description" content="Do pedido à ligação resolvida: envio ao Lucas, fila, Clara na linha e resultado na planilha." />
 <meta property="og:image" content="https://gabrielbelcastro.labsaero.com/screenshots/central-ultima.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -106,6 +106,11 @@
   .step.tall .img{max-width:380px}
   .step.mid .img{max-width:620px}
 
+  details.tr-d summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--linha);border-radius:8px;background:var(--sup-2);font-weight:600;font-size:13px;color:var(--txt)}
+  details.tr-d summary::-webkit-details-marker{display:none}
+  details.tr-d[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+  details.tr-d .tr{border-top:0;border-radius:0 0 8px 8px}
+  .step.mid .img{max-width:620px}
   .facts{width:100%;border-collapse:collapse}
   .facts th{text-align:left;padding:7px 14px;background:var(--sup-2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3);border-bottom:1px solid var(--linha)}
   .facts td{padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent);font-size:13px;vertical-align:top;color:var(--txt-2)}
@@ -144,20 +149,60 @@
 
   <header class="hero">
     <span class="rot" data-pt="Central de atendimento · Domus">Call center · Domus</span>
-    <h1 data-pt="O aplicativo que comanda as ligações da Clara">The app that runs Clara's calls</h1>
+    <h1 data-pt="Do pedido à ligação resolvida">From request to resolved call</h1>
     <hr />
-    <p data-pt="A Clara é uma assistente de voz com IA. Ela liga para a central da companhia aérea e pede o reembolso da taxa de embarque de quem não embarcou, até sair com o número do protocolo. No computador, o aplicativo da central comanda a linha de um celular, acompanha a ligação ao vivo e guarda o áudio, a transcrição e o protocolo. Abaixo, uma ligação de teste e o aplicativo tela a tela.">Clara is an AI voice assistant. She calls the airline's call center and claims the boarding-fee refund for passengers who did not fly, until she has the protocol number. On the computer, the call-center app drives a phone line, follows the call live and keeps the audio, the transcript and the protocol. Below: a test call and the app, screen by screen.</p>
+    <p data-pt="A Clara é uma voz de IA que liga para a companhia aérea, espera na linha e pede o reembolso da taxa de quem não embarcou. O Lucas recebe os pedidos numa fila e acompanha cada um até o fim.">Clara is an AI voice that calls the airline, waits on the line and claims the boarding-fee refund for no-show passengers. Lucas gets the requests in a queue and follows each one to the end.</p>
   </header>
 
-  <div class="card note">
-    <span class="ms" aria-hidden="true">lock</span>
-    <span data-pt="O código é privado. As telas são do aplicativo real rodando no computador com dados de teste: o pedido TSTRBO e a passageira são fictícios, e o atendente da companhia aérea foi simulado por IA. As abas que leem dados reais de clientes ficaram de fora.">The code is private. These are screens of the real app running on the computer with test data: request TSTRBO and the passenger are made up, and the airline agent was simulated by AI. The tabs that read real customer data were left out.</span>
-  </div>
+  <section class="steps" aria-labelledby="h-steps">
+    <div class="sec-h">
+      <h2 id="h-steps" data-pt="O caminho de um pedido">The path of a request</h2>
+    </div>
+    <article class="card step">
+      <div class="txt">
+        <span class="n">01</span>
+        <h3 data-pt="O pedido é escolhido">The request is picked</h3>
+        <p data-pt="A lista de no-shows vem da planilha. Só o localizador, o prazo, a taxa e os pontos.">The no-show list comes from the spreadsheet. Only the booking code, deadline, fee and points.</p>
+      </div>
+    </article>
+    <article class="card step mid">
+      <div class="txt">
+        <span class="n">02</span>
+        <h3 data-pt="Enviado ao Lucas">Sent to Lucas</h3>
+        <p data-pt="O supervisor clica em &quot;Mandar ao Lucas&quot;. Ele recebe um WhatsApp com o localizador e o link da página dele.">The supervisor clicks &quot;Send to Lucas&quot;. He gets a WhatsApp with the code and the link to his page.</p>
+      </div>
+      <a class="img" href="screenshots/central-fila-do-lucas.jpg"><img src="screenshots/central-fila-do-lucas.jpg" width="1121" height="978" loading="lazy" alt="Aba Atendimentos: fila do Lucas com pedidos de teste TSTAAA, TSTBBB e TSTCCC" /></a>
+    </article>
+    <article class="card step mid">
+      <div class="txt">
+        <span class="n">03</span>
+        <h3 data-pt="Fila, uma ligação por vez">Queue, one call at a time</h3>
+        <p data-pt="Ocupado? O pedido espera na fila e entra quando o anterior acaba. Só uma página liga por vez. As outras só veem a fila.">Busy? The request waits in line and enters when the last one is done. Only one page can call. Any other sees the queue.</p>
+      </div>
+      <a class="img" href="screenshots/central-pagina-do-lucas.jpg"><img src="screenshots/central-pagina-do-lucas.jpg" width="1350" height="960" loading="lazy" alt="Página do atendente com a vez de ligar e a fila de dois pedidos de teste" /></a>
+    </article>
+    <article class="card step">
+      <div class="txt">
+        <span class="n">04</span>
+        <h3 data-pt="Confere e liga">Check, then call</h3>
+        <p data-pt="No toque em &quot;Ligar&quot; o app confere a planilha de novo. Não compensa mais? Não disca. Se compensa, a Clara espera na linha e fala com a atendente. Áudio e transcrição ficam salvos.">On &quot;Call&quot; the app re-checks the spreadsheet. No longer worth it? It does not dial. Otherwise Clara waits on the line and talks to the agent. Audio and transcript are saved.</p>
+      </div>
+      <a class="img" href="screenshots/central-em-ligacao.jpg"><img src="screenshots/central-em-ligacao.jpg" width="1600" height="1000" loading="lazy" alt="Tela em chamada com cronômetro, localizador e gravação" /></a>
+    </article>
+    <article class="card step">
+      <div class="txt">
+        <span class="n">05</span>
+        <h3 data-pt="Resolvido">Resolved</h3>
+        <p data-pt="O Lucas marca o resultado: aceito, recusado ou divergência. O app grava protocolo, valor e pontos na planilha. O pedido sai da fila e entra o próximo.">Lucas marks the result: accepted, refused or mismatch. The app writes protocol, amount and points to the spreadsheet. The request leaves the queue and the next one enters.</p>
+      </div>
+      <a class="img" href="screenshots/central-ultima.jpg"><img src="screenshots/central-ultima.jpg" width="1600" height="1000" loading="lazy" alt="Última ligação com duração, espera e gravação dos dois lados" /></a>
+    </article>
+  </section>
 
   <section class="card call" aria-labelledby="h-call">
     <div class="sec-h">
-      <h2 id="h-call" class="h3"><span class="ms" aria-hidden="true">call</span><span data-pt="A ligação de teste">The test call</span></h2>
-      <p data-pt="1 min 42 s. A Clara soletra o localizador, confirma o cancelamento só com a devolução da taxa, repete o valor por extenso e anota o protocolo. Clique numa fala para ouvir a partir dali.">1 min 42 s. Clara spells the booking code, confirms the cancellation with the fee refund only, repeats the amount in words and takes down the protocol. Click a line to listen from there.</p>
+      <h2 id="h-call" class="h3"><span class="ms" aria-hidden="true">call</span><span data-pt="Uma ligação de teste">A test call</span></h2>
+      <p data-pt="1 min 42 s, com atendente simulada por IA. Clique numa fala para ouvir dali.">1 min 42 s, with an AI-simulated agent. Click a line to listen from there.</p>
     </div>
     <div class="player" id="player">
       <button class="play" id="playBtn" type="button" aria-label="Play the call">
@@ -174,11 +219,9 @@
       <span><i aria-hidden="true"></i><span data-pt="Clara (voz de IA)">Clara (AI voice)</span></span>
       <span><i class="ag" aria-hidden="true"></i><span data-pt="Atendente simulado">Simulated agent</span></span>
     </div>
+    <details class="tr-d">
+      <summary><span class="h3"><span class="ms" aria-hidden="true">subtitles</span><span data-pt="Ver a transcrição">Show the transcript</span></span><span class="selo s-at" data-pt="em português">in Portuguese</span></summary>
     <div class="tr" id="tr">
-      <div class="tr-h">
-        <span class="h3"><span class="ms" aria-hidden="true">subtitles</span><span data-pt="Transcrição">Transcript</span></span>
-        <span class="selo s-at" data-pt="em português">in Portuguese</span>
-      </div>
       <button class="ln" type="button" data-t="0"><span class="t">0:00</span><span><b>Clara</b>Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.</span></button>
       <button class="ln ag" type="button" data-t="5"><span class="t">0:05</span><span><b>Azul</b>Tudo bem, Clara? Me passa, por gentileza, o código da reserva?</span></button>
       <button class="ln" type="button" data-t="12"><span class="t">0:12</span><span><b>Clara</b>T de tatu, S de sapo, T de tatu, R de rato, B de bola, O de olho.</span></button>
@@ -192,99 +235,13 @@
       <button class="ln ag" type="button" data-t="91"><span class="t">1:31</span><span><b>Azul</b>Eu que agradeço, Clara. A Azul agradece o seu contato. Tenha uma boa tarde.</span></button>
       <button class="ln" type="button" data-t="99"><span class="t">1:39</span><span><b>Clara</b>Obrigada, tchau.</span></button>
     </div>
+    </details>
   </section>
 
-  <section class="steps" aria-labelledby="h-steps">
-    <div class="sec-h">
-      <h2 id="h-steps" data-pt="O aplicativo, tela a tela">The app, screen by screen</h2>
-      <p data-pt="Na ordem de uma ligação: antes, durante e depois. As telas estão em português, como a equipe usa. Clique numa imagem para ver em tamanho cheio.">In the order of a call: before, during and after. The screens are in Portuguese, as the team uses them. Click an image to see it full size.</p>
-    </div>
-
-    <article class="card step">
-      <div class="txt">
-        <span class="n">01</span>
-        <h3 data-pt="Pronto para ligar">Ready to call</h3>
-        <p data-pt="A tela inicial. O aplicativo no computador comanda a linha de um celular: mostra se está pronto, para quem ligar e as últimas ligações, cada uma com localizador, protocolo e duração.">The home screen. The app on the computer drives a phone line: it shows whether it is ready, who to call and the latest calls, each with booking code, protocol and duration.</p>
-      </div>
-      <a class="img" href="screenshots/central-ligar.jpg"><img src="screenshots/central-ligar.jpg" width="1600" height="1000" alt="Aba Ligações do aplicativo: pronto para ligar, números da central e últimas ligações" /></a>
-    </article>
-
-    <article class="card step">
-      <div class="txt">
-        <span class="n">02</span>
-        <h3 data-pt="O roteiro da Clara">Clara's script</h3>
-        <p data-pt="O que a Clara diz, com os campos que vêm de cada pedido (titular, localizador, voo, valor). Dá para ensaiar com dados de teste antes de ligar de verdade.">What Clara says, with the fields filled from each request (holder, booking code, flight, amount). It can be rehearsed with test data before a real call.</p>
-      </div>
-      <a class="img" href="screenshots/central-roteiro.jpg"><img src="screenshots/central-roteiro.jpg" width="1600" height="1000" loading="lazy" alt="Aba Agente de voz com o roteiro da Clara e os campos do pedido" /></a>
-    </article>
-
-    <article class="card step tall">
-      <div class="txt">
-        <span class="n">03</span>
-        <h3 data-pt="A próxima ligação">The next call</h3>
-        <p data-pt="Os dados do pedido que a Clara vai usar: passageiro, localizador, voo e valor da taxa, já escrito por extenso do jeito que ela vai falar. O CPF é lido do cofre e não aparece na tela.">The request data Clara will use: passenger, booking code, flight and fee, already written out in words the way she will say it. The tax ID is read from the vault and never shown on screen.</p>
-      </div>
-      <a class="img" href="screenshots/central-proxima.jpg"><img src="screenshots/central-proxima.jpg" width="682" height="2152" loading="lazy" alt="Cartão Próxima ligação com passageiro, localizador TSTRBO, voo 4021 e taxa de R$ 71,06" /></a>
-    </article>
-
-    <article class="card step">
-      <div class="txt">
-        <span class="n">04</span>
-        <h3 data-pt="Em ligação">On a call</h3>
-        <p data-pt="Durante a chamada: cronômetro, localizador, gravação dos dois lados, o teclado para a URA e os botões para marcar que a atendente entrou ou para desligar.">During the call: timer, booking code, two-sided recording, the keypad for the IVR and the buttons to mark that the agent picked up or to hang up.</p>
-      </div>
-      <a class="img" href="screenshots/central-em-ligacao.jpg"><img src="screenshots/central-em-ligacao.jpg" width="1600" height="1000" loading="lazy" alt="Tela em chamada com cronômetro, localizador, gravação e teclado da URA" /></a>
-    </article>
-
-    <article class="card step mid">
-      <div class="txt">
-        <span class="n">05</span>
-        <h3 data-pt="Avisos ao vivo">Live notices</h3>
-        <p data-pt="O aplicativo narra o que está acontecendo: a ligação começou, está gravando, o localizador foi digitado, a atendente atendeu e a Clara entrou na conversa.">The app narrates what is happening: the call started, it is recording, the booking code was keyed in, the agent answered and Clara joined the conversation.</p>
-      </div>
-      <a class="img" href="screenshots/central-avisos-ao-vivo.jpg"><img src="screenshots/central-avisos-ao-vivo.jpg" width="1288" height="530" loading="lazy" alt="Lista de avisos desta ligação, ao vivo" /></a>
-    </article>
-
-    <article class="card step">
-      <div class="txt">
-        <span class="n">06</span>
-        <h3 data-pt="O que fica: o áudio">What stays: the audio</h3>
-        <p data-pt="Ao desligar, fica o resumo da ligação: duração, tempo de espera, gravação e um player para ouvir os dois lados, só a companhia aérea ou só o nosso lado.">When the call ends, a summary stays: duration, hold time, recording and a player to hear both sides, only the airline or only our side.</p>
-      </div>
-      <a class="img" href="screenshots/central-ultima.jpg"><img src="screenshots/central-ultima.jpg" width="1600" height="1000" loading="lazy" alt="Última ligação com duração, espera, gravação dos dois lados e player" /></a>
-    </article>
-
-    <article class="card step mid">
-      <div class="txt">
-        <span class="n">07</span>
-        <h3 data-pt="O que fica: os avisos e o protocolo">What stays: notices and protocol</h3>
-        <p data-pt="A linha do tempo da ligação fica salva, com o protocolo anotado no minuto em que a atendente o deu.">The call's timeline is saved, with the protocol noted at the minute the agent gave it.</p>
-      </div>
-      <a class="img" href="screenshots/central-avisos.jpg"><img src="screenshots/central-avisos.jpg" width="1188" height="640" loading="lazy" alt="Avisos guardados da ligação, com o protocolo LAZC33041967 em 01:28" /></a>
-    </article>
-
-    <article class="card step tall">
-      <div class="txt">
-        <span class="n">08</span>
-        <h3 data-pt="O que fica: a transcrição">What stays: the transcript</h3>
-        <p data-pt="O que foi dito, fala por fala, com a hora de cada uma. Clicar na hora leva o áudio até aquele ponto, como na transcrição do alto desta página.">What was said, line by line, each with its time. Clicking a time takes the audio to that point, like the transcript at the top of this page.</p>
-      </div>
-      <a class="img" href="screenshots/central-transcricao.jpg"><img src="screenshots/central-transcricao.jpg" width="1188" height="1886" loading="lazy" alt="Transcrição da ligação no aplicativo, fala por fala" /></a>
-    </article>
-  </section>
-
-  <section class="card" aria-labelledby="h-facts" style="overflow:hidden">
-    <div style="padding:16px 14px 10px"><h2 id="h-facts" class="h3"><span class="ms" aria-hidden="true">desktop_windows</span><span data-pt="O que o aplicativo guarda de cada ligação">What the app keeps from each call</span></h2></div>
-    <table class="facts">
-      <tbody>
-        <tr><td data-pt="Gravação">Recording</td><td data-pt="Os dois lados, separados: dá para ouvir juntos ou cada um sozinho.">Both sides, kept apart: play them together or one at a time.</td></tr>
-        <tr><td data-pt="Transcrição">Transcript</td><td data-pt="Fala por fala, com a hora, ligada ao áudio.">Line by line, timestamped, linked to the audio.</td></tr>
-        <tr><td data-pt="Avisos">Notices</td><td data-pt="A linha do tempo da ligação: começo, URA, espera, atendente, fim.">The call's timeline: start, IVR, hold, agent, end.</td></tr>
-        <tr><td data-pt="Protocolo">Protocol</td><td data-pt="Anotado quando a atendente fala e mostrado na lista de ligações.">Noted when the agent says it and shown in the call list.</td></tr>
-        <tr><td data-pt="Dados sensíveis">Sensitive data</td><td data-pt="O CPF vem do cofre na hora da ligação e não aparece na tela.">The tax ID comes from the vault at call time and is never shown.</td></tr>
-      </tbody>
-    </table>
-  </section>
+  <div class="card note">
+    <span class="ms" aria-hidden="true">lock</span>
+    <span data-pt="O código é privado. As telas rodam com dados de teste: os pedidos TST e a passageira são fictícios. O CPF vem do cofre e nunca aparece na tela.">The code is private. The screens run with test data: the TST requests and the passenger are made up. The tax ID comes from the vault and is never shown.</span>
+  </div>
 
   <section class="cta">
     <div>
