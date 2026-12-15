@@ -6,8 +6,8 @@
 <title>Gabriel Belcastro · Engenheiro de IA aplicada</title>
 <meta name="description" content="Gabriel Belcastro, engenheiro de IA aplicada: agentes, automação e IA de voz. Ouça a ligação da Clara, assistente de voz da Domus, e veja a experiência e os projetos." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/" />
-<meta name="theme-color" content="#FBFBFA" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1116'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0b151b" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b151b'/%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%23c5a059' stroke-width='1.2'/%3E%3Ctext x='16' y='20.5' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%23e9c176' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/" />
 <meta property="og:title" content="Gabriel Belcastro · Engenheiro de IA aplicada" />
@@ -21,296 +21,326 @@
 <meta name="twitter:image" content="https://portfolio.labsaero.com/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=call,content_copy,dashboard,deployed_code,expand_more,mail,memory,open_in_new,school,trending_down,work_history&display=block" rel="stylesheet" />
 <style>
   :root{
-    --bg:#FBFBFA;
-    --surface:#FFFFFF;
-    --soft:#F1F2F4;
-    --line:#E3E5E8;
-    --line-2:#D5D8DD;
-    --ink:#0E1116;
-    --text:#3A3F47;
-    --body:#4A505A;
-    --muted:#5B616B;
-    --accent:#2747E6;
-    --accent-2:#1A33B8;
-    --accent-soft:#8FA3FF;
-    --dark:#0E1116;
-    --dark-2:#1A1E25;
-    --on-dark:#E9EBEE;
-    --on-dark-muted:#A9AEB5;
-    --wave:#5B616B;
-    --ok:#1F6B3A;
-    --ok-bg:#E8F4EC;
-    --ok-dot:#23A35A;
-    --sans:"Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono:"Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-    --maxw:1120px;
-    --ease:cubic-bezier(.16,1,.3,1);
+    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
+    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
+    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
+    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
+    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
   }
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; scroll-padding-top:80px; }
-  body{ font-family:var(--sans); font-size:16px; line-height:1.6; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  ::selection{ background:#DCE3FF; color:var(--ink); }
-  a{ color:inherit; text-decoration:none; }
-  img{ display:block; max-width:100%; height:auto; }
-  button{ font:inherit; color:inherit; }
-  svg{ display:block; flex:0 0 auto; }
-  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
-  .dark :focus-visible{ outline-color:var(--accent-soft); }
-  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
-  @media(max-width:600px){ .wrap{ padding:0 20px; } }
-  h1,h2,h3,h4{ color:var(--ink); font-weight:600; letter-spacing:-.02em; line-height:1.15; text-wrap:balance; }
-  p{ text-wrap:pretty; }
-  .mono{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .arw{ transition:transform .25s var(--ease); }
-  a:hover .arw{ transform:translateX(3px); }
-  a:hover .arw.ne{ transform:translate(2px,-2px); }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--ouro);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
+  h1,h2,h3,p{margin:0}
+  span[id][aria-hidden="true"]:empty{position:absolute;width:0;height:0}
+  .ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-smoothing:antialiased;width:1em;overflow:hidden;flex-shrink:0}
+  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
+  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.05)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-family:var(--f-sans);font-weight:600;font-size:13px;letter-spacing:.2px;cursor:pointer;text-decoration:none!important;line-height:1.2}
+  .btn .ms{font-size:18px}
+  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important;border:none}
+  .btn-p:hover{background:var(--ouro-forte)}
+  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
+  .btn-s:hover{border-color:var(--txt-3)}
+  .selo{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+  .s-ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+  .s-at{background:color-mix(in srgb,var(--atencao) 12%,transparent);color:var(--atencao)}
+  .s-ne{background:var(--sup-3);color:var(--txt-3)}
+  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+  .h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--txt)}
+  .h3 .ms{color:var(--ouro)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--sup-2);border-bottom:1px solid var(--linha);flex-wrap:wrap}
 
-  /* BUTTONS */
-  .btn{ display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:12px 20px; border-radius:8px; font-weight:500; font-size:16px; border:1px solid transparent; cursor:pointer; transition:background .2s, border-color .2s, color .2s; }
-  .btn-primary{ background:var(--accent); color:#fff; }
-  .btn-primary:hover{ background:var(--accent-2); }
-  .btn-ghost{ border-color:var(--line-2); color:var(--ink); background:transparent; }
-  .btn-ghost:hover{ border-color:var(--ink); }
-  .btn-dark{ background:var(--ink); color:#fff; }
-  .btn-dark:hover{ background:#262B33; }
+  /* layout */
+  .lay{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+  .side{background:var(--sup);border-right:1px solid var(--linha);padding:22px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:12px;padding:0 4px;color:inherit}
+  .brand:hover{text-decoration:none}
+  .brand-name{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:var(--ouro)}
+  .brand-name span{color:var(--ouro-forte)}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav .rot{padding:0 12px 8px}
+  .nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;color:var(--txt-2);font-size:13px;font-weight:500;text-decoration:none!important;white-space:nowrap}
+  .nav a .ms{font-size:18px}
+  .nav a:hover{background:var(--sup-3);color:var(--txt)}
+  .nav a.on{background:var(--sup-3);color:var(--txt);box-shadow:inset 2px 0 0 var(--ouro)}
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 4px}
+  .side-foot .where{font-size:12px;color:var(--txt-3)}
+  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--txt-3);cursor:pointer;font-family:inherit;align-self:flex-start}
+  .lang .on{color:var(--txt)}
+  main{padding:18px 32px 40px;display:flex;flex-direction:column;gap:32px;min-width:0;max-width:1240px}
 
-  /* NAV */
-  .nav{ position:sticky; top:0; z-index:50; background:rgba(251,251,250,.9); -webkit-backdrop-filter:saturate(1.4) blur(10px); backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line); }
-  .nav-in{ display:flex; align-items:center; justify-content:space-between; gap:20px; height:64px; }
-  .who{ display:flex; align-items:center; gap:10px; font-weight:600; font-size:16px; }
-  .who .tile{ width:30px; height:30px; border-radius:8px; background:var(--ink); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:700; letter-spacing:.02em; }
-  .links{ display:flex; align-items:center; gap:28px; font-size:15px; }
-  .links a{ color:var(--body); transition:color .2s; }
-  .links a:hover, .links a.active{ color:var(--ink); }
-  .nav-act{ display:flex; align-items:center; gap:16px; }
-  .lang{ background:none; border:0; cursor:pointer; font-family:var(--mono); font-size:13px; color:#9AA0A8; padding:10px 4px; min-height:44px; }
-  .lang .on{ color:var(--ink); font-weight:500; }
-  .nav .btn{ min-height:40px; padding:8px 14px; font-size:15px; }
-  .menu-btn{ display:none; width:44px; height:44px; border:1px solid var(--line-2); border-radius:8px; background:none; cursor:pointer; place-items:center; }
-  #mobileMenu{ display:none; flex-direction:column; padding:4px 20px 20px; border-top:1px solid var(--line); }
-  #mobileMenu a.m-link{ padding:14px 0; border-bottom:1px solid var(--line); font-size:18px; font-weight:500; }
-  .m-foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; }
-  @media(max-width:900px){ .links{ display:none; } }
-  @media(max-width:600px){ .nav-act{ display:none; } .menu-btn{ display:grid; } }
+  /* header + hero */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--linha)}
+  .top h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
+  .top p{margin-top:2px;font-size:12px;color:var(--txt-3)}
+  .row-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
+  .hero-txt{display:flex;flex-direction:column;gap:14px;padding:12px 0}
+  .hero-txt .rot{color:var(--ouro)}
+  .hero h2{font-family:var(--f-display);font-weight:600;font-size:38px;line-height:1.15;letter-spacing:.02em;text-wrap:balance}
+  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:0}
+  .hero-txt p{font-size:18px;line-height:1.55;color:var(--txt-2);max-width:60ch}
+  .commits{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .commits .big{font-size:56px;font-weight:600;letter-spacing:-1px;line-height:1;color:var(--txt-forte)}
+  .commits .big small{font-size:20px;font-weight:500;letter-spacing:0;color:var(--ouro);margin-left:8px;font-family:var(--f-sans)}
+  .commits p{font-size:14px;color:var(--txt-2);max-width:36ch}
+  .g2s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stat{padding:18px 20px;display:flex;align-items:center;gap:14px}
+  .stat .ic{width:42px;height:42px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--info) 12%,transparent);color:var(--info)}
+  .stat b{display:block;font-size:20px;font-weight:700}
+  .stat span:not(.ms){display:block;font-size:12px;color:var(--txt-3);margin-top:2px}
 
-  /* HERO */
-  .hero{ padding:88px 0 72px; }
-  .hero-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:56px; align-items:center; }
-  @media(max-width:960px){ .hero-grid{ grid-template-columns:1fr; gap:40px; } .hero{ padding:56px 0 56px; } }
-  .avail{ display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:500; color:var(--ok); background:var(--ok-bg); padding:6px 12px; border-radius:999px; }
-  .avail i{ width:8px; height:8px; border-radius:50%; background:var(--ok-dot); box-shadow:0 0 0 3px rgba(35,163,90,.18); }
-  .hero h1{ font-size:clamp(44px,6vw,68px); line-height:1.02; letter-spacing:-.04em; margin-top:24px; }
-  .role{ font-size:clamp(20px,2.2vw,26px); line-height:1.3; letter-spacing:-.015em; color:var(--text); font-weight:500; margin-top:12px; }
-  .pitch{ font-size:18px; color:var(--body); margin-top:24px; max-width:56ch; }
-  .cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-  .where{ margin-top:20px; font-size:14px; color:var(--muted); }
+  /* tables */
+  .tb{width:100%;border-collapse:collapse}
+  .tb th{text-align:left;padding:7px 14px;background:var(--sup-2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3);border-bottom:1px solid var(--linha);white-space:nowrap}
+  .tb td{padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent);font-size:13px;vertical-align:top}
+  .tb tr:last-child td{border-bottom:none}
+  .tb .nm{font-weight:600;white-space:nowrap}
+  .tb .nm a{color:var(--txt)}
+  .tb .nm a .ms{font-size:14px;color:var(--ouro);margin-left:4px;vertical-align:-2px}
+  .tb .wh{color:var(--txt-3);white-space:nowrap}
+  .tb .ds{color:var(--txt-2)}
+  .proj{overflow:hidden}
+  .proj-note{padding:12px 14px;border-top:1px solid var(--linha);font-size:12px;color:var(--txt-3)}
 
-  /* CALL CARD */
-  .call{ background:var(--dark); color:var(--on-dark); border-radius:16px; padding:28px; box-shadow:0 30px 60px -30px rgba(14,17,22,.45); }
-  @media(max-width:600px){ .call{ padding:22px 18px; } }
-  .call .mono{ color:#9AA0A8; }
-  .call h2{ color:#fff; font-size:22px; line-height:1.3; font-weight:500; letter-spacing:-.01em; margin-top:12px; }
-  .player{ display:flex; align-items:center; gap:16px; margin-top:24px; background:var(--dark-2); border-radius:12px; padding:14px; }
-  .play{ width:52px; height:52px; border-radius:50%; border:0; background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer; transition:transform .25s var(--ease), background .2s; }
-  .play:hover{ transform:scale(1.05); }
-  .play .i-pause{ display:none; }
-  .player.playing .i-play{ display:none; }
-  .player.playing .i-pause{ display:block; }
-  .wave-box{ flex:1; min-width:0; }
-  .wave{ height:44px; display:flex; align-items:center; gap:2px; cursor:pointer; touch-action:none; border-radius:4px; }
-  .wave span{ flex:1 1 0; min-width:0; border-radius:2px; background:var(--wave); transform-origin:center; transition:background .12s; }
-  .wave span.on{ background:var(--accent-soft); }
-  .wave.rise span{ animation:rise .9s var(--ease) backwards; }
-  @keyframes rise{ from{ transform:scaleY(.12); } }
-  .times{ display:flex; justify-content:space-between; margin-top:6px; font-family:var(--mono); font-size:12px; color:var(--on-dark-muted); font-variant-numeric:tabular-nums; }
-  .legend{ display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:14px; font-size:13px; color:var(--on-dark); }
-  .legend span{ display:inline-flex; align-items:center; gap:6px; }
-  .legend i{ width:8px; height:8px; border-radius:50%; background:var(--accent-soft); }
-  .legend i.ag{ background:var(--wave); }
-  .call-note{ font-size:14px; color:var(--on-dark-muted); margin-top:12px; }
-  .call-link{ display:inline-flex; align-items:center; gap:6px; margin-top:14px; color:var(--accent-soft); font-weight:500; font-size:15px; }
-  .call-link:hover{ color:#fff; }
+  /* screenshots */
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .shot{display:flex;flex-direction:column;color:inherit;overflow:hidden;transition:box-shadow .15s,border-color .15s}
+  .shot:hover{box-shadow:0 8px 24px rgba(0,0,0,.25);border-color:var(--txt-3);text-decoration:none}
+  .shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--linha);background:var(--sup-2)}
+  .shot .cap{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+  .shot .cap span{font-size:11px;color:var(--txt-3)}
+  .shot .cap b{font-weight:600;color:var(--txt);display:flex;align-items:center;gap:6px}
+  .shot .cap b .ms{font-size:15px;color:var(--ouro)}
 
-  /* STATS */
-  .stats{ background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .stats-in{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding-top:32px; padding-bottom:32px; }
-  @media(max-width:600px){ .stats-in{ grid-template-columns:minmax(0,1fr); } }
-  .stat b{ display:block; font-size:36px; font-weight:600; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums; }
-  .stat span{ display:block; font-size:14px; color:var(--muted); margin-top:4px; }
+  /* clara + experience */
+  .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  .clara{padding:24px;display:flex;flex-direction:column;gap:16px}
+  .clara p{color:var(--txt-2)}
+  .player{display:flex;align-items:center;gap:14px;background:var(--sup-2);border:1px solid var(--linha);border-radius:8px;padding:12px 14px}
+  .play{width:44px;height:44px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);border:0;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+  .play:hover{background:var(--ouro-forte)}
+  .play .i-pause,.player.playing .i-play{display:none}
+  .player.playing .i-pause{display:block}
+  .wave-box{flex:1;min-width:0}
+  .wave{display:flex;align-items:center;gap:2px;height:38px;cursor:pointer;touch-action:none}
+  .wave span{flex:1;min-width:2px;border-radius:2px;background:color-mix(in srgb,var(--txt-3) 45%,transparent)}
+  .wave span.on{background:var(--ouro)}
+  .times{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--txt-3);margin-top:4px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--txt-3)}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ouro);margin-right:6px}
+  .legend i.ag{background:var(--info)}
+  .steps{border:1px solid var(--linha);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}
+  .note{font-size:12px;color:var(--txt-3)}
+  details.log{border:1px solid var(--linha);border-radius:8px;background:var(--sup-2)}
+  details.log summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-weight:600;font-size:13px;color:var(--txt)}
+  details.log summary::-webkit-details-marker{display:none}
+  details.log summary .ms{transition:transform .2s;color:var(--txt-3)}
+  details.log[open] summary .ms{transform:rotate(180deg)}
+  .lines{padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto}
+  .ln{font-size:13px;color:var(--txt-2);padding-left:12px;border-left:2px solid var(--ouro)}
+  .ln.ag{border-left-color:var(--info)}
+  .ln b{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--txt-3);margin-bottom:2px}
+  .lines .src{font-size:12px;color:var(--txt-3);font-style:italic}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:11px;font-weight:500;padding:4px 9px;border-radius:6px;background:var(--sup-3);border:1px solid color-mix(in srgb,var(--linha) 60%,transparent);color:var(--txt-2)}
+  .exp{overflow:hidden;display:flex;flex-direction:column}
+  .job{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;padding:18px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent)}
+  .job .when{font-size:12px;color:var(--txt-3);padding-top:2px}
+  .job .bd{display:flex;flex-direction:column;gap:4px}
+  .job .role{font-weight:600;color:var(--txt)}
+  .job .org{font-size:12px;color:var(--txt-3)}
+  .job .ds{color:var(--txt-2)}
+  .job ul{margin:6px 0 0;padding-left:18px;color:var(--txt-2);display:flex;flex-direction:column;gap:4px}
+  .edu{padding:14px;display:flex;align-items:center;gap:10px;color:var(--txt-3);font-size:12px}
+  .edu .ms{font-size:18px}
 
-  /* SECTIONS */
-  .sec{ padding-top:104px; }
-  @media(max-width:600px){ .sec{ padding-top:72px; } }
-  .sec-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 24px; }
-  .sec-head h2{ font-size:clamp(28px,3.2vw,36px); letter-spacing:-.025em; }
-  .sec-head p{ color:var(--muted); font-size:15px; }
-  .intro{ font-size:18px; color:var(--body); margin-top:16px; max-width:64ch; }
+  /* how I work */
+  .how{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+  .how .l{display:flex;flex-direction:column;gap:10px}
+  .how .l p{color:var(--txt-2)}
+  .stack{display:flex;flex-direction:column;gap:14px}
+  .stack div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:baseline}
+  .stack span:last-child{color:var(--txt-2)}
 
-  /* EXPERIENCE */
-  .timeline{ list-style:none; margin-top:40px; border-bottom:1px solid var(--line); }
-  .job{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:8px 48px; padding:28px 0; border-top:1px solid var(--line); }
-  @media(max-width:760px){ .job{ grid-template-columns:1fr; } }
-  .job .when{ font-family:var(--mono); font-size:14px; color:var(--muted); padding-top:2px; }
-  .job h3{ font-size:20px; letter-spacing:-.015em; }
-  .job h3 .at{ color:var(--muted); font-weight:500; }
-  .job p{ color:var(--body); margin-top:8px; max-width:68ch; }
-  .job ul{ list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:6px; color:var(--body); max-width:68ch; }
-  .job li{ position:relative; padding-left:18px; }
-  .job li::before{ content:""; position:absolute; left:2px; top:.72em; width:6px; height:6px; border-radius:50%; background:var(--line-2); }
+  /* contact */
+  .contact{background:var(--sup-3);border:1px solid var(--linha);border-radius:8px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .contact .l{display:flex;flex-direction:column;gap:8px}
+  .contact h2{font-family:var(--f-display);font-weight:600;font-size:30px;letter-spacing:.02em}
+  .contact .l span{color:var(--txt-2)}
+  .contact .l .num{color:var(--txt);font-size:14px}
+  footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--txt-3);padding-top:4px}
 
-  /* PROJECTS */
-  .grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 24px; margin-top:40px; }
-  @media(max-width:980px){ .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media(max-width:620px){ .grid{ grid-template-columns:1fr; } }
-  .card{ display:flex; flex-direction:column; }
-  .shot{ border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--soft); transition:border-color .2s, transform .35s var(--ease), box-shadow .35s var(--ease); }
-  .shot img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; }
-  .card:hover .shot{ border-color:var(--line-2); transform:translateY(-3px); box-shadow:0 18px 36px -22px rgba(14,17,22,.35); }
-  .card .mono{ margin-top:16px; }
-  .card h3{ font-size:20px; margin-top:4px; display:flex; align-items:center; gap:6px; }
-  .card h3 svg{ color:var(--muted); }
-  .card:hover h3 svg{ color:var(--accent); }
-  .card p.d{ color:var(--body); font-size:15px; margin-top:6px; }
-  .fact{ margin-top:32px; font-size:15px; color:var(--muted); max-width:72ch; }
-  .more{ list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:24px; margin-top:56px; border-top:1px solid var(--line); }
-  @media(max-width:900px){ .more{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media(max-width:520px){ .more{ grid-template-columns:1fr; } }
-  .more li{ padding:20px 0; border-bottom:1px solid var(--line); }
-  .more h4{ font-size:16px; letter-spacing:-.01em; display:flex; align-items:center; gap:6px; }
-  .more p{ font-size:14px; color:var(--muted); margin-top:2px; }
-  .more a:hover h4{ color:var(--accent); }
-  .more-note{ margin-top:20px; font-size:15px; color:var(--muted); }
-  .ulink{ color:var(--ink); font-weight:500; text-decoration:underline; text-decoration-color:var(--line-2); text-underline-offset:4px; text-decoration-thickness:1.5px; }
-  .ulink:hover{ text-decoration-color:var(--ink); }
-
-  /* VOICE */
-  .steps{ list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:40px; }
-  @media(max-width:980px){ .steps{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media(max-width:560px){ .steps{ grid-template-columns:1fr; } }
-  .step{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px; display:flex; flex-direction:column; }
-  .step .n{ font-family:var(--mono); color:var(--accent); font-size:14px; }
-  .step h3{ font-size:17px; margin-top:12px; letter-spacing:-.01em; }
-  .step p{ font-size:15px; color:var(--body); margin-top:6px; }
-  .proof{ margin-top:auto; padding-top:14px; font-size:13px; font-weight:500; display:flex; align-items:center; gap:6px; }
-  .proof.real{ color:var(--ok); }
-  .proof.sim{ color:var(--muted); }
-  .voice-more{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; margin-top:24px; align-items:start; }
-  @media(max-width:900px){ .voice-more{ grid-template-columns:1fr; } }
-  .frame{ background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-  .frame img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); }
-  .frame figcaption{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; padding:14px 18px; font-size:14px; color:var(--muted); }
-  .frame figcaption a{ display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-weight:500; }
-  details.log{ background:var(--surface); border:1px solid var(--line); border-radius:12px; }
-  details.log summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px; font-weight:500; min-height:56px; }
-  details.log summary::-webkit-details-marker{ display:none; }
-  details.log summary svg{ transition:transform .25s var(--ease); color:var(--muted); }
-  details.log[open] summary svg{ transform:rotate(180deg); }
-  .lines{ padding:0 20px 20px; display:flex; flex-direction:column; gap:10px; }
-  .ln{ max-width:88%; font-size:15px; line-height:1.5; padding:10px 14px; border-radius:12px; }
-  .ln b{ display:block; font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px; }
-  .ln.ai{ align-self:flex-start; background:var(--dark); color:var(--on-dark); border-bottom-left-radius:4px; }
-  .ln.ai b{ color:var(--accent-soft); }
-  .ln.ag{ align-self:flex-end; background:var(--soft); color:var(--ink); border-bottom-right-radius:4px; }
-  .ln.ag b{ color:var(--muted); }
-  .lines .src{ font-size:13px; color:var(--muted); margin-top:4px; }
-  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
-  .chips span{ font-size:13px; color:var(--text); background:var(--soft); border-radius:999px; padding:6px 12px; }
-
-  /* STACK + ABOUT */
-  .about{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:56px; margin-top:40px; align-items:start; }
-  @media(max-width:900px){ .about{ grid-template-columns:1fr; gap:36px; } }
-  .about p{ color:var(--body); max-width:60ch; }
-  .about p + p{ margin-top:14px; }
-  .skills{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 24px; }
-  @media(max-width:520px){ .skills{ grid-template-columns:1fr; } }
-  .skills div p:last-child{ margin-top:8px; color:var(--ink); }
-  .skills .wide{ grid-column:1 / -1; }
-
-  /* CONTACT */
-  .contact{ margin-top:104px; }
-  .contact-box{ background:var(--dark); color:#fff; border-radius:20px; padding:64px 56px; display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between; align-items:flex-end; }
-  @media(max-width:600px){ .contact{ margin-top:72px; } .contact-box{ padding:40px 24px; border-radius:16px; } }
-  .contact h2{ color:#fff; font-size:clamp(34px,4.4vw,48px); letter-spacing:-.03em; }
-  .contact p{ color:var(--on-dark-muted); font-size:18px; margin-top:12px; max-width:44ch; }
-  .contact-cta{ display:flex; flex-wrap:wrap; gap:12px; }
-  .contact .btn-light{ background:#fff; color:var(--ink); }
-  .contact .btn-light:hover{ background:#E9EBEE; }
-  .contact .btn-outline{ border-color:#3A3F47; color:#fff; background:transparent; }
-  .contact .btn-outline:hover{ border-color:#fff; }
-  footer{ padding:40px 0 56px; font-size:14px; color:var(--muted); }
-  .foot-in{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; }
-  .foot-in a{ display:inline-flex; align-items:center; gap:4px; }
-  .foot-in a:hover{ color:var(--ink); }
-
-  @media(prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .wave.rise span{ animation:none; } .arw,.play,.shot{ transition:none; } }
+  @media(max-width:1100px){
+    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g2{grid-template-columns:1fr}
+  }
+  @media(max-width:900px){
+    .lay{grid-template-columns:minmax(0,1fr)}
+    .side{min-width:0;position:sticky;top:0;z-index:10;height:auto;padding:12px 16px 0;gap:10px;border-right:0;border-bottom:1px solid var(--linha)}
+    .brand svg{width:32px;height:32px}
+    .brand-name{font-size:13px}
+    .nav{flex-direction:row;overflow-x:auto;gap:4px;margin:0 -16px;padding:0 12px 10px;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav .rot{display:none}
+    .nav a{padding:7px 10px;font-size:12px;gap:6px}
+    .nav a .ms{display:none}
+    .nav a.on{box-shadow:inset 0 -2px 0 var(--ouro)}
+    .side-foot{position:absolute;top:16px;right:16px;margin:0;padding:0;flex-direction:row;align-items:center;gap:12px}
+    .side-foot .where{display:none}
+    html{scroll-padding-top:110px}
+    main{padding:18px 16px 32px;gap:24px}
+    .hero{grid-template-columns:1fr}
+    .how{grid-template-columns:1fr;gap:20px}
+  }
+  @media(max-width:640px){
+    .hero h2{font-size:30px}
+    .hero-txt p{font-size:16px}
+    .commits{padding:22px}
+    .commits .big{font-size:44px}
+    .g2s{grid-template-columns:1fr}
+    .shots{grid-template-columns:1fr}
+    .proj .tb thead{display:none}
+    .proj .tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent)}
+    .proj .tb tr:last-child{border-bottom:0}
+    .proj .tb td{padding:0;border:0}
+    .proj .tb .nm{white-space:normal}
+    .proj .tb .wh{grid-column:1;grid-row:2;font-size:12px}
+    .proj .tb .ds{grid-column:1 / -1}
+    .proj .tb .st{grid-column:2;grid-row:1}
+    .job{grid-template-columns:1fr;gap:4px}
+    .stack div{grid-template-columns:1fr;gap:2px}
+    .contact{padding:24px}
+    .contact h2{font-size:24px}
+    .btn{padding:10px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="lay">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17zM3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.8 18.2A1.6 1.6 0 0 0 6.2 20.5h11.6a1.6 1.6 0 0 0 1.4-2.3L14 9.5v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  </defs>
-</svg>
-
-<!-- NAV -->
-<nav class="nav" id="nav" aria-label="Main">
-  <div class="wrap nav-in">
-    <a href="#top" class="who"><span class="tile">GB</span><span>Gabriel Belcastro</span></a>
-    <div class="links">
-      <a href="#experiencia" class="nav-link" data-sec="experiencia"><span data-pt="Experiência">Experience</span></a>
-      <a href="#projetos" class="nav-link" data-sec="projetos"><span data-pt="Projetos">Projects</span></a>
-      <a href="#voz" class="nav-link" data-sec="voz"><span data-pt="IA de voz">Voice AI</span></a>
-      <a href="#sobre" class="nav-link" data-sec="sobre"><span data-pt="Sobre">About</span></a>
-    </div>
-    <div class="nav-act">
-      <button class="lang" type="button" data-lang-btn aria-label="Language / Idioma"><span class="l-en">EN</span> · <span class="l-pt">PT</span></button>
-      <a href="#contato" class="btn btn-dark"><span data-pt="Falar comigo">Get in touch</span></a>
-    </div>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
+<aside class="side">
+  <a class="brand" href="#top">
+    <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#c5a059" stroke-width="1.3"/><text x="24" y="29.5" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="16" fill="#e9c176" letter-spacing="0.5">GB</text></svg>
+    <span class="brand-name">Gabriel<br><span>Belcastro</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <span class="rot" data-pt="Portfólio">Portfolio</span>
+    <a href="#top" data-sec="top" class="on"><span class="ms" aria-hidden="true">dashboard</span><span data-pt="Visão geral">Overview</span></a>
+    <a href="#projetos" data-sec="projetos"><span class="ms" aria-hidden="true">deployed_code</span><span data-pt="Projetos">Projects</span></a>
+    <a href="#voz" data-sec="voz"><span class="ms" aria-hidden="true">call</span><span data-pt="Ligação da Clara">Clara's call</span></a>
+    <a href="#experiencia" data-sec="experiencia"><span class="ms" aria-hidden="true">work_history</span><span data-pt="Experiência">Experience</span></a>
+    <a href="#sobre" data-sec="sobre"><span class="ms" aria-hidden="true">memory</span><span data-pt="Como eu trabalho">How I work</span></a>
+    <a href="#contato" data-sec="contato"><span class="ms" aria-hidden="true">mail</span><span data-pt="Contato">Contact</span></a>
+  </nav>
+  <div class="side-foot">
+    <span class="selo s-ok" data-pt="disponível">available</span>
+    <span class="where"><span data-pt="Vagas remotas e freelance">Remote roles and freelance</span><br><span data-pt="Rio de Janeiro, Brasil">Rio de Janeiro, Brazil</span></span>
+    <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
   </div>
-  <div id="mobileMenu">
-    <a href="#experiencia" class="m-link"><span data-pt="Experiência">Experience</span></a>
-    <a href="#projetos" class="m-link"><span data-pt="Projetos">Projects</span></a>
-    <a href="#voz" class="m-link"><span data-pt="IA de voz">Voice AI</span></a>
-    <a href="#sobre" class="m-link"><span data-pt="Sobre">About</span></a>
-    <div class="m-foot">
-      <button class="lang" type="button" data-lang-btn aria-label="Language / Idioma"><span class="l-en">EN</span> · <span class="l-pt">PT</span></button>
-      <a href="#contato" class="btn btn-dark m-link-btn"><span data-pt="Falar comigo">Get in touch</span></a>
-    </div>
-  </div>
-</nav>
+</aside>
 
-<!-- HERO -->
-<header id="top" class="hero">
-  <div class="wrap hero-grid">
+<main>
+
+  <!-- OVERVIEW -->
+  <header class="top" id="top">
     <div>
-      <p class="avail"><i aria-hidden="true"></i><span data-pt="Disponível para vagas remotas e freelance">Open to remote roles and freelance</span></p>
-      <h1>Gabriel Belcastro</h1>
-      <p class="role" data-pt="Engenheiro de IA aplicada · agentes, automação e IA de voz">Applied AI engineer · agents, automation and voice AI</p>
-      <p class="pitch" data-pt="Construo agentes, automações, painéis e assistentes de voz que fazem o trabalho de verdade numa operação real. Vim da linha de frente: quase três anos emitindo passagens num balcão de milhas antes de automatizar o meu próprio trabalho, sozinho, com Claude Code.">I build agents, automations, dashboards and voice assistants that do the actual work in a real operation. I came from the front line: almost three years issuing flight tickets at a miles desk before I automated my own job, solo, with Claude Code.</p>
-      <div class="cta">
-        <a href="mailto:gabrielbelcastro.contatos@gmail.com" class="btn btn-primary"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg><span data-pt="Mandar e-mail">Email me</span></a>
-        <a href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn<svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a>
-        <a href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener" class="btn btn-ghost">GitHub<svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a>
-      </div>
-      <p class="where" data-pt="Rio de Janeiro, Brasil · Trabalho remoto">Rio de Janeiro, Brazil · Remote</p>
+      <h1 data-pt="Visão geral">Overview</h1>
+      <p data-pt="Engenheiro de IA aplicada · agentes, automação e IA de voz">Applied AI engineer · agents, automation and voice AI</p>
     </div>
+    <div class="row-btns">
+      <a class="btn btn-s" href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener">LinkedIn<span class="ms" aria-hidden="true">open_in_new</span></a>
+      <a class="btn btn-p" href="mailto:gabrielbelcastro.contatos@gmail.com"><span class="ms" aria-hidden="true">mail</span><span data-pt="Mandar e-mail">Email me</span></a>
+    </div>
+  </header>
 
-    <section class="call dark" aria-labelledby="callTitle">
-      <p class="mono"><span data-pt="Ouça · Ligação de teste">Listen · Test call</span> · <span class="num">1:42</span></p>
-      <h2 id="callTitle" data-pt="Clara, a assistente de voz da Domus, pede o reembolso da taxa de embarque de um no-show, até o protocolo.">Clara, Domus's voice assistant, claims a no-show boarding-fee refund, all the way to the protocol number.</h2>
+  <section class="hero" aria-label="Intro">
+    <div class="hero-txt">
+      <span class="rot" data-pt="Do balcão de milhas para a IA">From the miles desk to AI</span>
+      <h2 data-pt="Automatizei o balcão onde eu trabalhava">I automated the desk I used to work at</h2>
+      <hr />
+      <p data-pt="Passei mais de dois anos emitindo passagens com milhas. Depois construí, sozinho e com Claude Code, o sistema que roda a operação da Domus: o painel, os agentes que leem as contas todo dia e a Clara, a assistente que liga para a companhia aérea.">I spent over two years issuing flight tickets with miles. Then I built, solo and with Claude Code, the system that runs Domus's operation: the dashboard, the agents that read every account each day, and Clara, the assistant that calls the airline.</p>
+    </div>
+    <div class="card commits">
+      <span class="rot" data-pt="Commits em 2026">Commits in 2026</span>
+      <span class="big num"><span data-pt="9.067">9,067</span><small>commits</small></span>
+      <p data-pt="Em 25 repositórios, de março a novembro. Contados no GitHub; o código da Domus é privado.">Across 25 repositories, March to November. Counted on GitHub; the Domus code is private.</p>
+    </div>
+  </section>
+
+  <section class="g2s" aria-label="Numbers">
+    <div class="card stat"><div class="ic"><span class="ms" aria-hidden="true">deployed_code</span></div><div><b class="num">13</b><span data-pt="projetos em produção na Domus, feitos sozinho">projects in production at Domus, built solo</span></div></div>
+    <div class="card stat"><div class="ic"><span class="ms" aria-hidden="true">trending_down</span></div><div><b class="num">~600</b><span data-pt="emissões por mês no balcão de milhas">tickets a month at the miles desk</span></div></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="card proj" id="projetos">
+    <span id="work" aria-hidden="true"></span>
+    <div class="card-head">
+      <h2 class="h3"><span class="ms" aria-hidden="true">deployed_code</span><span data-pt="Projetos">Projects</span></h2>
+      <span class="note" data-pt="Agentes, painéis e extensões em uso numa operação real">Agents, dashboards and extensions in use in a real operation</span>
+    </div>
+    <table class="tb">
+      <thead><tr><th data-pt="Projeto">Project</th><th data-pt="Onde">Where</th><th data-pt="O que faz">What it does</th><th data-pt="Estado">Status</th></tr></thead>
+      <tbody>
+        <tr><td class="nm"><a href="https://domuspi.com.br/central-de-atendimento.html" target="_blank" rel="noopener"><span data-pt="Central de atendimento">Call center</span><span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">Domus</td><td class="ds" data-pt="A Clara liga para a companhia aérea e pede o reembolso de no-show até o protocolo.">Clara calls the airline and claims no-show refunds through to the protocol number.</td><td class="st"><span class="selo s-at" data-pt="em teste">in testing</span></td></tr>
+        <tr><td class="nm"><a href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener"><span data-pt="Painel Domus">Domus dashboard</span><span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">Domus</td><td class="ds" data-pt="Saldo real de cada conta, custo de cada API e o estado dos agentes do dia.">Real balance of every account, the cost of every API and the state of the day's agents.</td><td class="st"><span class="selo s-ok" data-pt="em produção">in production</span></td></tr>
+        <tr><td class="nm" data-pt="Leitura de saldo e extrato">Balance and statement reading</td><td class="wh">Domus</td><td class="ds" data-pt="Agentes que leem todo dia as contas Azul e Smiles e alimentam o painel.">Agents that read every Azul and Smiles account each day and feed the dashboard.</td><td class="st"><span class="selo s-ok" data-pt="em produção">in production</span></td></tr>
+        <tr><td class="nm" data-pt="Conciliação de emissões">Ticket reconciliation</td><td class="wh">Domus</td><td class="ds" data-pt="Cruza cada localizador do extrato com o que foi vendido.">Matches every booking code in the statement against what was sold.</td><td class="st"><span class="selo s-ok" data-pt="em produção">in production</span></td></tr>
+        <tr><td class="nm" data-pt="Coleta de no-show">No-show collection</td><td class="wh">Domus</td><td class="ds" data-pt="Acha os bilhetes que não voaram e monta a fila de taxas a pedir de volta.">Finds the tickets that were never flown and builds the queue of fees to claim back.</td><td class="st"><span class="selo s-ok" data-pt="em produção">in production</span></td></tr>
+        <tr><td class="nm" data-pt="Cadastro em promoções">Promo enrollment</td><td class="wh">Domus</td><td class="ds" data-pt="Vigia as páginas oficiais e cadastra todas as contas quando sai promoção.">Watches the official pages and enrolls every account when a promotion goes live.</td><td class="st"><span class="selo s-ok" data-pt="em produção">in production</span></td></tr>
+        <tr><td class="nm"><a href="capturador-azul.html">Capturador Azul<span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">Domus</td><td class="ds" data-pt="Extensão da equipe: contas no site da Azul, preço por trecho e Pontos + Dinheiro. Senha e cartão nunca chegam a ela.">The team's extension: accounts on the Azul website, price per leg and Points + Cash. Passwords and cards never reach it.</td><td class="st"><span class="selo s-ok" data-pt="em uso pela equipe">used by the team</span></td></tr>
+        <tr><td class="nm"><a href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener">Capturador Smiles<span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">Labs Aero</td><td class="ds" data-pt="Extensão na Chrome Web Store: captura o extrato e preenche a emissão no site da Smiles.">Chrome Web Store extension: captures the statement and fills in the booking on the Smiles website.</td><td class="st"><span class="selo s-ok" data-pt="publicada">published</span></td></tr>
+        <tr><td class="nm">WhatsApp Milhas</td><td class="wh">Labs Aero</td><td class="ds" data-pt="Lê fotos de bilhetes no WhatsApp com IA e monta a planilha.">Reads ticket photos on WhatsApp with AI and builds the spreadsheet.</td><td class="st"><span class="selo s-ne" data-pt="projeto">project</span></td></tr>
+        <tr><td class="nm" data-pt="Transcrevedor de documentos">Document transcriber</td><td class="wh">Labs Aero</td><td class="ds" data-pt="Extrai dados de RG, CNH e passaporte por IA.">Extracts data from IDs, driver's licenses and passports with AI.</td><td class="st"><span class="selo s-ne" data-pt="projeto">project</span></td></tr>
+        <tr><td class="nm"><a href="https://viajagencia.com.br" target="_blank" rel="noopener"><span data-pt="Viajá Turismo e Turistaê">Viajá Turismo and Turistaê</span><span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">Sites</td><td class="ds" data-pt="Sites de agências de viagem, com cotação pelo WhatsApp.">Travel agency websites, with WhatsApp quoting.</td><td class="st"><span class="selo s-ok" data-pt="no ar">live</span></td></tr>
+      </tbody>
+    </table>
+    <p class="proj-note"><span data-pt="Outros bots, sites e ferramentas estão no">Other bots, websites and tools are on</span> <a href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
+
+  <section aria-labelledby="shotsTitle" style="display:flex;flex-direction:column;gap:14px">
+    <h2 class="rot" id="shotsTitle" data-pt="Telas reais, com dados fictícios">Real screens, with fictitious data</h2>
+    <div class="shots">
+      <a class="card shot" href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener">
+        <img src="screenshots/domus-painel.jpg" alt="Painel Domus em demonstração" loading="lazy" width="1280" height="800" />
+        <span class="cap"><span data-pt="Domus · demonstração aberta">Domus · open demo</span><b><span data-pt="Painel Domus">Domus dashboard</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
+      </a>
+      <a class="card shot" href="https://domuspi.com.br/central-de-atendimento.html" target="_blank" rel="noopener">
+        <img src="screenshots/domus-central.jpg" alt="Página da Central de atendimento Domus" loading="lazy" width="1280" height="800" />
+        <span class="cap"><span data-pt="Domus · IA de voz">Domus · voice AI</span><b><span data-pt="Central de atendimento">Call center</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
+      </a>
+      <a class="card shot" href="https://domuspi.com.br/servicos.html#t-provas" target="_blank" rel="noopener">
+        <img src="screenshots/domus-servicos.jpg" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" />
+        <span class="cap"><span data-pt="Domus · site no ar">Domus · live website</span><b><span data-pt="Serviços da Domus">Domus services</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
+      </a>
+      <a class="card shot" href="capturador-azul.html">
+        <img src="screenshots/capturador-azul-card.jpg" alt="Capturador Azul, extensão da equipe" loading="lazy" width="1280" height="800" />
+        <span class="cap"><span data-pt="Domus · extensão da equipe">Domus · team extension</span><b>Capturador Azul</b></span>
+      </a>
+      <a class="card shot" href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener">
+        <img src="screenshots/capturador-smiles-acao.jpg" alt="Capturador Smiles em ação no site da Smiles" loading="lazy" />
+        <span class="cap"><span>Labs Aero · Chrome Web Store</span><b>Capturador Smiles<span class="ms" aria-hidden="true">open_in_new</span></b></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="g2">
+    <!-- VOICE -->
+    <div class="card clara" id="voz">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <h2 class="h3"><span class="ms" aria-hidden="true">call</span><span data-pt="Ligação de teste da Clara">Clara's test call</span></h2>
+        <span class="selo s-at" data-pt="em teste">in testing</span>
+      </div>
+      <p data-pt="A Clara liga para a central da Azul, passa pela URA e pede o reembolso da taxa de embarque de um no-show, até o protocolo. Num domingo em que medi, a espera na linha chegou perto de uma hora; agora a equipe só acompanha ao vivo.">Clara calls Azul's call center, gets through the IVR and claims the boarding-fee refund of a no-show, all the way to the protocol number. On one Sunday I measured, the hold came close to an hour; now the team just follows along live.</p>
       <div class="player" id="player">
         <button class="play" id="playBtn" type="button" aria-label="Play">
           <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
@@ -326,151 +356,17 @@
         <span><i aria-hidden="true"></i><span data-pt="Voz feminina: Clara, gerada por IA">Female voice: Clara, AI-generated</span></span>
         <span><i class="ag" aria-hidden="true"></i><span data-pt="Voz masculina: atendente simulado">Male voice: simulated agent</span></span>
       </div>
-      <p class="call-note" data-pt="A conversa foi testada com um atendente simulado. A navegação da URA e a detecção de atendente foram medidas em ligações reais para a Azul. A ligação é em português.">The conversation was tested against a simulated agent. IVR navigation and agent detection were measured on real calls to Azul. The call is in Portuguese.</p>
-      <a href="#voz" class="call-link"><span data-pt="Como funciona e a transcrição">How it works, and the transcript</span><svg class="arw" width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></a>
-    </section>
-  </div>
-</header>
-
-<!-- STATS -->
-<section class="stats" aria-label="Numbers">
-  <div class="wrap stats-in">
-    <div class="stat"><b class="num" data-pt="9.067">9,067</b><span data-pt="commits em 25 repositórios, mar–nov 2026">commits across 25 repos, Mar–Nov 2026</span></div>
-    <div class="stat"><b>13</b><span data-pt="projetos em produção na Domus, feitos sozinho">projects in production at Domus, built solo</span></div>
-    <div class="stat"><b>~600</b><span data-pt="emissões por mês no balcão de milhas">tickets a month at the miles desk</span></div>
-  </div>
-</section>
-
-<main>
-<!-- EXPERIENCE -->
-<section id="experiencia" class="sec">
-  <span id="experience" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="sec-head"><h2 data-pt="Experiência">Experience</h2></div>
-    <ol class="timeline">
-      <li class="job">
-        <p class="when" data-pt="ago 2026 – hoje">Aug 2026 – present</p>
-        <div>
-          <h3>Domus <span class="at" data-pt="· Engenheiro de IA e automação (solo)">· AI and automation engineer (solo)</span></h3>
-          <p data-pt="O sistema operacional de uma agência de milhas, construído sozinho com Claude Code. O código é privado.">The operating system of a miles agency, built solo with Claude Code. The code is private.</p>
-          <ul>
-            <li data-pt="Central de atendimento por voz: a Clara liga para a companhia aérea, navega a URA e pede o reembolso de no-show até o protocolo.">Voice call center: Clara calls the airline, navigates the IVR and claims no-show refunds through to the protocol number.</li>
-            <li data-pt="Painel em produção com o saldo real de milhas de cada conta, o custo de cada API e o estado dos agentes que rodam sozinhos todo dia.">Production dashboard with the real miles balance of every account, the cost of every API and the state of agents that run unattended every day.</li>
-            <li data-pt="13 projetos em volta: leitura de saldo e extrato, conciliação de emissões, aviso de no-show, cadastro em promoções, extensão da equipe e bots de WhatsApp.">13 projects around it: balance and statement reading, ticket reconciliation, no-show alerts, promo enrollment, the team's extension and WhatsApp bots.</li>
-            <li class="num" data-pt="8.278 commits em 14 repositórios privados, em 102 dias.">8,278 commits across 14 private repositories in 102 days.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="job">
-        <p class="when">2026</p>
-        <div>
-          <h3>Labs Aero <span class="at" data-pt="· Fundador">· Founder</span></h3>
-          <p data-pt="Ferramentas para o mercado de milhas, começando pelo meu próprio balcão: o Capturador Smiles, extensão publicada na Chrome Web Store que nasceu como SaaS com login, assinatura e cofre de senhas criptografado.">Tools for the airline-miles market, starting with my own desk: Capturador Smiles, a Chrome Web Store extension that started as a SaaS with login, subscription and an encrypted password vault.</p>
-        </div>
-      </li>
-      <li class="job">
-        <p class="when">2023 – 2026</p>
-        <div>
-          <h3 data-pt="Operação de milhas de alto volume · Emissor sênior e treinador de equipe">High-volume miles operation · Senior ticketing agent and team trainer</h3>
-          <p data-pt="Cerca de 600 emissões por mês. Ali aprendi onde o tempo se perde: no telefone, no extrato que não fecha, na mesma tela aberta cem vezes. Comecei a automatizar o meu próprio trabalho, uma emissão de cada vez.">About 600 tickets a month. That's where I learned where time gets lost: on the phone, in statements that don't reconcile, in the same screen opened a hundred times. I started automating my own job, one ticket at a time.</p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projetos" class="sec">
-  <span id="work" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 data-pt="Projetos em destaque">Selected projects</h2>
-      <p data-pt="Agentes, painéis e extensões em uso numa operação real">Agents, dashboards and extensions in use in a real operation</p>
-    </div>
-    <div class="grid">
-      <a class="card" href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener">
-        <span class="shot"><img src="screenshots/domus-painel.jpg" alt="Painel Domus em demonstração" loading="lazy" width="1280" height="800" /></span>
-        <span class="mono" data-pt="Domus · Demonstração aberta">Domus · Open demo</span>
-        <h3><span data-pt="Painel Domus">Domus dashboard</span><svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></h3>
-        <p class="d" data-pt="O painel de produção com dados fictícios: saldo de milhas por conta, rodadas dos agentes, no-show, conciliação e custo de cada API.">The production dashboard with fictitious data: miles balance per account, agent runs, no-shows, reconciliation and the cost of every API.</p>
-      </a>
-      <a class="card" href="https://domuspi.com.br/central-de-atendimento.html" target="_blank" rel="noopener">
-        <span class="shot"><img src="screenshots/domus-central.jpg" alt="Página da Central de atendimento Domus" loading="lazy" width="1280" height="800" /></span>
-        <span class="mono" data-pt="Domus · IA de voz">Domus · Voice AI</span>
-        <h3><span data-pt="Central de atendimento">Call center</span><svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></h3>
-        <p class="d" data-pt="A página pública da central por voz, com a ligação da Clara.">The public page of the voice call center, with Clara's call.</p>
-      </a>
-      <a class="card" href="capturador-azul.html">
-        <span class="shot"><img src="screenshots/capturador-azul-card.jpg" alt="Capturador Azul, extensão da equipe" loading="lazy" width="1280" height="800" /></span>
-        <span class="mono" data-pt="Domus · Extensão em uso pela equipe">Domus · Extension used by the team</span>
-        <h3>Capturador Azul<svg class="arw" width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></h3>
-        <p class="d" data-pt="Mostra as contas de cada emissor no site da Azul, registra pontos e taxas e calcula o preço por trecho e o de Pontos + Dinheiro. Senha e cartão nunca chegam a ela.">Shows each agent's accounts on the Azul website, records points and fees and prices each leg and the Points + Cash fare. Passwords and cards never reach it.</p>
-      </a>
-      <a class="card" href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener">
-        <span class="shot"><img src="screenshots/capturador-smiles-acao.jpg" alt="Capturador Smiles em ação no site da Smiles" loading="lazy" /></span>
-        <span class="mono">Labs Aero · Chrome Web Store</span>
-        <h3>Capturador Smiles<svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></h3>
-        <p class="d" data-pt="Captura o extrato e preenche a emissão no site da Smiles. Nasceu como SaaS; hoje é ferramenta interna de uma agência, com acesso por lista.">Captures the statement and fills in the booking on the Smiles website. Started as a SaaS; today an internal tool for one agency, with allow-list access.</p>
-      </a>
-      <a class="card" href="https://domuspi.com.br/servicos.html#t-provas" target="_blank" rel="noopener">
-        <span class="shot"><img src="screenshots/domus-servicos.jpg" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" /></span>
-        <span class="mono" data-pt="Domus · Site no ar">Domus · Live website</span>
-        <h3><span data-pt="Site da Domus">Domus website</span><svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></h3>
-        <p class="d" data-pt="Oferece a outras agências os robôs que rodam todo dia na operação: leitura de contas, promoções oficiais no grupo, cadastro automático e pontos que não voltaram.">Offers other agencies the robots that run every day in the operation: account reading, official promotions in the group, automatic enrollment and points that never came back.</p>
-      </a>
-    </div>
-
-    <ul class="more">
-      <li><span class="mono">Domus</span><h4 data-pt="Leitura de saldo e extrato">Balance and statement reading</h4><p data-pt="Agentes que leem todo dia o saldo e o extrato das contas Azul e Smiles e alimentam o painel.">Agents that read the balance and statement of every Azul and Smiles account each day and feed the dashboard.</p></li>
-      <li><span class="mono">Domus</span><h4 data-pt="Conciliação de emissões">Ticket reconciliation</h4><p data-pt="Cruza cada localizador do extrato com o que foi vendido e marca o que fecha e o que ficou pendente.">Matches every booking code in the statement against what was sold and flags what closes and what is still pending.</p></li>
-      <li><span class="mono">Domus</span><h4 data-pt="Coleta de no-show">No-show collection</h4><p data-pt="Acha os bilhetes que não voaram e monta a fila de taxas de embarque que a Clara liga para pedir de volta.">Finds the tickets that were never flown and builds the queue of boarding fees Clara calls to get back.</p></li>
-      <li><span class="mono">Domus</span><h4 data-pt="Cadastro automático em promoções">Automatic promo enrollment</h4><p data-pt="Vigia as páginas oficiais de promoção e cadastra todas as contas da agência assim que uma promoção sai.">Watches the official promo pages and enrolls every account of the agency as soon as a promotion goes live.</p></li>
-      <li><span class="mono">Labs Aero</span><h4>WhatsApp Milhas</h4><p data-pt="Lê fotos de bilhetes no WhatsApp com IA e monta a planilha.">Reads ticket photos on WhatsApp with AI and builds the spreadsheet.</p></li>
-      <li><span class="mono">Labs Aero</span><h4>Transcrevedor de Documentos</h4><p data-pt="Extrai dados de RG, CNH e passaporte por IA.">Extracts data from IDs, licenses and passports with AI.</p></li>
-      <li><a href="https://viajagencia.com.br" target="_blank" rel="noopener"><span class="mono">Site</span><h4>Viajá Turismo<svg class="arw ne" width="14" height="14" aria-hidden="true"><use href="#i-ne"/></svg></h4><p data-pt="Site de viagens com cotação pelo WhatsApp.">Travel website with WhatsApp quoting.</p></a></li>
-      <li><span class="mono">Site</span><h4>Turistaê</h4><p data-pt="Site para uma agência de viagens.">Website for a travel agency.</p></li>
-    </ul>
-    <p class="more-note"><span data-pt="Outros bots, sites e ferramentas estão no">Other bots, websites and tools are on</span> <a class="ulink" href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a></p>
-  </div>
-</section>
-
-<!-- VOICE -->
-<section id="voz" class="sec">
-  <div class="wrap">
-    <div class="sec-head"><h2 data-pt="Como a Clara faz uma ligação">How Clara makes a call</h2></div>
-    <p class="intro" data-pt="Para pegar de volta a taxa de embarque de um no-show, alguém precisa ligar para a central da Azul, passar pela URA e esperar na linha. Num domingo em que medi, a espera chegou perto de uma hora. A central da Domus faz esse caminho e deixa a equipe acompanhar cada ligação ao vivo.">Getting a no-show boarding fee back means calling Azul's call center, getting through the IVR and waiting on hold. On one Sunday I measured, the wait came close to an hour. The Domus call center walks that path and lets the team follow every call live.</p>
-    <ol class="steps">
-      <li class="step">
-        <span class="n">01</span>
-        <h3 data-pt="Parte de um pedido pronto">Starts from a ready request</h3>
-        <p data-pt="Os dados do titular e do bilhete vêm da fila de no-shows antes de discar.">The holder's and ticket's details come from the no-show queue before dialing.</p>
-      </li>
-      <li class="step">
-        <span class="n">02</span>
-        <h3 data-pt="Navega a URA sozinha">Navigates the IVR on its own</h3>
-        <p data-pt="Aperta as teclas da URA e reconhece quando um atendente humano entra na linha.">Presses the IVR keys and recognizes when a human agent comes on the line.</p>
-        <span class="proof real"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg><span data-pt="Medido em ligações reais">Measured on real calls</span></span>
-      </li>
-      <li class="step">
-        <span class="n">03</span>
-        <h3 data-pt="Conduz até o protocolo">Takes it to the protocol</h3>
-        <p data-pt="Segue um roteiro em passos: código da reserva, cancelamento, valor da taxa e forma do estorno.">Follows a step-by-step script: booking code, cancellation, fee amount and refund method.</p>
-        <span class="proof sim"><svg width="14" height="14" aria-hidden="true"><use href="#i-flask"/></svg><span data-pt="Testado com atendente simulado">Tested with a simulated agent</span></span>
-      </li>
-      <li class="step">
-        <span class="n">04</span>
-        <h3 data-pt="A equipe acompanha ao vivo">The team follows live</h3>
-        <p data-pt="Os dois lados gravados em separado, transcrição segundos depois de cada fala, CPF e cartão cobertos, e alerta quando a voz do atendente para de chegar.">Both sides recorded separately, transcript seconds after each line, ID and card numbers masked, and an alert when the agent's voice stops coming through.</p>
-      </li>
-    </ol>
-
-    <div class="voice-more">
-      <figure class="frame">
-        <img src="screenshots/domus-central.jpg" alt="Página da Central de atendimento Domus, com o player da ligação" loading="lazy" width="1280" height="800" />
-        <figcaption><span data-pt="A página pública da central, com o mesmo áudio.">The public call center page, with the same audio.</span><a href="https://domuspi.com.br/central-de-atendimento.html" target="_blank" rel="noopener"><span data-pt="Abrir a página">Open the page</span><svg class="arw ne" width="14" height="14" aria-hidden="true"><use href="#i-ne"/></svg></a></figcaption>
-      </figure>
+      <table class="tb steps">
+        <thead><tr><th data-pt="Etapa">Step</th><th data-pt="Como foi verificada">How it was verified</th></tr></thead>
+        <tbody>
+          <tr><td data-pt="Parte de um pedido pronto da fila">Starts from a ready request in the queue</td><td><span class="selo s-ok" data-pt="em produção">in production</span></td></tr>
+          <tr><td data-pt="Navega a URA sozinha">Navigates the IVR on its own</td><td><span class="selo s-ok" data-pt="medido em ligações reais">measured on real calls</span></td></tr>
+          <tr><td data-pt="Reconhece quando o atendente entra">Recognizes when the agent comes on</td><td><span class="selo s-ok" data-pt="medido em ligações reais">measured on real calls</span></td></tr>
+          <tr><td data-pt="Conduz a conversa até o protocolo">Takes the conversation to the protocol</td><td><span class="selo s-at" data-pt="atendente simulado">simulated agent</span></td></tr>
+        </tbody>
+      </table>
       <details class="log">
-        <summary><span data-pt="Ler a ligação inteira (em português)">Read the full call (in Portuguese)</span><svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <summary><span data-pt="Ler a ligação inteira (em português)">Read the full call (in Portuguese)</span><span class="ms" aria-hidden="true">expand_more</span></summary>
         <div class="lines">
           <div class="ln ai"><b>Clara · IA</b>Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.</div>
           <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Tudo bem, Clara. Me passa, por gentileza, o código da reserva?</div>
@@ -486,68 +382,95 @@
           <p class="src" data-pt="Rodada de teste com dados fictícios: reserva, voo e protocolo não são reais.">Test round with fictitious data: the booking, flight and protocol are not real.</p>
         </div>
       </details>
+      <div class="chips" aria-label="Stack">
+        <span data-pt="Voz: ElevenLabs">Voice: ElevenLabs</span>
+        <span>Python</span>
+        <span data-pt="Roteiro em passos">Step-by-step script</span>
+        <span data-pt="URA por tom (DTMF)">IVR by tone (DTMF)</span>
+        <span data-pt="Detecção de atendente">Agent detection</span>
+        <span data-pt="Transcrição ao vivo com dados cobertos">Live transcript with masking</span>
+        <span data-pt="App Android de ponte de áudio">Android audio-bridge app</span>
+      </div>
+      <p class="note" data-pt="Duração 1:42 · voz da Clara gerada por IA, atendente simulado · reserva e protocolo fictícios · a ligação é em português">Length 1:42 · Clara's voice is AI-generated, the agent is simulated · booking and protocol are fictitious · the call is in Portuguese</p>
     </div>
 
-    <div class="chips" aria-label="Stack">
-      <span data-pt="Voz: ElevenLabs">Voice: ElevenLabs</span>
-      <span>Python</span>
-      <span data-pt="Roteiro em passos">Step-by-step script</span>
-      <span data-pt="URA por tom (DTMF)">IVR by tone (DTMF)</span>
-      <span data-pt="Detecção de atendente">Agent detection</span>
-      <span data-pt="Transcrição ao vivo com dados cobertos">Live transcript with masking</span>
-      <span data-pt="App Android de ponte de áudio">Android audio-bridge app</span>
+    <!-- EXPERIENCE -->
+    <div class="card exp" id="experiencia">
+      <span id="experience" aria-hidden="true"></span>
+      <div class="card-head"><h2 class="h3"><span class="ms" aria-hidden="true">work_history</span><span data-pt="Experiência">Experience</span></h2></div>
+      <div class="job">
+        <span class="when num" data-pt="ago 2026 – hoje">Aug 2026 – present</span>
+        <div class="bd">
+          <span class="role" data-pt="Engenheiro de IA e automação">AI and automation engineer</span>
+          <span class="org" data-pt="Domus · sozinho">Domus · solo</span>
+          <span class="ds" data-pt="O sistema operacional de uma agência de milhas, construído sozinho com Claude Code. O código é privado.">The operating system of a miles agency, built solo with Claude Code. The code is private.</span>
+          <ul>
+            <li data-pt="Central de atendimento por voz: a Clara liga para a companhia aérea, navega a URA e pede o reembolso de no-show até o protocolo.">Voice call center: Clara calls the airline, navigates the IVR and claims no-show refunds through to the protocol number.</li>
+            <li data-pt="Painel em produção com o saldo real de milhas de cada conta, o custo de cada API e o estado dos agentes que rodam sozinhos todo dia.">Production dashboard with the real miles balance of every account, the cost of every API and the state of agents that run unattended every day.</li>
+            <li class="num" data-pt="8.278 commits em 14 repositórios privados, em 102 dias.">8,278 commits across 14 private repositories in 102 days.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <span class="when num">2026</span>
+        <div class="bd">
+          <span class="role" data-pt="Fundador">Founder</span>
+          <span class="org">Labs Aero</span>
+          <span class="ds" data-pt="Ferramentas para o mercado de milhas, começando pelo meu próprio balcão: o Capturador Smiles, extensão publicada na Chrome Web Store que nasceu como SaaS com login, assinatura e cofre de senhas criptografado.">Tools for the airline-miles market, starting with my own desk: Capturador Smiles, a Chrome Web Store extension that started as a SaaS with login, subscription and an encrypted password vault.</span>
+        </div>
+      </div>
+      <div class="job">
+        <span class="when num">2023 – 2026</span>
+        <div class="bd">
+          <span class="role" data-pt="Emissor sênior e treinador de equipe">Senior ticketing agent and team trainer</span>
+          <span class="org" data-pt="Operação de milhas de alto volume">High-volume miles operation</span>
+          <span class="ds" data-pt="Cerca de 600 emissões por mês. Ali aprendi onde o tempo se perde: no telefone, no extrato que não fecha, na mesma tela aberta cem vezes. Comecei a automatizar o meu próprio trabalho, uma emissão de cada vez.">About 600 tickets a month. That's where I learned where time gets lost: on the phone, in statements that don't reconcile, in the same screen opened a hundred times. I started automating my own job, one ticket at a time.</span>
+        </div>
+      </div>
+      <div class="edu"><span class="ms" aria-hidden="true">school</span><span data-pt="Técnico em Contabilidade, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)">Accounting technician, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ABOUT + STACK -->
-<section id="sobre" class="sec">
-  <span id="about" aria-hidden="true"></span><span id="numbers" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="sec-head"><h2 data-pt="Como eu trabalho">How I work</h2></div>
-    <div class="about">
-      <div>
-        <p data-pt="Vim da operação, por isso sei o que vale automatizar. Começo pelo trabalho que se repete e pelo que custa dinheiro quando dá errado.">I came from operations, so I know what's worth automating. I start with the work that repeats and with what costs money when it goes wrong.</p>
-        <p data-pt="Trabalho como uma empresa de uma pessoa só, com a IA como time: Claude Code com MCPs (Playwright, Chrome, Supabase) para construir, testar e publicar, e testes automatizados antes de cada entrega.">I work like a one-person company with AI as my team: Claude Code with MCPs (Playwright, Chrome, Supabase) to build, test and ship, with automated tests before each release.</p>
-      </div>
-      <div class="skills">
-        <div><p class="mono" data-pt="IA e voz">AI and voice</p><p>Claude Code, Claude API (Vision), ElevenLabs, DeepSeek</p></div>
-        <div><p class="mono" data-pt="Automação">Automation</p><p data-pt="Playwright, Puppeteer, n8n, extensões do Chrome (MV3)">Playwright, Puppeteer, n8n, Chrome extensions (MV3)</p></div>
-        <div><p class="mono" data-pt="Backend e dados">Backend and data</p><p>Python, Node.js, PHP 8, PostgreSQL, Supabase, Stripe</p></div>
-        <div><p class="mono">Infra</p><p data-pt="Docker, VPS própria, testes automatizados">Docker, own VPS, automated tests</p></div>
-        <div><p class="mono" data-pt="Programas de fidelidade">Loyalty programs</p><p>LATAM Pass, Smiles, TudoAzul, TAP, AAdvantage, Iberia, Qatar Airways</p></div>
-        <div><p class="mono" data-pt="Idiomas">Languages</p><p data-pt="Português nativo, inglês intermediário (leitura técnica e documentação)">Native Portuguese, intermediate English (technical reading and docs)</p></div>
-        <div class="wide"><p class="mono" data-pt="Formação">Education</p><p data-pt="Técnico em Contabilidade, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)">Accounting technician, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)</p></div>
-      </div>
+  <!-- HOW I WORK -->
+  <section class="card how" id="sobre">
+    <span id="about" aria-hidden="true"></span>
+    <div class="l">
+      <h2 class="h3"><span class="ms" aria-hidden="true">memory</span><span data-pt="Como eu trabalho">How I work</span></h2>
+      <p data-pt="Vim da operação, então sei o que vale automatizar: o trabalho que se repete e o que custa dinheiro quando dá errado.">I came from operations, so I know what's worth automating: the work that repeats and what costs money when it goes wrong.</p>
+      <p data-pt="Trabalho como uma empresa de uma pessoa só, com a IA como time: Claude Code com MCPs (Playwright, Chrome, Supabase) para construir, testar e publicar, e testes automatizados antes de cada entrega.">I work like a one-person company with AI as my team: Claude Code with MCPs (Playwright, Chrome, Supabase) to build, test and ship, with automated tests before each release.</p>
     </div>
-  </div>
-</section>
-</main>
-
-<!-- CONTACT -->
-<section id="contato" class="contact">
-  <span id="contact" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="contact-box dark">
-      <div>
-        <h2 data-pt="Vamos conversar.">Let's talk.</h2>
-        <p data-pt="Aberto a vagas remotas e projetos em IA aplicada: agentes, automação e IA de voz.">Open to remote roles and projects in applied AI: agents, automation and voice AI.</p>
-      </div>
-      <div class="contact-cta">
-        <a href="mailto:gabrielbelcastro.contatos@gmail.com" class="btn btn-light"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>gabrielbelcastro.contatos@gmail.com</a>
-        <button class="btn btn-outline" id="copyEmail" type="button"><span id="copyLabel" data-pt="Copiar e-mail">Copy email</span></button>
-        <a href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn<svg class="arw ne" width="16" height="16" aria-hidden="true"><use href="#i-ne"/></svg></a>
-      </div>
+    <div class="stack">
+      <div><span class="rot" data-pt="IA e voz">AI and voice</span><span>Claude Code, Claude API (Vision), ElevenLabs, DeepSeek</span></div>
+      <div><span class="rot" data-pt="Automação">Automation</span><span data-pt="Playwright, Puppeteer, n8n, extensões do Chrome (MV3)">Playwright, Puppeteer, n8n, Chrome extensions (MV3)</span></div>
+      <div><span class="rot" data-pt="Backend e dados">Backend and data</span><span>Python, Node.js, PHP 8, PostgreSQL, Supabase, Stripe</span></div>
+      <div><span class="rot">Infra</span><span data-pt="Docker, VPS própria, testes automatizados">Docker, own VPS, automated tests</span></div>
+      <div><span class="rot" data-pt="Domínio">Domain</span><span data-pt="LATAM Pass, Smiles, TudoAzul, TAP, AAdvantage, Iberia e Qatar Airways por dentro, do balcão à emissão">LATAM Pass, Smiles, TudoAzul, TAP, AAdvantage, Iberia and Qatar Airways from the inside, desk to ticket</span></div>
+      <div><span class="rot" data-pt="Idiomas">Languages</span><span data-pt="Português nativo, inglês intermediário (leitura técnica e documentação)">Native Portuguese, intermediate English (technical reading and docs)</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap foot-in">
+  <!-- CONTACT -->
+  <section class="contact" id="contato">
+    <span id="contact" aria-hidden="true"></span>
+    <div class="l">
+      <h2 data-pt="Vamos conversar">Let's talk</h2>
+      <span data-pt="Vagas remotas e projetos de agentes, automação e IA de voz.">Remote roles and projects in agents, automation and voice AI.</span>
+      <span class="num">gabrielbelcastro.contatos@gmail.com</span>
+    </div>
+    <div class="row-btns">
+      <a class="btn btn-s" href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-s" href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn btn-s" id="copyEmail" type="button"><span class="ms" aria-hidden="true">content_copy</span><span id="copyLabel" data-pt="Copiar e-mail">Copy email</span></button>
+      <a class="btn btn-p" href="mailto:gabrielbelcastro.contatos@gmail.com"><span class="ms" aria-hidden="true">mail</span><span data-pt="Mandar e-mail">Email me</span></a>
+    </div>
+  </section>
+
+  <footer>
     <span>© 2026 Gabriel Belcastro</span>
-    <a href="https://labsaero.com" target="_blank" rel="noopener">labsaero.com<svg width="14" height="14" aria-hidden="true"><use href="#i-ne"/></svg></a>
-  </div>
-</footer>
+    <a href="https://labsaero.com" target="_blank" rel="noopener">labsaero.com</a>
+  </footer>
+</main>
+</div>
 
 <script>
   (function(){
@@ -578,15 +501,11 @@
 
     // waveform of the real call (RMS of 96 slices)
     var PEAKS=[83,85,86,81,57,71,63,66,81,64,77,60,59,64,78,66,96,56,80,65,12,4,79,78,84,80,82,71,76,74,45,67,79,82,80,54,72,50,54,77,76,80,69,71,70,81,83,79,64,85,75,81,80,56,58,77,67,81,70,64,86,67,56,62,85,52,73,85,78,76,16,79,75,57,69,80,67,69,75,69,80,77,73,62,99,100,56,71,56,77,79,50,74,70,70,60];
-    function halve(a){ var h=[]; for(var j=0;j<a.length;j+=2) h.push(Math.max(a[j],a[j+1])); return h; }
+    function halve(a){ var h=[]; for(var j=0;j<a.length;j+=2) h.push(Math.max(a[j],a[j+1]===undefined?a[j]:a[j+1])); return h; }
     PEAKS=halve(PEAKS);
-    if(matchMedia('(max-width:600px)').matches) PEAKS=halve(PEAKS.concat(PEAKS.length%2?[PEAKS[PEAKS.length-1]]:[]));
+    if(matchMedia('(max-width:600px)').matches) PEAKS=halve(PEAKS);
     var bars=[], mn=Math.min.apply(null,PEAKS), mx=Math.max.apply(null,PEAKS);
-    PEAKS.forEach(function(v,i){ var s=document.createElement('span'); s.style.height=(12+88*Math.pow((v-mn)/(mx-mn),1.6))+'%'; s.style.animationDelay=(i*10)+'ms'; wave.appendChild(s); bars.push(s); });
-    if('IntersectionObserver' in window){
-      var wio=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ wave.classList.add('rise'); wio.disconnect(); } });
-      wio.observe(wave);
-    }
+    PEAKS.forEach(function(v){ var s=document.createElement('span'); s.style.height=(12+88*Math.pow((v-mn)/(mx-mn),1.6))+'%'; wave.appendChild(s); bars.push(s); });
     var player=document.getElementById('player'), tCur=document.getElementById('tCur'), tDur=document.getElementById('tDur');
     function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
     function dur(){ return (isFinite(audio.duration) && audio.duration>0) ? audio.duration : 102.3; }
@@ -615,17 +534,27 @@
     });
     apply(lang);
 
-    // mobile menu
-    var mb=document.getElementById('menuBtn'), mm=document.getElementById('mobileMenu');
-    mb.addEventListener('click',function(){ var open=mm.style.display==='flex'; mm.style.display=open?'none':'flex'; mb.setAttribute('aria-expanded',String(!open)); });
-    mm.querySelectorAll('a').forEach(function(l){ l.addEventListener('click',function(){ mm.style.display='none'; mb.setAttribute('aria-expanded','false'); }); });
-
     // current section in the nav
-    var links=document.querySelectorAll('.nav-link');
-    if('IntersectionObserver' in window){
-      var sio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(l){ l.classList.toggle('active', l.dataset.sec===e.target.id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
-      ['experiencia','projetos','voz','sobre'].forEach(function(id){ sio.observe(document.getElementById(id)); });
+    var links=document.querySelectorAll('.nav a[data-sec]');
+    function mark(id){
+      links.forEach(function(l){ var on=l.dataset.sec===id; l.classList.toggle('on', on); if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current'); });
+      var cur=document.querySelector('.nav a.on'), nav=document.getElementById('nav');
+      if(cur && nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:cur.offsetLeft-12,behavior:'smooth'});
     }
+    var ids=['top','projetos','voz','experiencia','sobre','contato'];
+    function onScroll(){
+      var y=window.innerHeight*0.35, best='top';
+      if(Date.now()<lock) return;
+      var bestTop=-Infinity;
+      ids.forEach(function(id){ var el=document.getElementById(id); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=y && t>bestTop+8){ best=id; bestTop=t; } });
+      if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) best='contato';
+      mark(best);
+    }
+    var lock=0;
+    links.forEach(function(l){ l.addEventListener('click', function(){ mark(l.dataset.sec); lock=Date.now()+900; }); });
+    var tick=false;
+    window.addEventListener('scroll', function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; onScroll(); }); } }, {passive:true});
+    onScroll();
 
     // copy email
     var cb=document.getElementById('copyEmail'), cl=document.getElementById('copyLabel');
