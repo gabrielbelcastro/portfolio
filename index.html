@@ -136,8 +136,8 @@
 
   /* STATS */
   .stats{ background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .stats-in{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; padding-top:32px; padding-bottom:32px; }
-  @media(max-width:860px){ .stats-in{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .stats-in{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding-top:32px; padding-bottom:32px; }
+  @media(max-width:600px){ .stats-in{ grid-template-columns:minmax(0,1fr); } }
   .stat b{ display:block; font-size:36px; font-weight:600; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums; }
   .stat span{ display:block; font-size:14px; color:var(--muted); margin-top:4px; }
 
@@ -337,8 +337,7 @@
   <div class="wrap stats-in">
     <div class="stat"><b class="num" data-pt="9.067">9,067</b><span data-pt="commits em 25 repositórios, mar–nov 2026">commits across 25 repos, Mar–Nov 2026</span></div>
     <div class="stat"><b>13</b><span data-pt="projetos em produção na Domus, feitos sozinho">projects in production at Domus, built solo</span></div>
-    <div class="stat"><b>~50%</b><span data-pt="menos tempo por emissão com IA">less time per ticket with AI</span></div>
-    <div class="stat"><b>~50</b><span data-pt="colegas treinados no balcão">colleagues trained at the desk</span></div>
+    <div class="stat"><b>~600</b><span data-pt="emissões por mês no balcão de milhas">tickets a month at the miles desk</span></div>
   </div>
 </section>
 
@@ -373,7 +372,7 @@
         <p class="when">2023 – 2026</p>
         <div>
           <h3 data-pt="Operação de milhas de alto volume · Emissor sênior e treinador de equipe">High-volume miles operation · Senior ticketing agent and team trainer</h3>
-          <p data-pt="Cerca de 600 emissões por mês e uns 50 colegas treinados. Ali aprendi onde o tempo se perde: no telefone, no extrato que não fecha, na mesma tela aberta cem vezes. Comecei a automatizar o meu próprio trabalho e cortei pela metade o tempo de cada emissão.">About 600 tickets a month and some 50 colleagues trained. That's where I learned where time gets lost: on the phone, in statements that don't reconcile, in the same screen opened a hundred times. I started automating my own job and cut the time per ticket in half.</p>
+          <p data-pt="Cerca de 600 emissões por mês. Ali aprendi onde o tempo se perde: no telefone, no extrato que não fecha, na mesma tela aberta cem vezes. Comecei a automatizar o meu próprio trabalho, uma emissão de cada vez.">About 600 tickets a month. That's where I learned where time gets lost: on the phone, in statements that don't reconcile, in the same screen opened a hundred times. I started automating my own job, one ticket at a time.</p>
         </div>
       </li>
     </ol>
