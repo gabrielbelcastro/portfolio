@@ -72,6 +72,8 @@
   .shots{padding-top:48px}
   .shot{overflow:hidden}
   .shot img{width:100%;border-bottom:1px solid var(--linha);background:#fff}
+  .shot-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .shot-pair .shot img{border-bottom:1px solid var(--linha)}
   .shot figcaption{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px}
   .shot figcaption b{font-size:14.5px;font-weight:600;color:var(--txt)}
   .shot figcaption span{font-size:14px;color:var(--txt-2);max-width:90ch}
@@ -108,6 +110,7 @@
     .g3{grid-template-columns:1fr}
   }
   @media(max-width:640px){
+    .shot-pair{grid-template-columns:1fr;gap:20px}
     .wrap{padding:0 16px}
     .band .brand-name{display:none}
     .hero{padding-top:36px}
@@ -162,14 +165,16 @@
       <img src="screenshots/capturador-azul-busca.jpg" alt="Azul flight search from Campinas to Recife with the Capturador Azul side panel open on the right, showing route, dates, points, fees and price per leg" width="1833" height="1006" />
       <figcaption><b data-pt="A busca lida enquanto a pessoa trabalha">The search, read while the person works</b><span data-pt="À esquerda, a busca de verdade em voeazul.com.br (Campinas → Recife, sem login). À direita, o painel: origem, destino, datas, pontos e taxas da busca, e o preço por trecho calculado com o milheiro de venda.">On the left, the real search on voeazul.com.br (Campinas → Recife, signed out). On the right, the panel: origin, destination, dates, the search's points and fees, and the price per leg worked out from the sale rate per thousand points.</span></figcaption>
     </figure>
+    <div class="shot-pair">
     <figure class="card shot">
-      <img src="screenshots/capturador-azul-comparador.jpg" alt="Capturador Azul side panel after the Points + Money comparator finished, showing the chosen price for each leg and the formula" width="1833" height="1006" loading="lazy" />
+      <img src="screenshots/capturador-azul-comparador-painel.jpg" alt="Capturador Azul side panel after the Points + Money comparator finished, showing the chosen price for each leg and the formula" width="468" height="1006" loading="lazy" />
       <figcaption><b data-pt="Comparador P+D: a opção mais barata em cada trecho">P+D comparator: the cheapest option on each leg</b><span data-pt="Um clique tira o desconto do titular, percorre as opções de Pontos + Dinheiro da página, fica na mais barata da ida e da volta e mostra a conta inteira, para quem for conferir.">One click removes the account-holder discount, walks through the page's Points + Money options, stays on the cheapest one for each leg and shows the whole formula for whoever checks it.</span></figcaption>
     </figure>
     <figure class="card shot">
-      <img src="screenshots/capturador-azul-contas.jpg" alt="Capturador Azul suppliers window listing the group's accounts with login, balance and cost, using sample data" width="1833" height="1006" loading="lazy" />
+      <img src="screenshots/capturador-azul-contas-painel.jpg" alt="Capturador Azul suppliers window listing the group's accounts with login, balance and cost, using sample data" width="468" height="1006" loading="lazy" />
       <figcaption><b data-pt="As contas do grupo, só para consulta">The group's accounts, read-only</b><span data-pt="Login, titular, saldo, custo e observação de cada conta do grupo de quem entrou. Senha, cartão e extrato não fazem parte do que o grupo recebe.">Login, holder, balance, cost and note for each account in the signed-in person's group. Passwords, cards and statements are not part of what the group receives.</span></figcaption>
     </figure>
+    </div>
   </div>
 </section>
 
