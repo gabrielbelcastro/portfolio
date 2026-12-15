@@ -61,6 +61,7 @@
   .lay{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
   .side{background:var(--sup);border-right:1px solid var(--linha);padding:22px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
   .brand{display:flex;align-items:center;gap:12px;padding:0 4px;color:inherit}
+  .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.3px solid var(--ouro-forte);padding:2px;background:var(--fundo)}
   .brand:hover{text-decoration:none}
   .brand-name{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:var(--ouro)}
   .brand-name span{color:var(--ouro-forte)}
@@ -185,7 +186,7 @@
   @media(max-width:900px){
     .lay{grid-template-columns:minmax(0,1fr)}
     .side{min-width:0;position:sticky;top:0;z-index:10;height:auto;padding:12px 16px 0;gap:10px;border-right:0;border-bottom:1px solid var(--linha)}
-    .brand svg{width:32px;height:32px}
+    .brand .avatar{width:34px;height:34px}
     .brand-name{font-size:13px}
     .nav{flex-direction:row;overflow-x:auto;gap:4px;margin:0 -16px;padding:0 12px 10px;scrollbar-width:none}
     .nav::-webkit-scrollbar{display:none}
@@ -229,7 +230,7 @@
 
 <aside class="side">
   <a class="brand" href="#top">
-    <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#c5a059" stroke-width="1.3"/><text x="24" y="29.5" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="16" fill="#e9c176" letter-spacing="0.5">GB</text></svg>
+    <img class="avatar" src="foto.jpg" alt="Gabriel Belcastro" width="40" height="40" />
     <span class="brand-name">Gabriel<br><span>Belcastro</span></span>
   </a>
   <nav class="nav" id="nav" aria-label="Main">
