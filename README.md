@@ -13,6 +13,8 @@ Design: résumé-first, light and quiet (Geist and Geist Mono, near-white backgr
 - `central-de-atendimento.html`: case page for the Domus call center (voice agent).
 - `automacao-de-navegador.html`: case page for the browser automation with anti-bot work.
 - `og.jpg`: social preview image (1200x630).
+- `privacidade.html`: what the visit measurement collects, for how long and how to refuse it. Linked from every footer.
+- `medicao.js`: visit measurement (Microsoft Clarity, no cookies). Runs only on the canonical address. A new page needs this script in the head and the privacy link in the footer.
 - `404.html`: not-found page, bilingual, with a link back home (GitHub Pages serves it).
 - `sitemap.xml` and `robots.txt`: a new page needs a line in the sitemap.
 - `favicon.svg`: icon used by every page.
