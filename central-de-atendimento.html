@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Central de atendimento · Gabriel Belcastro</title>
-<meta name="description" content="Como um pedido vira ligação: a demanda sai para o Lucas, entra na fila, a Clara liga e espera na linha, e o resultado volta à planilha. Com áudio de teste." />
+<title>Call center · Gabriel Belcastro</title>
+<meta name="description" content="How a request becomes a call: it goes to Lucas, enters the queue, Clara calls and waits on the line, and the result returns to the spreadsheet. With test audio." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
 <meta name="theme-color" content="#0b151b" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
-<meta property="og:title" content="Central de atendimento · Gabriel Belcastro" />
-<meta property="og:description" content="Do pedido à ligação resolvida: envio ao Lucas, fila, Clara na linha e resultado na planilha." />
+<meta property="og:title" content="Call center · Gabriel Belcastro" />
+<meta property="og:description" content="From request to resolved call: sent to Lucas, queued, Clara on the line and the result in the spreadsheet." />
 <meta property="og:image" content="https://gabrielbelcastro.labsaero.com/screenshots/central-ultima.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -276,6 +276,7 @@
       lang=l;
       els.forEach(function(e){ e.textContent=(l==='pt')?e.getAttribute('data-pt'):e.getAttribute('data-en'); });
       document.documentElement.lang=(l==='pt')?'pt-BR':'en';
+      document.title=(l==='pt')?'Central de atendimento · Gabriel Belcastro':'Call center · Gabriel Belcastro';
       document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.querySelector('.l-en').classList.toggle('on', l==='en'); b.querySelector('.l-pt').classList.toggle('on', l==='pt'); });
       playBtn.setAttribute('aria-label', (!audio.paused) ? ARIA.pause[l] : ARIA.play[l]);
       wave.setAttribute('aria-label', ARIA.seek[l]);
