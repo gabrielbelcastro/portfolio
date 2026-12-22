@@ -10,13 +10,14 @@ Design: résumé-first, light and quiet (Geist and Geist Mono, near-white backgr
 - `index.html`: home. Opens with the voice AI work: a player with a test call by Clara, the Domus voice assistant (`audio/clara-ligacao-de-teste.mp3`, 1:42, fictitious data, simulated agent), how the call center works and the full transcript. Then the Domus ecosystem, the Labs Aero tools, more projects, about and contact.
 - `miles-terminal.html`: case page for Miles Terminal. Unlinked from the home since 11/12/2026 (the terminal is not available today); the file stays for when it comes back.
 - `capturador-azul.html`: case page for Capturador Azul, the Domus ticketing team's Chrome extension.
+- `central-de-atendimento.html`: case page for the Domus call center (voice agent).
+- `automacao-de-navegador.html`: case page for the browser automation with anti-bot work.
 - `og.jpg`: social preview image (1200x630).
 
 ## Links out
-- Domus call center (voice agent): https://domuspi.com.br/central-de-atendimento.html
 - Domus dashboard demo (fictitious data): https://domuspi.com.br/demonstracao.html
 - Domus website: https://domuspi.com.br/servicos.html
-- Capturador Smiles on the Chrome Web Store, labsaero.com, viajagencia.com.br, LinkedIn, GitHub
+- Capturador Smiles on the Chrome Web Store, labsaero.com, rendaaerea.com.br, houseacessoriosmcz.com.br, LinkedIn, GitHub
 
 ## i18n rule
 Elements with `data-pt` hold text only (the script swaps `textContent`), never child elements.
