@@ -13,6 +13,12 @@ Design: résumé-first, light and quiet (Geist and Geist Mono, near-white backgr
 - `central-de-atendimento.html`: case page for the Domus call center (voice agent).
 - `automacao-de-navegador.html`: case page for the browser automation with anti-bot work.
 - `og.jpg`: social preview image (1200x630).
+- `404.html`: not-found page, bilingual, with a link back home (GitHub Pages serves it).
+- `sitemap.xml` and `robots.txt`: a new page needs a line in the sitemap.
+- `favicon.svg`: icon used by every page.
+
+## Images
+Pages load the `.webp` files in `screenshots/`. The `.jpg` next to each one is the source, and the social preview tags (`og:image`) keep using JPG.
 
 ## Links out
 - Domus dashboard demo (fictitious data): https://domuspi.com.br/demonstracao.html

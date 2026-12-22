@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page not found · Gabriel Belcastro</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0b151b" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Cinzel:wght@600&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#0b151b;color:#d1c5b4;font:16px/1.5 'Inter',system-ui,sans-serif}
+  .nome{font:600 15px/1.2 'Cinzel',Georgia,serif;letter-spacing:.05em;text-transform:uppercase;color:#e9c176}
+  h1{margin:0;font:600 32px/1.2 'Cinzel',Georgia,serif;color:#dae4ec}
+  p{margin:0;max-width:40ch}
+  a{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:8px;background:#e9c176;color:#412d00;font-weight:600;font-size:14px;text-decoration:none}
+  a:hover{background:#c5a059}
+  a:focus-visible{outline:2px solid #e9c176;outline-offset:2px}
+</style>
+</head>
+<body>
+<span class="nome">Gabriel Belcastro</span>
+<h1 data-pt="Página não encontrada">Page not found</h1>
+<p data-pt="O endereço mudou ou não existe. O portfólio está a um clique.">This address moved or never existed. The portfolio is one click away.</p>
+<a href="/" data-pt="Ir para o portfólio">Go to the portfolio</a>
+<script>
+  (function(){
+    var lang=null;
+    try{ lang=localStorage.getItem('lang'); }catch(e){}
+    if(lang!=='pt' && lang!=='en') lang=((navigator.language||'en').toLowerCase().indexOf('pt')===0)?'pt':'en';
+    if(lang!=='pt') return;
+    document.documentElement.lang='pt-BR';
+    document.title='Página não encontrada · Gabriel Belcastro';
+    document.querySelectorAll('[data-pt]').forEach(function(e){ e.textContent=e.getAttribute('data-pt'); });
+  })();
+</script>
+</body>
+</html>

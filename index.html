@@ -4,21 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Gabriel Belcastro · Desenvolvedor de Automação e IA</title>
-<meta name="description" content="Gabriel Belcastro, desenvolvedor de automação e IA: agentes, automação e IA de voz. Ouça a ligação da Clara, assistente de voz da Domus, e veja a experiência e os projetos." />
+<meta name="description" content="Gabriel Belcastro, desenvolvedor de automação e IA: agentes e IA de voz. Ouça a ligação da Clara, assistente de voz da Domus, e veja projetos e experiência." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/" />
 <meta name="theme-color" content="#0b151b" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b151b'/%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%23c5a059' stroke-width='1.2'/%3E%3Ctext x='16' y='20.5' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%23e9c176' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/" />
 <meta property="og:title" content="Gabriel Belcastro · Desenvolvedor de Automação e IA" />
 <meta property="og:description" content="Agentes que rodam sozinhos todo dia, painéis e extensões usados pela equipe e um assistente de voz que liga para a central da companhia aérea." />
-<meta property="og:image" content="https://portfolio.labsaero.com/og.jpg" />
+<meta property="og:image" content="https://gabrielbelcastro.labsaero.com/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Gabriel Belcastro · Desenvolvedor de Automação e IA" />
 <meta name="twitter:description" content="Agentes que rodam sozinhos todo dia, painéis e extensões usados pela equipe e um assistente de voz que liga para a central da companhia aérea." />
-<meta name="twitter:image" content="https://portfolio.labsaero.com/og.jpg" />
+<meta name="twitter:image" content="https://gabrielbelcastro.labsaero.com/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -193,7 +193,7 @@
     .side{min-width:0;position:sticky;top:0;z-index:10;height:auto;padding:12px 16px 0;gap:10px;border-right:0;border-bottom:1px solid var(--linha)}
     .brand .avatar{width:34px;height:34px}
     .brand-name{font-size:13px}
-    .nav{flex-direction:row;overflow-x:auto;gap:4px;margin:0 -16px;padding:0 12px 10px;scrollbar-width:none}
+    .nav{flex-direction:row;overflow-x:auto;gap:4px;margin:0 -16px;padding:0 48px 10px 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
     .nav::-webkit-scrollbar{display:none}
     .nav .rot{display:none}
     .nav a{padding:7px 10px;font-size:12px;gap:6px}
@@ -202,6 +202,7 @@
     .side-foot{position:absolute;top:16px;right:16px;margin:0;padding:0;flex-direction:row;align-items:center;gap:12px}
     .side-foot .where{display:none}
     html{scroll-padding-top:110px}
+    .tb .nm a{display:inline-block;padding:6px 0;margin:-6px 0}
     main{padding:18px 16px 32px;gap:24px}
     .hero{grid-template-columns:1fr}
     .how{grid-template-columns:1fr;gap:20px}
@@ -228,7 +229,19 @@
     .btn{padding:10px 16px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
+  @media(prefers-reduced-motion:no-preference){details.log[open] > :not(summary){animation:abre .25s ease}}
+  @keyframes abre{from{opacity:0;transform:translateY(-4px)}}
+  @media(max-width:900px){
+    .side{transition:transform .2s}
+    .side.off{transform:translateY(-100%)}
+    .side:has(:focus-visible){transform:none}
+  }
+  @media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Gabriel Belcastro","url":"https://gabrielbelcastro.labsaero.com/","image":"https://gabrielbelcastro.labsaero.com/foto.jpg","jobTitle":"Automation and AI developer","sameAs":["https://www.linkedin.com/in/gabrielbelcastro","https://github.com/gabrielbelcastro"]}
+</script>
 </head>
 <body>
 <div class="lay">
@@ -260,7 +273,7 @@
   <!-- OVERVIEW -->
   <header class="top" id="top">
     <div>
-      <h1 data-pt="Visão geral">Overview</h1>
+      <h1>Gabriel Belcastro</h1>
       <p data-pt="Desenvolvedor de Automação e IA · agentes e IA de voz">Automation and AI developer · agents and voice AI</p>
     </div>
     <div class="row-btns">
@@ -325,15 +338,15 @@
     <h2 class="rot" id="sitesTitle" data-pt="Sites">Sites</h2>
     <div class="shots">
       <a class="card shot" href="https://rendaaerea.com.br/" target="_blank" rel="noopener">
-        <img src="screenshots/site-rendaaerea.jpg" alt="Página inicial da Renda Aérea" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/site-rendaaerea.webp" alt="Página inicial da Renda Aérea" loading="lazy" width="1280" height="800" />
         <span class="cap"><span data-pt="Página que capta parceiros para renda com milhas.">Page that signs up partners for miles income.</span></span>
       </a>
       <a class="card shot" href="https://houseacessoriosmcz.com.br/" target="_blank" rel="noopener">
-        <img src="screenshots/site-house.jpg" alt="Página inicial da Apple House, em Maceió" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/site-house.webp" alt="Página inicial da Apple House, em Maceió" loading="lazy" width="1280" height="800" />
         <span class="cap"><span data-pt="Loja e assistência Apple, com orçamento no WhatsApp.">Apple store and repair shop, quotes over WhatsApp.</span></span>
       </a>
       <div class="card shot">
-        <img src="screenshots/site-turistae.jpg" alt="Página inicial da Turistaê" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/site-turistae.webp" alt="Página inicial da Turistaê" loading="lazy" width="1280" height="800" />
         <span class="cap"><span data-pt="Roteiros de viagem sob medida. Fora do ar no momento.">Tailor-made travel itineraries. Offline for now.</span></span>
       </div>
       <div class="card shot" style="grid-column:1/-1">
@@ -346,27 +359,27 @@
     <h2 class="rot" id="shotsTitle" data-pt="Telas reais, com dados fictícios">Real screens, with fictitious data</h2>
     <div class="shots">
       <a class="card shot" href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener">
-        <img src="screenshots/card-painel.jpg" alt="Painel Domus em demonstração" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-painel.webp" alt="Painel Domus em demonstração" loading="lazy" width="1280" height="800" />
         <span class="cap"><b><span data-pt="Painel Domus">Domus dashboard</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
       </a>
       <a class="card shot" href="central-de-atendimento.html">
-        <img src="screenshots/card-central.jpg" alt="Página da Central de atendimento Domus" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-central.webp" alt="Página da Central de atendimento Domus" loading="lazy" width="1280" height="800" />
         <span class="cap"><b><span data-pt="Central de atendimento">Call center</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
       </a>
       <a class="card shot" href="https://domuspi.com.br/servicos.html#t-provas" target="_blank" rel="noopener">
-        <img src="screenshots/card-servicos.jpg" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-servicos.webp" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" />
         <span class="cap"><b><span data-pt="Serviços da Domus">Domus services</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
       </a>
       <a class="card shot" href="capturador-azul.html">
-        <img src="screenshots/card-capturador-azul.jpg" alt="Capturador Azul, extensão da equipe" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/card-capturador-azul.webp" alt="Capturador Azul, extensão da equipe" loading="lazy" width="1280" height="800" />
         <span class="cap"><b>Capturador Azul</b></span>
       </a>
       <a class="card shot" href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener">
-        <img src="screenshots/capturador-smiles-acao.jpg" alt="Capturador Smiles em ação no site da Smiles" loading="lazy" />
+        <img src="screenshots/capturador-smiles-acao.webp" alt="Capturador Smiles em ação no site da Smiles" loading="lazy" width="1200" height="737" />
         <span class="cap"><b>Capturador Smiles<span class="ms" aria-hidden="true">open_in_new</span></b></span>
       </a>
       <a class="card shot" href="miles-terminal.html">
-        <img src="screenshots/miles-mt-desempenho-kpis.jpg" alt="Miles Terminal, desempenho por emissor com dados de exemplo" loading="lazy" width="1280" height="800" />
+        <img src="screenshots/miles-mt-desempenho-kpis.webp" alt="Miles Terminal, desempenho por emissor com dados de exemplo" loading="lazy" width="1280" height="800" />
         <span class="cap"><b>Miles Terminal</b></span>
       </a>
     </div>
@@ -574,7 +587,7 @@
       var cur=document.querySelector('.nav a.on'), nav=document.getElementById('nav');
       if(cur && nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:cur.offsetLeft-12,behavior:'smooth'});
     }
-    var ids=['top','projetos','voz','experiencia','sobre','contato'];
+    var ids=['top','projetos','sites','voz','experiencia','sobre','contato'];
     function onScroll(){
       var y=window.innerHeight*0.35, best='top';
       if(Date.now()<lock) return;
@@ -585,8 +598,16 @@
     }
     var lock=0;
     links.forEach(function(l){ l.addEventListener('click', function(){ mark(l.dataset.sec); lock=Date.now()+900; }); });
+    // phone: the bar hides going down and comes back going up; stays while a menu tap is scrolling
+    var side=document.querySelector('.side'), lastY=window.scrollY;
+    function onBar(){
+      var y=window.scrollY;
+      if(Math.abs(y-lastY)<6) return;
+      side.classList.toggle('off', y>lastY && y>120 && Date.now()>=lock);
+      lastY=y;
+    }
     var tick=false;
-    window.addEventListener('scroll', function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; onScroll(); }); } }, {passive:true});
+    window.addEventListener('scroll', function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; onScroll(); onBar(); }); } }, {passive:true});
     onScroll();
 
     // copy email

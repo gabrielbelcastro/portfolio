@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Miles Terminal — Demo · Gabriel Belcastro</title>
-<meta name="description" content="Demo of Miles Terminal, a web terminal Gabriel Belcastro built for a miles agency's ticketing team: sales performance per person, flight search links from an itinerary screenshot read by AI, and the CUV price calculator." />
+<meta name="description" content="Demo of Miles Terminal, a web terminal for a miles agency's ticketing team: sales per person, flight links from a screenshot read by AI, and a price calculator." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/miles-terminal.html" />
 <meta name="theme-color" content="#0b151b" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b151b'/%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%23c5a059' stroke-width='1.2'/%3E%3Ctext x='16' y='20.5' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%23e9c176' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/miles-terminal.html" />
 <meta property="og:title" content="Miles Terminal — Demo · Gabriel Belcastro" />
@@ -151,6 +151,13 @@
     .links{grid-template-columns:1fr}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back svg,.lk{transition:none}.sim-print .ph.lendo .scan{animation:none;top:50%}}
+  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
+  @media(max-width:900px){
+    .band{transition:transform .2s}
+    .band.off{transform:translateY(-100%)}
+    .band:has(:focus-visible){transform:none}
+  }
+  @media(prefers-reduced-motion:reduce){.band{transition:none}}
 </style>
 </head>
 <body>
@@ -193,7 +200,7 @@
       <h2 id="t-run" data-pt="Os três módulos em 36 segundos">The three modules in 36 seconds</h2>
     </div>
     <figure class="card player">
-      <video controls muted playsinline preload="metadata" poster="screenshots/miles-mt-video-poster.jpg" width="1280" height="800">
+      <video controls muted playsinline preload="metadata" poster="screenshots/miles-mt-video-poster.webp" width="1280" height="800">
         <source src="video/miles-terminal-demo.mp4" type="video/mp4" />
       </video>
       <figcaption><b data-pt="Gravação do terminal rodando, sem cortes de tela">Recording of the terminal running, screens uncut</b><span data-pt="Uma planilha de vendas carregada no Desempenho, o print de um pedido lido no Buscador até os quatro links, e o CUV preenchido. Nomes, valores e o pedido são de exemplo.">A sales sheet loaded into Performance, a request screenshot read in Flight search through to the four links, and CUV filled in. Names, amounts and the request are sample data.</span></figcaption>
@@ -211,7 +218,7 @@
     <div class="card sim">
       <div class="sim-print">
         <span class="rot" data-pt="Print recebido do cliente">Screenshot from the customer</span>
-        <div class="ph" id="ph"><img src="screenshots/miles-mt-print-exemplo.jpg" alt="Sample itinerary card: Rio de Janeiro GIG to Lisbon LIS, out Friday March 12, 2027, back Friday March 26, 2027, 1 adult, economy" width="520" height="300" /><div class="scan" aria-hidden="true"></div></div>
+        <div class="ph" id="ph"><img src="screenshots/miles-mt-print-exemplo.webp" alt="Sample itinerary card: Rio de Janeiro GIG to Lisbon LIS, out Friday March 12, 2027, back Friday March 26, 2027, 1 adult, economy" width="520" height="300" /><div class="scan" aria-hidden="true"></div></div>
         <div class="sim-act">
           <button class="btn btn-p" type="button" id="bt-ler"><span class="only-en">Read with AI</span><span class="only-pt">Ler com IA</span></button>
           <button class="btn btn-s" type="button" id="bt-gerar" disabled><span class="only-en">Generate links</span><span class="only-pt">Gerar links</span></button>
@@ -267,27 +274,27 @@
     </div>
     <div class="g2">
       <figure class="card shot">
-        <img src="screenshots/miles-mt-desempenho-kpis.jpg" alt="Performance module with a sample sales sheet loaded for Ana Ribeiro: today's issues and revenue, then 563 issues, R$ 921,541.06 revenue, R$ 99,672.29 profit and 10.8% margin" width="1280" height="800" loading="lazy" />
+        <img src="screenshots/miles-mt-desempenho-kpis.webp" alt="Performance module with a sample sales sheet loaded for Ana Ribeiro: today's issues and revenue, then 563 issues, R$ 921,541.06 revenue, R$ 99,672.29 profit and 10.8% margin" width="1280" height="800" loading="lazy" />
         <figcaption><b data-pt="Desempenho: o número de cada pessoa">Performance: each person's numbers</b><span data-pt="A pessoa escolhe o próprio nome e vê emissões, faturamento, lucro, margem e ticket médio, do dia e do período. A planilha é lida no navegador e não vai a servidor nenhum.">The person picks their own name and sees issues, revenue, profit, margin and average ticket, for today and for the period. The sheet is read in the browser and goes to no server.</span></figcaption>
       </figure>
       <figure class="card shot">
-        <img src="screenshots/miles-mt-desempenho-graficos.jpg" alt="Performance charts: revenue and profit by month, issue status, issues per day and split by airline" width="1280" height="800" loading="lazy" />
+        <img src="screenshots/miles-mt-desempenho-graficos.webp" alt="Performance charts: revenue and profit by month, issue status, issues per day and split by airline" width="1280" height="800" loading="lazy" />
         <figcaption><b data-pt="Desempenho: mês, status, dia e companhia">Performance: month, status, day and airline</b><span data-pt="Gráficos de faturamento e lucro por mês, status das emissões, emissões por dia e divisão por companhia.">Charts of revenue and profit by month, issue status, issues per day and split by airline.</span></figcaption>
       </figure>
       <figure class="card shot">
-        <img src="screenshots/miles-mt-buscador-preenchido.jpg" alt="Flight search module after reading the screenshot: AI extracted origin GIG, destination LIS and both dates" width="1280" height="800" loading="lazy" />
+        <img src="screenshots/miles-mt-buscador-preenchido.webp" alt="Flight search module after reading the screenshot: AI extracted origin GIG, destination LIS and both dates" width="1280" height="800" loading="lazy" />
         <figcaption><b data-pt="Buscador: o print vira formulário">Flight search: the screenshot becomes a form</b><span data-pt="A pessoa cola o print do pedido. A IA lê origem, destino e datas e preenche os campos.">The person pastes the request screenshot. AI reads origin, destination and dates and fills in the fields.</span></figcaption>
       </figure>
       <figure class="card shot">
-        <img src="screenshots/miles-mt-buscador-links.jpg" alt="Four generated search links: Smiles, LATAM Pass, Azul Fidelidade and American Airlines" width="1280" height="800" loading="lazy" />
+        <img src="screenshots/miles-mt-buscador-links.webp" alt="Four generated search links: Smiles, LATAM Pass, Azul Fidelidade and American Airlines" width="1280" height="800" loading="lazy" />
         <figcaption><b data-pt="Buscador: quatro companhias de uma vez">Flight search: four airlines at once</b><span data-pt="Um clique gera a busca de Smiles, LATAM Pass, Azul Fidelidade e American Airlines com os mesmos dados.">One click builds the Smiles, LATAM Pass, Azul Fidelidade and American Airlines searches with the same details.</span></figcaption>
       </figure>
       <figure class="card shot">
-        <img src="screenshots/miles-mt-cuv.jpg" alt="CUV module filled with a sample LATAM order: sale and cost rates, points, fees and commission" width="1280" height="800" loading="lazy" />
+        <img src="screenshots/miles-mt-cuv.webp" alt="CUV module filled with a sample LATAM order: sale and cost rates, points, fees and commission" width="1280" height="800" loading="lazy" />
         <figcaption><b data-pt="CUV: preço e extratos da venda LATAM">CUV: price and statements for a LATAM sale</b><span data-pt="Pontos, taxas, milheiro de venda e de custo e comissão. Daí saem o extrato do cliente e o do fornecedor, prontos para colar.">Points, fees, sale and cost rates and commission. From these come the customer and supplier statements, ready to paste.</span></figcaption>
       </figure>
       <figure class="card shot">
-        <img src="screenshots/miles-mt-inicio.jpg" alt="Miles Terminal home with the module list on the left and cards for Performance, CUV/Statements and Flight search" width="1280" height="800" loading="lazy" />
+        <img src="screenshots/miles-mt-inicio.webp" alt="Miles Terminal home with the module list on the left and cards for Performance, CUV/Statements and Flight search" width="1280" height="800" loading="lazy" />
         <figcaption><b data-pt="Início">Home</b><span data-pt="Menu fixo à esquerda; cada módulo abre ao lado sem recarregar a página. Tutoriais em vídeo para quem chega.">Fixed menu on the left; each module opens beside it without reloading the page. Video tutorials for newcomers.</span></figcaption>
       </figure>
     </div>
@@ -402,6 +409,15 @@
     $('bt-zerar').addEventListener('click',function(){ zerar(); btLer.focus(); });
 
     apply(lang);
+
+    // phone: the bar hides going down and comes back going up
+    var bar=document.querySelector('.band'), lastY=window.scrollY;
+    window.addEventListener('scroll', function(){
+      var y=window.scrollY;
+      if(Math.abs(y-lastY)<6) return;
+      bar.classList.toggle('off', y>lastY && y>120);
+      lastY=y;
+    }, {passive:true});
   })();
 </script>
 </body>

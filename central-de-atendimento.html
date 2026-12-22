@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Central de atendimento · Gabriel Belcastro</title>
-<meta name="description" content="Como um pedido vira ligação: a demanda sai para o Lucas, entra na fila, a Clara liga e espera na linha, e o resultado volta à planilha. Com áudio e telas de teste." />
+<meta name="description" content="Como um pedido vira ligação: a demanda sai para o Lucas, entra na fila, a Clara liga e espera na linha, e o resultado volta à planilha. Com áudio de teste." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
 <meta name="theme-color" content="#0b151b" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b151b'/%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%23c5a059' stroke-width='1.2'/%3E%3Ctext x='16' y='20.5' font-family='Georgia,serif' font-size='11' font-weight='700' fill='%23e9c176' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
 <meta property="og:title" content="Central de atendimento · Gabriel Belcastro" />
@@ -137,6 +137,10 @@
     .ln{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px}
     .facts td:first-child{white-space:normal}
   }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
+  @media(prefers-reduced-motion:no-preference){details.tr-d[open] > :not(summary){animation:abre .25s ease}}
+  @keyframes abre{from{opacity:0;transform:translateY(-4px)}}
 </style>
 </head>
 <body>
@@ -171,7 +175,7 @@
         <h3 data-pt="Enviado ao Lucas">Sent to Lucas</h3>
         <p data-pt="O supervisor clica em &quot;Mandar ao Lucas&quot;. Ele recebe um WhatsApp com o localizador e o link da página dele.">The supervisor clicks &quot;Send to Lucas&quot;. He gets a WhatsApp with the code and the link to his page.</p>
       </div>
-      <a class="img" href="screenshots/central-fila-do-lucas.jpg"><img src="screenshots/central-fila-do-lucas.jpg" width="1121" height="978" loading="lazy" alt="Aba Atendimentos: fila do Lucas com pedidos de teste TSTAAA, TSTBBB e TSTCCC" /></a>
+      <a class="img" href="screenshots/central-fila-do-lucas.webp"><img src="screenshots/central-fila-do-lucas.webp" width="1121" height="978" loading="lazy" alt="Aba Atendimentos: fila do Lucas com pedidos de teste TSTAAA, TSTBBB e TSTCCC" /></a>
     </article>
     <article class="card step mid">
       <div class="txt">
@@ -179,7 +183,7 @@
         <h3 data-pt="Fila, uma ligação por vez">Queue, one call at a time</h3>
         <p data-pt="Ocupado? O pedido espera na fila e entra quando o anterior acaba. Só uma página liga por vez. As outras só veem a fila.">Busy? The request waits in line and enters when the last one is done. Only one page can call. Any other sees the queue.</p>
       </div>
-      <a class="img" href="screenshots/central-pagina-do-lucas.jpg"><img src="screenshots/central-pagina-do-lucas.jpg" width="1350" height="960" loading="lazy" alt="Página do atendente com a vez de ligar e a fila de dois pedidos de teste" /></a>
+      <a class="img" href="screenshots/central-pagina-do-lucas.webp"><img src="screenshots/central-pagina-do-lucas.webp" width="1350" height="960" loading="lazy" alt="Página do atendente com a vez de ligar e a fila de dois pedidos de teste" /></a>
     </article>
     <article class="card step">
       <div class="txt">
@@ -187,7 +191,7 @@
         <h3 data-pt="Confere e liga">Check, then call</h3>
         <p data-pt="No toque em &quot;Ligar&quot; o app confere a planilha de novo. Não compensa mais? Não disca. Se compensa, a Clara espera na linha e fala com a atendente. Áudio e transcrição ficam salvos.">On &quot;Call&quot; the app re-checks the spreadsheet. No longer worth it? It does not dial. Otherwise Clara waits on the line and talks to the agent. Audio and transcript are saved.</p>
       </div>
-      <a class="img" href="screenshots/central-em-ligacao.jpg"><img src="screenshots/central-em-ligacao.jpg" width="1600" height="1000" loading="lazy" alt="Tela em chamada com cronômetro, localizador e gravação" /></a>
+      <a class="img" href="screenshots/central-em-ligacao.webp"><img src="screenshots/central-em-ligacao.webp" width="1600" height="1000" loading="lazy" alt="Tela em chamada com cronômetro, localizador e gravação" /></a>
     </article>
     <article class="card step">
       <div class="txt">
@@ -195,7 +199,7 @@
         <h3 data-pt="Resolvido">Resolved</h3>
         <p data-pt="O Lucas marca o resultado: aceito, recusado ou divergência. O app grava protocolo, valor e pontos na planilha. O pedido sai da fila e entra o próximo.">Lucas marks the result: accepted, refused or mismatch. The app writes protocol, amount and points to the spreadsheet. The request leaves the queue and the next one enters.</p>
       </div>
-      <a class="img" href="screenshots/central-ultima.jpg"><img src="screenshots/central-ultima.jpg" width="1600" height="1000" loading="lazy" alt="Última ligação com duração, espera e gravação dos dois lados" /></a>
+      <a class="img" href="screenshots/central-ultima.webp"><img src="screenshots/central-ultima.webp" width="1600" height="1000" loading="lazy" alt="Última ligação com duração, espera e gravação dos dois lados" /></a>
     </article>
   </section>
 
