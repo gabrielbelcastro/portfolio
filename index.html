@@ -21,226 +21,8 @@
 <meta name="twitter:image" content="https://gabrielbelcastro.labsaero.com/og.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=call,content_copy,dashboard,deployed_code,expand_more,language,mail,memory,merge,open_in_new,school,work_history&display=block" rel="stylesheet" />
-<style>
-  :root{
-    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
-    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
-    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
-    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
-    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:16px}
-  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--ouro);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
-  h1,h2,h3,p{margin:0}
-  span[id][aria-hidden="true"]:empty{position:absolute;width:0;height:0}
-  .ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-smoothing:antialiased;width:1em;overflow:hidden;flex-shrink:0}
-  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
-  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.05)}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-family:var(--f-sans);font-weight:600;font-size:13px;letter-spacing:.2px;cursor:pointer;text-decoration:none!important;line-height:1.2}
-  .btn .ms{font-size:18px}
-  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important;border:none}
-  .btn-p:hover{background:var(--ouro-forte)}
-  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
-  .btn-s:hover{border-color:var(--txt-3)}
-  .selo{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
-  .s-ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
-  .s-at{background:color-mix(in srgb,var(--atencao) 12%,transparent);color:var(--atencao)}
-  .s-ne{background:var(--sup-3);color:var(--txt-3)}
-  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-  .h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--txt)}
-  .h3 .ms{color:var(--ouro)}
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--sup-2);border-bottom:1px solid var(--linha);flex-wrap:wrap}
-
-  /* layout */
-  .lay{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-  .side{background:var(--sup);border-right:1px solid var(--linha);padding:22px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
-  .brand{display:flex;align-items:center;gap:12px;padding:0 4px;color:inherit}
-  .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.3px solid var(--ouro-forte);padding:2px;background:var(--fundo)}
-  .brand:hover{text-decoration:none}
-  .brand-name{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:var(--ouro)}
-  .brand-name span{color:var(--ouro-forte)}
-  .nav{display:flex;flex-direction:column;gap:2px}
-  .nav .rot{padding:0 12px 8px}
-  .nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;color:var(--txt-2);font-size:13px;font-weight:500;text-decoration:none!important;white-space:nowrap}
-  .nav a .ms{font-size:18px}
-  .nav a:hover{background:var(--sup-3);color:var(--txt)}
-  .nav a.on{background:var(--sup-3);color:var(--txt);box-shadow:inset 2px 0 0 var(--ouro)}
-  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 4px}
-  .side-foot .where{font-size:12px;color:var(--txt-3)}
-  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--txt-3);cursor:pointer;font-family:inherit;align-self:flex-start}
-  .lang .on{color:var(--txt)}
-  main{padding:18px 32px 40px;display:flex;flex-direction:column;gap:32px;min-width:0;max-width:1240px}
-
-  /* header + hero */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--linha)}
-  .top h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
-  .top p{margin-top:2px;font-size:12px;color:var(--txt-3)}
-  .row-btns{display:flex;gap:10px;flex-wrap:wrap}
-  .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
-  .hero-txt{display:flex;flex-direction:column;gap:14px;padding:12px 0}
-  .hero-txt .rot{color:var(--ouro)}
-  .hero h2{font-family:var(--f-display);font-weight:600;font-size:38px;line-height:1.15;letter-spacing:.02em;text-wrap:balance}
-  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:0}
-  .hero-txt p{font-size:18px;line-height:1.55;color:var(--txt-2);max-width:60ch}
-  .commits{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-  .commits .big{font-size:56px;font-weight:600;letter-spacing:-1px;line-height:1;color:var(--txt-forte)}
-  .commits .big small{font-size:20px;font-weight:500;letter-spacing:0;color:var(--ouro);margin-left:8px;font-family:var(--f-sans)}
-  .commits p{font-size:14px;color:var(--txt-2);max-width:36ch}
-  .g2s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .stat{padding:18px 20px;display:flex;align-items:center;gap:14px}
-  .stat .ic{width:42px;height:42px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--info) 12%,transparent);color:var(--info)}
-  .stat b{display:block;font-size:20px;font-weight:700}
-  .stat span:not(.ms){display:block;font-size:12px;color:var(--txt-3);margin-top:2px}
-
-  /* tables */
-  .tb{width:100%;border-collapse:collapse}
-  .tb th{text-align:left;padding:7px 14px;background:var(--sup-2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3);border-bottom:1px solid var(--linha);white-space:nowrap}
-  .tb td{padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent);font-size:13px;vertical-align:top}
-  .tb tr:last-child td{border-bottom:none}
-  .tb .nm{font-weight:600;white-space:nowrap}
-  .tb .nm a{color:var(--txt)}
-  .tb .nm a .ms{font-size:14px;color:var(--ouro);margin-left:4px;vertical-align:-2px}
-  .tb .wh{color:var(--txt-3);white-space:nowrap}
-  .tb .ds{color:var(--txt-2)}
-  .tb .lg{color:var(--txt-3);white-space:nowrap;font-size:12px}
-  .proj{overflow:hidden}
-  .proj-note{padding:12px 14px;border-top:1px solid var(--linha);font-size:12px;color:var(--txt-3)}
-
-  /* screenshots */
-  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .shot{display:flex;flex-direction:column;color:inherit;overflow:hidden;transition:box-shadow .15s,border-color .15s}
-  .shot:hover{box-shadow:0 8px 24px rgba(0,0,0,.25);border-color:var(--txt-3);text-decoration:none}
-  .shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--linha);background:var(--sup-2)}
-  .shot .cap{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-  .shot .cap span{font-size:11px;color:var(--txt-3)}
-  #sites .shot .cap span{font-size:13px;color:var(--txt-2,var(--txt-3))}
-  .shot .cap b{font-weight:600;color:var(--txt);display:flex;align-items:center;gap:6px}
-  .shot .cap b .ms{font-size:15px;color:var(--ouro)}
-
-  /* clara + experience */
-  .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-  .clara{padding:24px;display:flex;flex-direction:column;gap:16px}
-  .clara p{color:var(--txt-2)}
-  .player{display:flex;align-items:center;gap:14px;background:var(--sup-2);border:1px solid var(--linha);border-radius:8px;padding:12px 14px}
-  .play{width:44px;height:44px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);border:0;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
-  .play:hover{background:var(--ouro-forte)}
-  .play .i-pause,.player.playing .i-play{display:none}
-  .player.playing .i-pause{display:block}
-  .wave-box{flex:1;min-width:0}
-  .wave{display:flex;align-items:center;gap:2px;height:38px;cursor:pointer;touch-action:none}
-  .wave span{flex:1;min-width:2px;border-radius:2px;background:color-mix(in srgb,var(--txt-3) 45%,transparent)}
-  .wave span.on{background:var(--ouro)}
-  .times{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--txt-3);margin-top:4px}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--txt-3)}
-  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ouro);margin-right:6px}
-  .legend i.ag{background:var(--info)}
-  .steps{border:1px solid var(--linha);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}
-  .note{font-size:12px;color:var(--txt-3)}
-  details.log{border:1px solid var(--linha);border-radius:8px;background:var(--sup-2)}
-  details.log summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-weight:600;font-size:13px;color:var(--txt)}
-  details.log summary::-webkit-details-marker{display:none}
-  details.log summary .ms{transition:transform .2s;color:var(--txt-3)}
-  details.log[open] summary .ms{transform:rotate(180deg)}
-  .lines{padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto}
-  .ln{font-size:13px;color:var(--txt-2);padding-left:12px;border-left:2px solid var(--ouro)}
-  .ln.ag{border-left-color:var(--info)}
-  .ln b{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--txt-3);margin-bottom:2px}
-  .lines .src{font-size:12px;color:var(--txt-3);font-style:italic}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chips span{font-size:11px;font-weight:500;padding:4px 9px;border-radius:6px;background:var(--sup-3);border:1px solid color-mix(in srgb,var(--linha) 60%,transparent);color:var(--txt-2)}
-  .exp{overflow:hidden;display:flex;flex-direction:column}
-  .job{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;padding:18px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent)}
-  .job .when{font-size:12px;color:var(--txt-3);padding-top:2px}
-  .job .bd{display:flex;flex-direction:column;gap:4px}
-  .job .role{font-weight:600;color:var(--txt)}
-  .job .org{font-size:12px;color:var(--txt-3)}
-  .job .ds{color:var(--txt-2)}
-  .job ul{margin:6px 0 0;padding-left:18px;color:var(--txt-2);display:flex;flex-direction:column;gap:4px}
-  .edu{padding:14px;display:flex;align-items:center;gap:10px;color:var(--txt-3);font-size:12px}
-  .edu .ms{font-size:18px}
-
-  /* how I work */
-  .how{padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
-  .how .l{display:flex;flex-direction:column;gap:10px}
-  .how .l p{color:var(--txt-2)}
-  .how-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-  .how-list li{color:var(--txt-2);padding-left:14px;border-left:2px solid var(--linha);line-height:1.5}
-  .how-list b{color:var(--txt);font-weight:600}
-  .stack{display:flex;flex-direction:column;gap:14px}
-  .stack div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:baseline}
-  .stack span:last-child{color:var(--txt-2)}
-
-  /* contact */
-  .contact{background:var(--sup-3);border:1px solid var(--linha);border-radius:8px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .contact .l{display:flex;flex-direction:column;gap:8px}
-  .contact h2{font-family:var(--f-display);font-weight:600;font-size:30px;letter-spacing:.02em}
-  .contact .l span{color:var(--txt-2)}
-  .contact .l .num{color:var(--txt);font-size:14px}
-  footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--txt-3);padding-top:4px}
-
-  @media(max-width:1100px){
-    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .g2{grid-template-columns:1fr}
-  }
-  @media(max-width:900px){
-    .lay{grid-template-columns:minmax(0,1fr)}
-    .side{min-width:0;position:sticky;top:0;z-index:10;height:auto;padding:12px 16px 0;gap:10px;border-right:0;border-bottom:1px solid var(--linha)}
-    .brand .avatar{width:34px;height:34px}
-    .brand-name{font-size:13px}
-    .nav{flex-direction:row;overflow-x:auto;gap:4px;margin:0 -16px;padding:0 48px 10px 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
-    .nav::-webkit-scrollbar{display:none}
-    .nav .rot{display:none}
-    .nav a{padding:7px 10px;font-size:12px;gap:6px}
-    .nav a .ms{display:none}
-    .nav a.on{box-shadow:inset 0 -2px 0 var(--ouro)}
-    .side-foot{position:absolute;top:16px;right:16px;margin:0;padding:0;flex-direction:row;align-items:center;gap:12px}
-    .side-foot .where{display:none}
-    html{scroll-padding-top:110px}
-    .tb .nm a{display:inline-block;padding:6px 0;margin:-6px 0}
-    main{padding:18px 16px 32px;gap:24px}
-    .hero{grid-template-columns:1fr}
-    .how{grid-template-columns:1fr;gap:20px}
-  }
-  @media(max-width:640px){
-    .hero h2{font-size:30px}
-    .hero-txt p{font-size:16px}
-    .commits{padding:22px}
-    .commits .big{font-size:44px}
-    .g2s{grid-template-columns:1fr}
-    .shots{grid-template-columns:1fr}
-    .proj .tb thead{display:none}
-    .proj .tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent)}
-    .proj .tb tr:last-child{border-bottom:0}
-    .proj .tb td{padding:0;border:0}
-    .proj .tb .nm{white-space:normal}
-    .proj .tb .wh{grid-column:1;grid-row:2;font-size:12px}
-    .proj .tb .ds{grid-column:1 / -1}
-    .proj .tb .lg{grid-column:2;grid-row:1}
-    .job{grid-template-columns:1fr;gap:4px}
-    .stack div{grid-template-columns:1fr;gap:2px}
-    .contact{padding:24px}
-    .contact h2{font-size:24px}
-    .btn{padding:10px 16px}
-  }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
-  .lang{min-height:24px}
-  footer a{display:inline-flex;align-items:center;min-height:24px}
-  @media(prefers-reduced-motion:no-preference){details.log[open] > :not(summary){animation:abre .25s ease}}
-  @keyframes abre{from{opacity:0;transform:translateY(-4px)}}
-  @media(max-width:900px){
-    .side{transition:transform .2s}
-    .side.off{transform:translateY(-100%)}
-    .side:has(:focus-visible){transform:none}
-  }
-  @media(prefers-reduced-motion:reduce){.side{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="painel.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Gabriel Belcastro","url":"https://gabrielbelcastro.labsaero.com/","image":"https://gabrielbelcastro.labsaero.com/foto.jpg","jobTitle":"Automation and AI developer","sameAs":["https://www.linkedin.com/in/gabrielbelcastro","https://github.com/gabrielbelcastro"]}
 </script>
@@ -251,266 +33,340 @@
 
 <aside class="side">
   <a class="brand" href="#top">
-    <img class="avatar" src="foto.jpg" alt="Gabriel Belcastro" width="40" height="40" />
-    <span class="brand-name">Gabriel<br><span>Belcastro</span></span>
+    <img class="avatar" src="foto.jpg" alt="Gabriel Belcastro" width="48" height="48" />
+    <span class="brand-name">Gabriel <span>Belcastro</span></span>
   </a>
   <nav class="nav" id="nav" aria-label="Main">
-    <span class="rot" data-pt="Portfólio">Portfolio</span>
-    <a href="#top" data-sec="top" class="on"><span class="ms" aria-hidden="true">dashboard</span><span data-pt="Visão geral">Overview</span></a>
-    <a href="#projetos" data-sec="projetos"><span class="ms" aria-hidden="true">deployed_code</span><span data-pt="Projetos">Projects</span></a>
-    <a href="#sites" data-sec="sites"><span class="ms" aria-hidden="true">language</span><span data-pt="Sites">Sites</span></a>
-    <a href="#voz" data-sec="voz"><span class="ms" aria-hidden="true">call</span><span data-pt="Ligação da Clara">Clara's call</span></a>
-    <a href="#experiencia" data-sec="experiencia"><span class="ms" aria-hidden="true">work_history</span><span data-pt="Experiência">Experience</span></a>
-    <a href="#sobre" data-sec="sobre"><span class="ms" aria-hidden="true">memory</span><span data-pt="Como eu trabalho">How I work</span></a>
-    <a href="#contato" data-sec="contato"><span class="ms" aria-hidden="true">mail</span><span data-pt="Contato">Contact</span></a>
+    <a href="#top" data-sec="top" class="on"><span data-pt="Visão geral">Overview</span></a>
+    <a href="#sistemas" data-sec="sistemas"><span data-pt="Sistemas">Systems</span></a>
+    <a href="#projetos" data-sec="projetos"><span data-pt="Projetos">Projects</span></a>
+    <a href="#voz" data-sec="voz"><span data-pt="Ligação da Clara">Clara's call</span></a>
+    <a href="#sites" data-sec="sites"><span data-pt="Sites">Sites</span></a>
+    <a href="#experiencia" data-sec="experiencia"><span data-pt="Experiência">Experience</span></a>
+    <a href="#sobre" data-sec="sobre"><span data-pt="Como eu trabalho">How I work</span></a>
+    <a href="#contato" data-sec="contato"><span data-pt="Contato">Contact</span></a>
   </nav>
   <div class="side-foot">
-    <span class="selo s-ok" data-pt="disponível">available</span>
-    <span class="where"><span data-pt="Vagas remotas e freelance">Remote roles and freelance</span><br><span data-pt="Rio de Janeiro, Brasil">Rio de Janeiro, Brazil</span></span>
+    <span class="where"><span data-pt="Rio de Janeiro, Brasil">Rio de Janeiro, Brazil</span></span>
+    <span class="side-links">
+      <a href="mailto:gabrielbelcastro.contatos@gmail.com">gabrielbelcastro.contatos@gmail.com</a>
+      <a href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a>
+    </span>
     <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
   </div>
 </aside>
 
 <main>
-
-  <!-- OVERVIEW -->
-  <header class="top" id="top">
-    <div>
+  <header class="hero section" id="top">
+    <div class="hero-copy">
+      <p class="availability"><i aria-hidden="true"></i><span data-pt="disponível">available</span><span aria-hidden="true">·</span><span data-pt="Vagas remotas e freelance">Remote roles and freelance</span></p>
       <h1>Gabriel Belcastro</h1>
-      <p data-pt="Desenvolvedor de Automação e IA · agentes e IA de voz">Automation and AI developer · agents and voice AI</p>
+      <p class="role" data-pt="Desenvolvedor de Automação e IA · agentes e IA de voz">Automation and AI developer · agents and voice AI</p>
+      <p class="lede" data-pt="Construí sozinho, com Claude Code, o sistema que roda a operação da Domus: agentes, extensões do Chrome, automações e painéis.">I built, solo with Claude Code, the system that runs Domus's operation: agents, Chrome extensions, automations and dashboards.</p>
+      <div class="row-btns">
+        <a class="btn btn-s" href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-p" href="mailto:gabrielbelcastro.contatos@gmail.com"><span data-pt="Mandar e-mail">Email me</span></a>
+      </div>
     </div>
-    <div class="row-btns">
-      <a class="btn btn-s" href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener">LinkedIn<span class="ms" aria-hidden="true">open_in_new</span></a>
-      <a class="btn btn-p" href="mailto:gabrielbelcastro.contatos@gmail.com"><span class="ms" aria-hidden="true">mail</span><span data-pt="Mandar e-mail">Email me</span></a>
-    </div>
+    <figure class="hero-shot">
+      <img src="screenshots/card-painel.webp" alt="Painel Domus em demonstração" width="1280" height="800" />
+      <figcaption>
+        <h2><a href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener"><span data-pt="Painel Domus (demonstração em domuspi.com.br)">Domus dashboard (demo at domuspi.com.br)</span></a></h2>
+        <p data-pt="Saldo, custo e agentes do dia numa tela.">Balances, costs and the day's agents on one screen.</p>
+      </figcaption>
+    </figure>
   </header>
 
-  <section class="hero" aria-label="Intro">
-    <div class="hero-txt">
-      <span class="rot" data-pt="Vibe coding com Claude Code">Vibe coding with Claude Code</span>
-      <h2 data-pt="Software em produção, feito com IA">Production software, built with AI</h2>
-      <hr />
-      <p data-pt="Construí sozinho, com Claude Code, o sistema que roda a operação da Domus: agentes, extensões do Chrome, automações e painéis.">I built, solo with Claude Code, the system that runs Domus's operation: agents, Chrome extensions, automations and dashboards.</p>
-    </div>
-    <div class="card commits">
-      <span class="rot" data-pt="Commits em 2026">Commits in 2026</span>
-      <span class="big num"><span data-pt="9.067">9,067</span><small>commits</small></span>
+  <section class="proof" aria-label="Numbers">
+    <div class="proof-item">
+      <b class="num" data-pt="9.067">9,067</b>
+      <span data-pt="Commits em 2026">Commits in 2026</span>
       <p data-pt="Em 25 repositórios, março a novembro. O código da Domus é privado.">Across 25 repositories, March to November. The Domus code is private.</p>
     </div>
+    <div class="proof-item">
+      <b class="num">18</b>
+      <span data-pt="projetos em produção, feitos sozinho">projects in production, built solo</span>
+    </div>
+    <div class="proof-item">
+      <b class="num">275</b>
+      <span data-pt="pull requests integrados nos repositórios da Domus">pull requests merged in Domus repositories</span>
+    </div>
   </section>
 
-  <section class="g2s" aria-label="Numbers">
-    <div class="card stat"><div class="ic"><span class="ms" aria-hidden="true">deployed_code</span></div><div><b class="num">18</b><span data-pt="projetos em produção, feitos sozinho">projects in production, built solo</span></div></div>
-    <div class="card stat"><div class="ic"><span class="ms" aria-hidden="true">merge</span></div><div><b class="num">275</b><span data-pt="pull requests integrados nos repositórios da Domus">pull requests merged in Domus repositories</span></div></div>
+  <section class="section" id="sistemas" aria-labelledby="sistemasTitle">
+    <div class="section-head">
+      <h2 id="sistemasTitle" data-pt="Sistemas em uso">Systems in use</h2>
+      <p class="note" data-pt="Telas reais, com dados fictícios">Real screens, with fictitious data</p>
+    </div>
+
+    <article class="system-feature">
+      <div class="system-copy">
+        <h3><a href="central-de-atendimento.html"><span data-pt="Central de atendimento">Call center</span></a></h3>
+        <p data-pt="Espera na linha, audita e transcreve a ligação e acompanha os pedidos remotamente.">Waits on the airline line, audits and transcribes the call, and tracks requests remotely.</p>
+        <p class="look" data-pt="Na tela: a ligação em curso, o tempo de espera, a gravação dos dois lados e o teclado da URA.">On screen: the live call, the wait time, two-sided recording and the IVR keypad.</p>
+      </div>
+      <figure class="shot-frame shot-frame--light">
+        <img src="screenshots/central-em-ligacao.webp" alt="Central de atendimento Domus durante uma ligação, com dados fictícios" loading="lazy" width="1600" height="1000" />
+      </figure>
+    </article>
+
+    <div class="systems-grid">
+      <article class="system">
+        <figure>
+          <div class="shot-frame shot-frame--light">
+            <img src="screenshots/capturador-azul-busca.webp" alt="Capturador Azul sobre a busca da Azul, com dados fictícios" loading="lazy" width="1833" height="1006" />
+          </div>
+          <figcaption>
+            <h3><a href="capturador-azul.html">Capturador Azul</a></h3>
+            <p data-pt="Preço por trecho na Azul, sem digitar.">Price per leg on Azul, no typing.</p>
+            <p class="look" data-pt="Na tela: a busca da Azul com o painel da extensão ao lado.">On screen: the Azul search with the extension panel beside it.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="system">
+        <figure>
+          <div class="shot-frame shot-frame--light">
+            <img src="screenshots/capturador-smiles-acao.webp" alt="Capturador Smiles em ação no site da Smiles" loading="lazy" width="1200" height="737" />
+          </div>
+          <figcaption>
+            <h3><a href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener"><span data-pt="Capturador Smiles (na Chrome Web Store)">Capturador Smiles (on the Chrome Web Store)</span></a></h3>
+            <p data-pt="Extrato e emissão na Smiles, na Chrome Web Store.">Statement and booking on Smiles, on the Chrome Web Store.</p>
+            <p class="look" data-pt="Na tela: a emissão na Smiles com os dados capturados pela extensão.">On screen: a Smiles booking with the data captured by the extension.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="system">
+        <figure>
+          <div class="shot-frame">
+            <img src="screenshots/miles-mt-desempenho-graficos.webp" alt="Miles Terminal, desempenho por emissor com dados de exemplo" loading="lazy" width="1280" height="800" />
+          </div>
+          <figcaption>
+            <h3><a href="miles-terminal.html">Miles Terminal</a></h3>
+            <p data-pt="Print do cliente vira busca em 4 companhias; desempenho por emissor.">Customer screenshot becomes a search on 4 airlines; performance per agent.</p>
+            <p class="look" data-pt="Na tela: faturamento, lucro e emissões por companhia.">On screen: revenue, profit and bookings by airline.</p>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="system">
+        <figure>
+          <div class="shot-frame">
+            <img src="screenshots/card-servicos.webp" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" />
+          </div>
+          <figcaption>
+            <h3><a href="https://domuspi.com.br/servicos.html#t-provas" target="_blank" rel="noopener"><span data-pt="Serviços da Domus (em domuspi.com.br)">Domus services (at domuspi.com.br)</span></a></h3>
+            <p data-pt="Página de serviços da Domus com a prova do no-show conferida no extrato.">Domus services page with no-show proof checked against the statement.</p>
+            <p class="look" data-pt="Na tela: pontos e pedidos devolvidos pelo trabalho de no-show.">On screen: points and requests recovered by the no-show work.</p>
+          </figcaption>
+        </figure>
+      </article>
+    </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="card proj" id="projetos">
+  <section class="section proj" id="projetos" aria-labelledby="projetosTitle">
     <span id="work" aria-hidden="true"></span>
-    <div class="card-head">
-      <h2 class="h3"><span class="ms" aria-hidden="true">deployed_code</span><span data-pt="Projetos">Projects</span></h2>
-      <span class="note" data-pt="Em uso numa operação real">In use in a real operation</span>
+    <div class="section-head">
+      <h2 id="projetosTitle" data-pt="Projetos">Projects</h2>
+      <p class="note" data-pt="Em uso numa operação real">In use in a real operation</p>
     </div>
-    <table class="tb">
-      <thead><tr><th data-pt="Projeto">Project</th><th data-pt="Repositório">Repository</th><th data-pt="O que resolve">What it solves</th><th data-pt="Linguagem">Language</th></tr></thead>
-      <tbody>
-        <tr><td class="nm"><a href="central-de-atendimento.html"><span data-pt="Central de atendimento">Call center</span></a></td><td class="wh">Domus</td><td class="ds" data-pt="Espera na linha, audita e transcreve a ligação e acompanha os pedidos remotamente.">Waits on the airline line, audits and transcribes the call, and tracks requests remotely.</td><td class="lg">Python</td></tr>
-        <tr><td class="nm"><a href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener"><span data-pt="Painel Domus">Domus dashboard</span><span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">Domus-Dashboard</td><td class="ds" data-pt="Saldo, custo e agentes do dia numa tela.">Balances, costs and the day's agents on one screen.</td><td class="lg">JavaScript, Python, PHP</td></tr>
-        <tr><td class="nm"><span data-pt="Emissão automática">Automatic ticketing</span></td><td class="wh">emissao-automatica-*</td><td class="ds" data-pt="Emissão automática na Smiles, Azul e LATAM.">Automatic ticketing on Smiles, Azul and LATAM.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><span data-pt="Coleta de no-show">No-show collection</span></td><td class="wh">no-show-*</td><td class="ds" data-pt="Acha o no-show e monta a fila de reembolso.">Finds no-shows and builds the refund queue.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><a href="automacao-de-navegador.html"><span data-pt="Automação com anti-bot">Bot-protected automation</span></a></td><td class="wh">azul-acessos</td><td class="ds" data-pt="Lê as contas Azul e Smiles todo dia, em contêiner.">Reads Azul and Smiles accounts daily, in a container.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><span data-pt="Cadastro em promoções">Promo enrollment</span></td><td class="wh">cadastro-de-promocao-*</td><td class="ds" data-pt="Cadastra CPFs em promoções, pelo WhatsApp.">Enrolls customers in promos, over WhatsApp.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><a href="capturador-azul.html">Capturador Azul<span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">capturador-azul</td><td class="ds" data-pt="Preço por trecho na Azul, sem digitar.">Price per leg on Azul, no typing.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><a href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener">Capturador Smiles<span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">capturador-smiles-privado</td><td class="ds" data-pt="Extrato e emissão na Smiles, na Chrome Web Store.">Statement and booking on Smiles, on the Chrome Web Store.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><a href="miles-terminal.html">Miles Terminal<span class="ms" aria-hidden="true">open_in_new</span></a></td><td class="wh">miles-terminal-labsaero</td><td class="ds" data-pt="Print do cliente vira busca em 4 companhias; desempenho por emissor.">Customer screenshot becomes a search on 4 airlines; performance per agent.</td><td class="lg">JavaScript, TypeScript</td></tr>
-        <tr><td class="nm">WhatsApp Milhas</td><td class="wh">MCP-Grupo-Investimentos</td><td class="ds" data-pt="Do WhatsApp para a planilha, sem digitar.">From WhatsApp to the spreadsheet, no typing.</td><td class="lg">Python</td></tr>
-        <tr><td class="nm"><span data-pt="Transcrevedor de documentos">Document transcriber</span></td><td class="wh">Transcrevedor-de-Documentos</td><td class="ds" data-pt="Tira RG, CNH e passaporte da digitação.">Takes IDs and passports off the keyboard.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><span data-pt="Conferência Smiles">Smiles daily check</span></td><td class="wh">domus-smiles</td><td class="ds" data-pt="Saldo e extrato diário das contas Smiles.">Daily balance and statement of Smiles accounts.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><span data-pt="Extrato Azul">Azul statement</span></td><td class="wh">extensao-manual-azul</td><td class="ds" data-pt="Lê o extrato Azul em um clique.">Reads the Azul statement in one click.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><span data-pt="Lote no Clube Smiles">Smiles Club batch</span></td><td class="wh">smiles-regularize-batch</td><td class="ds" data-pt="Consulta e cadastra CPFs em lote.">Checks and enrolls customers in bulk.</td><td class="lg">JavaScript</td></tr>
-        <tr><td class="nm"><span data-pt="Fazenda de celulares">Phone farm</span></td><td class="wh">fazenda-de-celulares</td><td class="ds" data-pt="Celulares antigos como servidores.">Old phones running as servers.</td><td class="lg">Shell</td></tr>
-        <tr><td class="nm"><span data-pt="Cofre da operação">Operations vault</span></td><td class="wh">cofre-obsidian-claude</td><td class="ds" data-pt="Memória da operação para o Claude.">The operation's memory for Claude.</td><td class="lg">Python</td></tr>
-        <tr><td class="nm"><span data-pt="RTK Domus">RTK Domus</span></td><td class="wh">rtk-domus</td><td class="ds" data-pt="Corta a saída que o agente lê.">Trims the output the agent reads.</td><td class="lg">Rust</td></tr>
-        <tr><td class="nm"><span data-pt="Claude Code da equipe">Team Claude Code setup</span></td><td class="wh">configuracao-do-claude-code*</td><td class="ds" data-pt="Regras, hooks e skills iguais para a equipe.">Same rules, hooks and skills for the whole team.</td><td class="lg">Python</td></tr>
-      </tbody>
-    </table>
-    <p class="proj-note"><span data-pt="Repos da Domus são privados. Mais no">Domus repos are private. More on</span> <a href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a></p>
-  </section>
-
-  <section aria-labelledby="sitesTitle" id="sites" style="display:flex;flex-direction:column;gap:14px">
-    <h2 class="rot" id="sitesTitle" data-pt="Sites">Sites</h2>
-    <div class="shots">
-      <a class="card shot" href="https://rendaaerea.com.br/" target="_blank" rel="noopener">
-        <img src="screenshots/site-rendaaerea.webp" alt="Página inicial da Renda Aérea" loading="lazy" width="1280" height="800" />
-        <span class="cap"><span data-pt="Página que capta parceiros para renda com milhas.">Page that signs up partners for miles income.</span></span>
-      </a>
-      <a class="card shot" href="https://houseacessoriosmcz.com.br/" target="_blank" rel="noopener">
-        <img src="screenshots/site-house.webp" alt="Página inicial da Apple House, em Maceió" loading="lazy" width="1280" height="800" />
-        <span class="cap"><span data-pt="Loja e assistência Apple, com orçamento no WhatsApp.">Apple store and repair shop, quotes over WhatsApp.</span></span>
-      </a>
-      <div class="card shot">
-        <img src="screenshots/site-turistae.webp" alt="Página inicial da Turistaê" loading="lazy" width="1280" height="800" />
-        <span class="cap"><span data-pt="Roteiros de viagem sob medida. Fora do ar no momento.">Tailor-made travel itineraries. Offline for now.</span></span>
-      </div>
-      <div class="card shot" style="grid-column:1/-1">
-        <span class="cap"><span data-pt="Blog com o Boletim de Milhas em vídeo, montado por um fluxo no n8n. Fora do ar no momento.">Blog with the Miles Bulletin as video, assembled by an n8n flow. Offline for now.</span></span>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="shotsTitle" style="display:flex;flex-direction:column;gap:14px">
-    <h2 class="rot" id="shotsTitle" data-pt="Telas reais, com dados fictícios">Real screens, with fictitious data</h2>
-    <div class="shots">
-      <a class="card shot" href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener">
-        <img src="screenshots/card-painel.webp" alt="Painel Domus em demonstração" loading="lazy" width="1280" height="800" />
-        <span class="cap"><b><span data-pt="Painel Domus">Domus dashboard</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
-      </a>
-      <a class="card shot" href="central-de-atendimento.html">
-        <img src="screenshots/card-central.webp" alt="Página da Central de atendimento Domus" loading="lazy" width="1280" height="800" />
-        <span class="cap"><b><span data-pt="Central de atendimento">Call center</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
-      </a>
-      <a class="card shot" href="https://domuspi.com.br/servicos.html#t-provas" target="_blank" rel="noopener">
-        <img src="screenshots/card-servicos.webp" alt="Site de serviços da Domus" loading="lazy" width="1280" height="800" />
-        <span class="cap"><b><span data-pt="Serviços da Domus">Domus services</span><span class="ms" aria-hidden="true">open_in_new</span></b></span>
-      </a>
-      <a class="card shot" href="capturador-azul.html">
-        <img src="screenshots/card-capturador-azul.webp" alt="Capturador Azul, extensão da equipe" loading="lazy" width="1280" height="800" />
-        <span class="cap"><b>Capturador Azul</b></span>
-      </a>
-      <a class="card shot" href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener">
-        <img src="screenshots/capturador-smiles-acao.webp" alt="Capturador Smiles em ação no site da Smiles" loading="lazy" width="1200" height="737" />
-        <span class="cap"><b>Capturador Smiles<span class="ms" aria-hidden="true">open_in_new</span></b></span>
-      </a>
-      <a class="card shot" href="miles-terminal.html">
-        <img src="screenshots/miles-mt-desempenho-kpis.webp" alt="Miles Terminal, desempenho por emissor com dados de exemplo" loading="lazy" width="1280" height="800" />
-        <span class="cap"><b>Miles Terminal</b></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="g2">
-    <!-- VOICE -->
-    <div class="card clara" id="voz">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <h2 class="h3"><span class="ms" aria-hidden="true">call</span><span data-pt="Ligação de teste da Clara">Clara's test call</span></h2>
-        <span class="selo s-at" data-pt="em teste">in testing</span>
-      </div>
-      <p data-pt="A Clara liga para a Azul, passa pela URA e pede o reembolso do no-show até o protocolo.">Clara calls Azul, gets through the IVR and claims the no-show refund through to the protocol number.</p>
-      <div class="player" id="player">
-        <button class="play" id="playBtn" type="button" aria-label="Play">
-          <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
-          <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
-        </button>
-        <div class="wave-box">
-          <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Call position" aria-valuemin="0" aria-valuemax="102" aria-valuenow="0" aria-valuetext="0:00"></div>
-          <div class="times"><span id="tCur">0:00</span><span id="tDur">1:42</span></div>
-        </div>
-        <audio id="audio" preload="metadata" src="audio/clara-ligacao-de-teste.mp3"></audio>
-      </div>
-      <div class="legend">
-        <span><i aria-hidden="true"></i><span data-pt="Clara (voz de IA)">Clara (AI voice)</span></span>
-        <span><i class="ag" aria-hidden="true"></i><span data-pt="Atendente simulado">Simulated agent</span></span>
-      </div>
-      <table class="tb steps">
-        <thead><tr><th data-pt="Etapa">Step</th><th data-pt="Como foi verificada">How it was verified</th></tr></thead>
+    <div class="table-wrap">
+      <table class="tb">
+        <thead><tr><th data-pt="Projeto">Project</th><th data-pt="Repositório">Repository</th><th data-pt="O que resolve">What it solves</th><th data-pt="Linguagem">Language</th></tr></thead>
         <tbody>
-          <tr><td data-pt="Parte de um pedido pronto da fila">Starts from a ready request in the queue</td><td><span class="selo s-ok" data-pt="em produção">in production</span></td></tr>
-          <tr><td data-pt="Navega a URA sozinha">Navigates the IVR on its own</td><td><span class="selo s-ok" data-pt="medido em ligações reais">measured on real calls</span></td></tr>
-          <tr><td data-pt="Reconhece quando o atendente entra">Recognizes when the agent comes on</td><td><span class="selo s-ok" data-pt="medido em ligações reais">measured on real calls</span></td></tr>
-          <tr><td data-pt="Conduz a conversa até o protocolo">Takes the conversation to the protocol</td><td><span class="selo s-at" data-pt="atendente simulado">simulated agent</span></td></tr>
+          <tr><td class="nm"><a href="central-de-atendimento.html"><span data-pt="Central de atendimento">Call center</span></a></td><td class="wh">Domus</td><td class="ds" data-pt="Espera na linha, audita e transcreve a ligação e acompanha os pedidos remotamente.">Waits on the airline line, audits and transcribes the call, and tracks requests remotely.</td><td class="lg">Python</td></tr>
+          <tr><td class="nm"><a href="https://domuspi.com.br/demonstracao.html" target="_blank" rel="noopener"><span data-pt="Painel Domus (demonstração em domuspi.com.br)">Domus dashboard (demo at domuspi.com.br)</span></a></td><td class="wh">Domus-Dashboard</td><td class="ds" data-pt="Saldo, custo e agentes do dia numa tela.">Balances, costs and the day's agents on one screen.</td><td class="lg">JavaScript, Python, PHP</td></tr>
+          <tr><td class="nm"><span data-pt="Emissão automática">Automatic ticketing</span></td><td class="wh">emissao-automatica-*</td><td class="ds" data-pt="Emissão automática na Smiles, Azul e LATAM.">Automatic ticketing on Smiles, Azul and LATAM.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><span data-pt="Coleta de no-show">No-show collection</span></td><td class="wh">no-show-*</td><td class="ds" data-pt="Acha o no-show e monta a fila de reembolso.">Finds no-shows and builds the refund queue.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><a href="automacao-de-navegador.html"><span data-pt="Automação com anti-bot">Bot-protected automation</span></a></td><td class="wh">azul-acessos</td><td class="ds" data-pt="Lê as contas Azul e Smiles todo dia, em contêiner.">Reads Azul and Smiles accounts daily, in a container.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><span data-pt="Cadastro em promoções">Promo enrollment</span></td><td class="wh">cadastro-de-promocao-*</td><td class="ds" data-pt="Cadastra CPFs em promoções, pelo WhatsApp.">Enrolls customers in promos, over WhatsApp.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><a href="capturador-azul.html">Capturador Azul</a></td><td class="wh">capturador-azul</td><td class="ds" data-pt="Preço por trecho na Azul, sem digitar.">Price per leg on Azul, no typing.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><a href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" target="_blank" rel="noopener"><span data-pt="Capturador Smiles (na Chrome Web Store)">Capturador Smiles (on the Chrome Web Store)</span></a></td><td class="wh">capturador-smiles-privado</td><td class="ds" data-pt="Extrato e emissão na Smiles, na Chrome Web Store.">Statement and booking on Smiles, on the Chrome Web Store.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><a href="miles-terminal.html">Miles Terminal</a></td><td class="wh">miles-terminal-labsaero</td><td class="ds" data-pt="Print do cliente vira busca em 4 companhias; desempenho por emissor.">Customer screenshot becomes a search on 4 airlines; performance per agent.</td><td class="lg">JavaScript, TypeScript</td></tr>
+          <tr><td class="nm">WhatsApp Milhas</td><td class="wh">MCP-Grupo-Investimentos</td><td class="ds" data-pt="Do WhatsApp para a planilha, sem digitar.">From WhatsApp to the spreadsheet, no typing.</td><td class="lg">Python</td></tr>
+          <tr><td class="nm"><span data-pt="Transcrevedor de documentos">Document transcriber</span></td><td class="wh">Transcrevedor-de-Documentos</td><td class="ds" data-pt="Tira RG, CNH e passaporte da digitação.">Takes IDs and passports off the keyboard.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><span data-pt="Conferência Smiles">Smiles daily check</span></td><td class="wh">domus-smiles</td><td class="ds" data-pt="Saldo e extrato diário das contas Smiles.">Daily balance and statement of Smiles accounts.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><span data-pt="Extrato Azul">Azul statement</span></td><td class="wh">extensao-manual-azul</td><td class="ds" data-pt="Lê o extrato Azul em um clique.">Reads the Azul statement in one click.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><span data-pt="Lote no Clube Smiles">Smiles Club batch</span></td><td class="wh">smiles-regularize-batch</td><td class="ds" data-pt="Consulta e cadastra CPFs em lote.">Checks and enrolls customers in bulk.</td><td class="lg">JavaScript</td></tr>
+          <tr><td class="nm"><span data-pt="Fazenda de celulares">Phone farm</span></td><td class="wh">fazenda-de-celulares</td><td class="ds" data-pt="Celulares antigos como servidores.">Old phones running as servers.</td><td class="lg">Shell</td></tr>
+          <tr><td class="nm"><span data-pt="Cofre da operação">Operations vault</span></td><td class="wh">cofre-obsidian-claude</td><td class="ds" data-pt="Memória da operação para o Claude.">The operation's memory for Claude.</td><td class="lg">Python</td></tr>
+          <tr><td class="nm"><span data-pt="RTK Domus">RTK Domus</span></td><td class="wh">rtk-domus</td><td class="ds" data-pt="Corta a saída que o agente lê.">Trims the output the agent reads.</td><td class="lg">Rust</td></tr>
+          <tr><td class="nm"><span data-pt="Claude Code da equipe">Team Claude Code setup</span></td><td class="wh">configuracao-do-claude-code*</td><td class="ds" data-pt="Regras, hooks e skills iguais para a equipe.">Same rules, hooks and skills for the whole team.</td><td class="lg">Python</td></tr>
         </tbody>
       </table>
-      <details class="log">
-        <summary><span data-pt="Ler a ligação inteira (em português)">Read the full call (in Portuguese)</span><span class="ms" aria-hidden="true">expand_more</span></summary>
-        <div class="lines">
-          <div class="ln ai"><b>Clara · IA</b>Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.</div>
-          <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Tudo bem, Clara. Me passa, por gentileza, o código da reserva?</div>
-          <div class="ln ai"><b>Clara · IA</b>T de tatu, S de sapo, T de tatu, R de rato, B de bola, O de olho.</div>
-          <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Localizei, voo AD 4021, Campinas para Recife, não embarcada. Você quer o cancelamento com reembolso da taxa de embarque, é isso?</div>
-          <div class="ln ai"><b>Clara · IA</b>Confirmo, sim.</div>
-          <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Então eu faço o cancelamento sem devolução dos pontos, e a taxa de embarque, de setenta e um reais e seis centavos, é estornada no mesmo cartão da compra, em até duas faturas. Posso dar andamento?</div>
-          <div class="ln ai"><b>Clara · IA</b>Positivo. Pode prosseguir com o cancelamento, sem os pontos de volta, só com a devolução da taxa de embarque, setenta e um reais e seis centavos, na forma de pagamento original.</div>
-          <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Prontinho, cancelamento realizado e estorno solicitado. Posso ajudar em algo mais?</div>
-          <div class="ln ai"><b>Clara · IA</b>Não, só isso. Ficam os setenta e um reais e seis centavos na forma de pagamento original, em até duas faturas, protocolo L A Z C, três três zero quatro, um nove seis sete. Obrigada, Luís, e tenha uma ótima tarde.</div>
-          <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Eu que agradeço, Clara. A Azul agradece o seu contato. Tenha uma boa tarde.</div>
-          <div class="ln ai"><b>Clara · IA</b>Obrigada, tchau.</div>
-          <p class="src" data-pt="Rodada de teste com dados fictícios: reserva, voo e protocolo não são reais.">Test round with fictitious data: the booking, flight and protocol are not real.</p>
-        </div>
-      </details>
-      <div class="chips" aria-label="Stack">
-        <span data-pt="Agente de voz: Millis AI">Voice agent: Millis AI</span>
-        <span data-pt="Conversa: GPT-4.1">Dialogue: GPT-4.1</span>
-        <span data-pt="Voz: ElevenLabs v4 Turbo">Voice: ElevenLabs v4 Turbo</span>
-        <span data-pt="Escuta: Whisper">Listening: Whisper</span>
-        <span data-pt="Simulador: Claude Haiku 5.5">Simulator: Claude Haiku 5.5</span>
-        <span>Python</span>
-        <span data-pt="URA por tom (DTMF)">IVR by tone (DTMF)</span>
-        <span data-pt="Detecção de atendente">Agent detection</span>
-      </div>
-      <p class="note" data-pt="Em português · reserva e protocolo fictícios">In Portuguese · booking and protocol are fictitious</p>
+      <p class="proj-note"><span data-pt="Repos da Domus são privados. Mais no">Domus repos are private. More on</span> <a href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a></p>
     </div>
+  </section>
 
-    <!-- EXPERIENCE -->
-    <div class="card exp" id="experiencia">
-      <span id="experience" aria-hidden="true"></span>
-      <div class="card-head"><h2 class="h3"><span class="ms" aria-hidden="true">work_history</span><span data-pt="Experiência">Experience</span></h2></div>
-      <div class="job">
+  <section class="section clara" id="voz" aria-labelledby="vozTitle">
+    <div class="clara-panel">
+      <div class="clara-grid">
+        <div>
+          <h2 id="vozTitle" data-pt="Ligação de teste da Clara">Clara's test call</h2>
+          <p class="clara-status" data-pt="em teste">in testing</p>
+          <p class="clara-intro" data-pt="A Clara liga para a Azul, passa pela URA e pede o reembolso do no-show até o protocolo.">Clara calls Azul, gets through the IVR and claims the no-show refund through to the protocol number.</p>
+          <div class="player" id="player">
+            <button class="play" id="playBtn" type="button" aria-label="Play">
+              <svg class="i-play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+              <svg class="i-pause" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="wave-box">
+              <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Call position" aria-valuemin="0" aria-valuemax="102" aria-valuenow="0" aria-valuetext="0:00"></div>
+              <div class="times"><span id="tCur">0:00</span><span id="tDur">1:42</span></div>
+            </div>
+            <audio id="audio" preload="metadata" src="audio/clara-ligacao-de-teste.mp3"></audio>
+          </div>
+          <div class="legend">
+            <span><i aria-hidden="true"></i><span data-pt="Clara (voz de IA)">Clara (AI voice)</span></span>
+            <span><i class="ag" aria-hidden="true"></i><span data-pt="Atendente simulado">Simulated agent</span></span>
+          </div>
+          <table class="tb steps">
+            <thead><tr><th data-pt="Etapa">Step</th><th data-pt="Como foi verificada">How it was verified</th></tr></thead>
+            <tbody>
+              <tr><td data-pt="Parte de um pedido pronto da fila">Starts from a ready request in the queue</td><td><span class="status-ok" data-pt="em produção">in production</span></td></tr>
+              <tr><td data-pt="Navega a URA sozinha">Navigates the IVR on its own</td><td><span class="status-ok" data-pt="medido em ligações reais">measured on real calls</span></td></tr>
+              <tr><td data-pt="Reconhece quando o atendente entra">Recognizes when the agent comes on</td><td><span class="status-ok" data-pt="medido em ligações reais">measured on real calls</span></td></tr>
+              <tr><td data-pt="Conduz a conversa até o protocolo">Takes the conversation to the protocol</td><td><span class="status-warn" data-pt="atendente simulado">simulated agent</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <details class="log">
+            <summary><span data-pt="Ler a ligação inteira (em português)">Read the full call (in Portuguese)</span></summary>
+            <div class="lines">
+              <div class="ln ai"><b>Clara · IA</b>Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.</div>
+              <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Tudo bem, Clara. Me passa, por gentileza, o código da reserva?</div>
+              <div class="ln ai"><b>Clara · IA</b>T de tatu, S de sapo, T de tatu, R de rato, B de bola, O de olho.</div>
+              <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Localizei, voo AD 4021, Campinas para Recife, não embarcada. Você quer o cancelamento com reembolso da taxa de embarque, é isso?</div>
+              <div class="ln ai"><b>Clara · IA</b>Confirmo, sim.</div>
+              <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Então eu faço o cancelamento sem devolução dos pontos, e a taxa de embarque, de setenta e um reais e seis centavos, é estornada no mesmo cartão da compra, em até duas faturas. Posso dar andamento?</div>
+              <div class="ln ai"><b>Clara · IA</b>Positivo. Pode prosseguir com o cancelamento, sem os pontos de volta, só com a devolução da taxa de embarque, setenta e um reais e seis centavos, na forma de pagamento original.</div>
+              <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Prontinho, cancelamento realizado e estorno solicitado. Posso ajudar em algo mais?</div>
+              <div class="ln ai"><b>Clara · IA</b>Não, só isso. Ficam os setenta e um reais e seis centavos na forma de pagamento original, em até duas faturas, protocolo L A Z C, três três zero quatro, um nove seis sete. Obrigada, Luís, e tenha uma ótima tarde.</div>
+              <div class="ln ag"><b data-pt="Atendente simulado">Simulated agent</b>Eu que agradeço, Clara. A Azul agradece o seu contato. Tenha uma boa tarde.</div>
+              <div class="ln ai"><b>Clara · IA</b>Obrigada, tchau.</div>
+              <p class="src" data-pt="Rodada de teste com dados fictícios: reserva, voo e protocolo não são reais.">Test round with fictitious data: the booking, flight and protocol are not real.</p>
+            </div>
+          </details>
+          <ul class="tech-list" aria-label="Stack">
+            <li data-pt="Agente de voz: Millis AI">Voice agent: Millis AI</li>
+            <li data-pt="Conversa: GPT-4.1">Dialogue: GPT-4.1</li>
+            <li data-pt="Voz: ElevenLabs v4 Turbo">Voice: ElevenLabs v4 Turbo</li>
+            <li data-pt="Escuta: Whisper">Listening: Whisper</li>
+            <li data-pt="Simulador: Claude Haiku 5.5">Simulator: Claude Haiku 5.5</li>
+            <li>Python</li>
+            <li data-pt="URA por tom (DTMF)">IVR by tone (DTMF)</li>
+            <li data-pt="Detecção de atendente">Agent detection</li>
+          </ul>
+          <p class="note" data-pt="Em português · reserva e protocolo fictícios">In Portuguese · booking and protocol are fictitious</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sites" aria-labelledby="sitesTitle">
+    <div class="section-head">
+      <h2 id="sitesTitle" data-pt="Sites">Sites</h2>
+    </div>
+    <div class="sites-grid">
+      <figure class="site">
+        <img src="screenshots/site-rendaaerea.webp" alt="Página inicial da Renda Aérea" loading="lazy" width="1280" height="800" />
+        <figcaption>
+          <h3><a href="https://rendaaerea.com.br/" target="_blank" rel="noopener">Renda Aérea</a></h3>
+          <p class="domain">rendaaerea.com.br</p>
+          <p data-pt="Página que capta parceiros para renda com milhas.">Page that signs up partners for miles income.</p>
+        </figcaption>
+      </figure>
+      <figure class="site">
+        <img src="screenshots/site-house.webp" alt="Página inicial da Apple House, em Maceió" loading="lazy" width="1280" height="800" />
+        <figcaption>
+          <h3><a href="https://houseacessoriosmcz.com.br/" target="_blank" rel="noopener"><span data-pt="Apple House em Maceió">Apple House in Maceió</span></a></h3>
+          <p class="domain">houseacessoriosmcz.com.br</p>
+          <p data-pt="Loja e assistência Apple, com orçamento no WhatsApp.">Apple store and repair shop, quotes over WhatsApp.</p>
+        </figcaption>
+      </figure>
+      <figure class="site">
+        <img src="screenshots/site-turistae.webp" alt="Página inicial da Turistaê" loading="lazy" width="1280" height="800" />
+        <figcaption>
+          <h3>Turistaê</h3>
+          <p data-pt="Roteiros de viagem sob medida. Fora do ar no momento.">Tailor-made travel itineraries. Offline for now.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="blog-row">
+      <h3>Blog</h3>
+      <p data-pt="Blog com o Boletim de Milhas em vídeo, montado por um fluxo no n8n. Fora do ar no momento.">Blog with the Miles Bulletin as video, assembled by an n8n flow. Offline for now.</p>
+    </div>
+  </section>
+
+  <section class="section" id="experiencia" aria-labelledby="experienciaTitle">
+    <span id="experience" aria-hidden="true"></span>
+    <div class="section-head">
+      <h2 id="experienciaTitle" data-pt="Experiência">Experience</h2>
+    </div>
+    <div class="jobs">
+      <article class="job">
         <span class="when num" data-pt="ago 2026 – hoje">Aug 2026 – present</span>
-        <div class="bd">
+        <div>
           <span class="role" data-pt="Desenvolvedor de Automação e IA">Automation and AI developer</span>
           <span class="org" data-pt="Domus · sozinho">Domus · solo</span>
           <span class="ds" data-pt="O sistema de uma agência de milhas, feito sozinho com Claude Code.">A miles agency's operating system, built solo with Claude Code.</span>
         </div>
-      </div>
-      <div class="job">
+      </article>
+      <article class="job">
         <span class="when num">2026</span>
-        <div class="bd">
+        <div>
           <span class="role" data-pt="Fundador">Founder</span>
           <span class="org">Labs Aero</span>
           <span class="ds" data-pt="Capturador Smiles, extensão publicada na Chrome Web Store.">Capturador Smiles, a published Chrome Web Store extension.</span>
         </div>
-      </div>
-      <div class="edu"><span class="ms" aria-hidden="true">school</span><span data-pt="Tecnologia em Inteligência Artificial, Cruzeiro do Sul (concluído em 11/2026) · Técnico em Contabilidade, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)">Associate degree in Artificial Intelligence Technology, Cruzeiro do Sul (completed 11/2026) · Accounting technician, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)</span></div>
+      </article>
     </div>
+    <p class="edu" data-pt="Tecnologia em Inteligência Artificial, Cruzeiro do Sul (concluído em 11/2026) · Técnico em Contabilidade, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)">Associate degree in Artificial Intelligence Technology, Cruzeiro do Sul (completed 11/2026) · Accounting technician, SENAC Niterói (2016) · Marketing, Instituto ProMinas (2018)</p>
   </section>
 
-  <!-- HOW I WORK -->
-  <section class="card how" id="sobre">
+  <section class="section" id="sobre" aria-labelledby="sobreTitle">
     <span id="about" aria-hidden="true"></span>
-    <div class="l">
-      <h2 class="h3"><span class="ms" aria-hidden="true">memory</span><span data-pt="Como eu trabalho">How I work</span></h2>
-      <p data-pt="Construo com IA, sozinho, o que uma operação real usa todo dia, do pedido ao relatório.">I build with AI, solo, the tools a real operation runs on every day, from order to report.</p>
-      <ul class="how-list">
-        <li><b data-pt="Especificação antes do código.">Spec before code.</b> <span data-pt="Cada tarefa começa pelo que é estar pronto. O agente implementa e repete até passar.">Every task starts with what "done" means. The agent builds and loops until it passes.</span></li>
-        <li><b data-pt="Agentes em paralelo.">Agents in parallel.</b> <span data-pt="Divido o trabalho entre subagentes, cada um no modelo que a tarefa pede: Haiku lê, Sonnet edita, Opus decide.">I split work across subagents, each on the model the task needs: Haiku reads, Sonnet edits, Opus decides.</span></li>
-        <li><b data-pt="Memória e regras.">Memory and rules.</b> <span data-pt="Hooks, skills e uma wiki em Obsidian guardam decisões e erros, para a IA não repetir o mesmo engano.">Hooks, skills and an Obsidian wiki keep decisions and mistakes, so the AI doesn't repeat them.</span></li>
-        <li><b data-pt="Prova antes da entrega.">Proof before release.</b> <span data-pt="Teste automatizado, navegador com Playwright e conferência no ar. Número sem fonte não entra.">Automated tests, Playwright in the browser and a live check. No number ships without a source.</span></li>
-        <li><b data-pt="Segredo fora da IA.">Secrets kept from the AI.</b> <span data-pt="Chaves vão direto ao 1Password, sem passar pelo modelo. Custo de cada agente medido em reais.">Keys go straight to 1Password, never through the model. Each agent's cost is tracked in reais.</span></li>
-      </ul>
+    <div class="section-head">
+      <h2 id="sobreTitle" data-pt="Como eu trabalho">How I work</h2>
     </div>
-    <div class="stack">
-      <div><span class="rot" data-pt="Fluxo com IA">AI workflow</span><span data-pt="Claude Code com subagentes, hooks, skills e MCP; graphify; Obsidian">Claude Code with subagents, hooks, skills and MCP; graphify; Obsidian</span></div>
-      <div><span class="rot" data-pt="IA e voz">AI and voice</span><span>Claude Code, Claude API, GPT-4.1, ElevenLabs, Millis AI, Whisper</span></div>
-      <div><span class="rot" data-pt="Automação">Automation</span><span data-pt="Playwright, n8n, extensões do Chrome">Playwright, n8n, Chrome extensions</span></div>
-      <div><span class="rot" data-pt="Stealth e anti-bot">Stealth and anti-bot</span><span data-pt="Playwright-extra com Stealth, Patchright, CloakBrowser, Chrome real por CDP, Dolphin Anty, Proxyman">Playwright-extra with Stealth, Patchright, CloakBrowser, real Chrome over CDP, Dolphin Anty, Proxyman</span></div>
-      <div><span class="rot" data-pt="Backend e dados">Backend and data</span><span>Python, Node.js, PHP, PostgreSQL, Docker</span></div>
-      <div><span class="rot" data-pt="Idiomas">Languages</span><span data-pt="Português nativo, inglês intermediário">Native Portuguese, intermediate English</span></div>
+    <div class="how-grid">
+      <div>
+        <p class="how-intro" data-pt="Construo com IA, sozinho, o que uma operação real usa todo dia, do pedido ao relatório.">I build with AI, solo, the tools a real operation runs on every day, from order to report.</p>
+        <ul class="how-list">
+          <li><b data-pt="Especificação antes do código.">Spec before code.</b> <span data-pt="Cada tarefa começa pelo que é estar pronto. O agente implementa e repete até passar.">Every task starts with what "done" means. The agent builds and loops until it passes.</span></li>
+          <li><b data-pt="Agentes em paralelo.">Agents in parallel.</b> <span data-pt="Divido o trabalho entre subagentes, cada um no modelo que a tarefa pede: Haiku lê, Sonnet edita, Opus decide.">I split work across subagents, each on the model the task needs: Haiku reads, Sonnet edits, Opus decides.</span></li>
+          <li><b data-pt="Memória e regras.">Memory and rules.</b> <span data-pt="Hooks, skills e uma wiki em Obsidian guardam decisões e erros, para a IA não repetir o mesmo engano.">Hooks, skills and an Obsidian wiki keep decisions and mistakes, so the AI doesn't repeat them.</span></li>
+          <li><b data-pt="Prova antes da entrega.">Proof before release.</b> <span data-pt="Teste automatizado, navegador com Playwright e conferência no ar. Número sem fonte não entra.">Automated tests, Playwright in the browser and a live check. No number ships without a source.</span></li>
+          <li><b data-pt="Segredo fora da IA.">Secrets kept from the AI.</b> <span data-pt="Chaves vão direto ao 1Password, sem passar pelo modelo. Custo de cada agente medido em reais.">Keys go straight to 1Password, never through the model. Each agent's cost is tracked in reais.</span></li>
+        </ul>
+      </div>
+      <div class="stack-rows">
+        <div><span data-pt="Fluxo com IA">AI workflow</span><span data-pt="Claude Code com subagentes, hooks, skills e MCP; graphify; Obsidian">Claude Code with subagents, hooks, skills and MCP; graphify; Obsidian</span></div>
+        <div><span data-pt="IA e voz">AI and voice</span><span>Claude Code, Claude API, GPT-4.1, ElevenLabs, Millis AI, Whisper</span></div>
+        <div><span data-pt="Automação">Automation</span><span data-pt="Playwright, n8n, extensões do Chrome">Playwright, n8n, Chrome extensions</span></div>
+        <div><span data-pt="Stealth e anti-bot">Stealth and anti-bot</span><span data-pt="Playwright-extra com Stealth, Patchright, CloakBrowser, Chrome real por CDP, Dolphin Anty, Proxyman">Playwright-extra with Stealth, Patchright, CloakBrowser, real Chrome over CDP, Dolphin Anty, Proxyman</span></div>
+        <div><span data-pt="Backend e dados">Backend and data</span><span>Python, Node.js, PHP, PostgreSQL, Docker</span></div>
+        <div><span data-pt="Idiomas">Languages</span><span data-pt="Português nativo, inglês intermediário">Native Portuguese, intermediate English</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contato">
+  <section class="contact section" id="contato" aria-labelledby="contatoTitle">
     <span id="contact" aria-hidden="true"></span>
     <div class="l">
-      <h2 data-pt="Vamos conversar">Let's talk</h2>
+      <h2 id="contatoTitle" data-pt="Vamos conversar">Let's talk</h2>
       <span data-pt="Vagas remotas e freelance.">Remote roles and freelance.</span>
       <span class="num">gabrielbelcastro.contatos@gmail.com</span>
     </div>
     <div class="row-btns">
       <a class="btn btn-s" href="https://www.linkedin.com/in/gabrielbelcastro" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn btn-s" href="https://github.com/gabrielbelcastro" target="_blank" rel="noopener">GitHub</a>
-      <button class="btn btn-s" id="copyEmail" type="button"><span class="ms" aria-hidden="true">content_copy</span><span id="copyLabel" data-pt="Copiar e-mail">Copy email</span></button>
-      <a class="btn btn-p" href="mailto:gabrielbelcastro.contatos@gmail.com"><span class="ms" aria-hidden="true">mail</span><span data-pt="Mandar e-mail">Email me</span></a>
+      <button class="btn btn-s" id="copyEmail" type="button"><span id="copyLabel" data-pt="Copiar e-mail">Copy email</span></button>
+      <a class="btn btn-p" href="mailto:gabrielbelcastro.contatos@gmail.com"><span data-pt="Mandar e-mail">Email me</span></a>
     </div>
   </section>
 
@@ -589,10 +445,8 @@
     var links=document.querySelectorAll('.nav a[data-sec]');
     function mark(id){
       links.forEach(function(l){ var on=l.dataset.sec===id; l.classList.toggle('on', on); if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current'); });
-      var cur=document.querySelector('.nav a.on'), nav=document.getElementById('nav');
-      if(cur && nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:cur.offsetLeft-12,behavior:'smooth'});
     }
-    var ids=['top','projetos','sites','voz','experiencia','sobre','contato'];
+    var ids=['top','sistemas','projetos','voz','sites','experiencia','sobre','contato'];
     function onScroll(){
       var y=window.innerHeight*0.35, best='top';
       if(Date.now()<lock) return;
