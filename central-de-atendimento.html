@@ -6,328 +6,277 @@
 <title>Call center · Gabriel Belcastro</title>
 <meta name="description" content="How a request becomes a call: it goes to Lucas, enters the queue, Clara calls and waits on the line, and the result returns to the spreadsheet. With test audio." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
-<meta name="theme-color" content="#0b151b" />
+<meta name="theme-color" content="#16335d" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/central-de-atendimento.html" />
 <meta property="og:title" content="Call center · Gabriel Belcastro" />
 <meta property="og:description" content="From request to resolved call: sent to Lucas, queued, Clara on the line and the result in the spreadsheet." />
 <meta property="og:image" content="https://gabrielbelcastro.labsaero.com/screenshots/central-ultima.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,call,desktop_windows,lock,mail,subtitles&display=block" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="projeto.css">
 <style>
-  :root{
-    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
-    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
-    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
-    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
-    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  .intro.spread { align-items: center; }
+  .sequence .spread { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+  .sequence .spread p { max-width: 43ch; }
+  .sequence .text-step { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: var(--gap); align-items: baseline; }
+  @media (max-width: 42rem) {
+    .sequence .spread, .sequence .text-step { grid-template-columns: 1fr; gap: .8rem; }
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--ouro);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
-  h1,h2,h3,p{margin:0}
-  .ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-smoothing:antialiased;width:1em;overflow:hidden;flex-shrink:0}
-  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
-  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.05)}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-family:var(--f-sans);font-weight:600;font-size:13px;letter-spacing:.2px;cursor:pointer;text-decoration:none!important;line-height:1.2}
-  .btn .ms{font-size:18px}
-  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important;border:none}
-  .btn-p:hover{background:var(--ouro-forte)}
-  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
-  .btn-s:hover{border-color:var(--txt-3)}
-  .selo{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
-  .s-ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
-  .s-at{background:color-mix(in srgb,var(--atencao) 12%,transparent);color:var(--atencao)}
-  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-  .h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--txt)}
-  .h3 .ms{color:var(--ouro)}
-
-  /* page */
-  .wrap{max-width:1120px;margin:0 auto;padding:18px 32px 40px;display:flex;flex-direction:column;gap:32px}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--linha)}
-  .back{display:inline-flex;align-items:center;gap:8px;color:var(--txt-2);font-size:13px;font-weight:500}
-  .back .ms{font-size:18px;color:var(--ouro)}
-  .back:hover{color:var(--txt);text-decoration:none}
-  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--txt-3);cursor:pointer;font-family:inherit}
-  .lang .on{color:var(--txt)}
-
-  .hero{display:flex;flex-direction:column;gap:14px;max-width:780px}
-  .hero .rot{color:var(--ouro)}
-  .hero h1{font-family:var(--f-display);font-weight:600;font-size:38px;line-height:1.15;letter-spacing:.02em;text-wrap:balance}
-  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:0}
-  .hero p{font-size:17px;line-height:1.6;color:var(--txt-2);max-width:52ch}
-  .note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:13px;color:var(--txt-2)}
-  .note .ms{color:var(--ouro);font-size:18px;margin-top:1px}
-
-  .sec-h{display:flex;flex-direction:column;gap:6px}
-  .sec-h h2{font-family:var(--f-display);font-weight:600;font-size:24px;letter-spacing:.02em}
-  .sec-h p{color:var(--txt-2);max-width:70ch}
-
-  /* call */
-  .call{padding:24px;display:flex;flex-direction:column;gap:16px}
-  .player{display:flex;align-items:center;gap:14px;background:var(--sup-2);border:1px solid var(--linha);border-radius:8px;padding:12px 14px}
-  .play{width:44px;height:44px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);border:0;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
-  .play:hover{background:var(--ouro-forte)}
-  .play .i-pause,.player.playing .i-play{display:none}
-  .player.playing .i-pause{display:block}
-  .wave-box{flex:1;min-width:0}
-  .wave{display:flex;align-items:center;gap:2px;height:38px;cursor:pointer;touch-action:none}
-  .wave span{flex:1;min-width:2px;border-radius:2px;background:color-mix(in srgb,var(--txt-3) 45%,transparent)}
-  .wave span.on{background:var(--ouro)}
-  .times{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--txt-3);margin-top:4px}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--txt-3)}
-  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ouro);margin-right:6px}
-  .legend i.ag{background:var(--info)}
-  .tr{display:flex;flex-direction:column;gap:2px;border:1px solid var(--linha);border-radius:8px;background:var(--sup-2);padding:8px}
-  .tr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 8px 8px;flex-wrap:wrap}
-  .ln{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;width:100%;text-align:left;font:inherit;color:var(--txt-2);background:none;border:0;border-left:2px solid var(--ouro);border-radius:0 6px 6px 0;padding:8px 10px;cursor:pointer}
-  .ln.ag{border-left-color:var(--info)}
-  .ln:hover{background:var(--sup-3)}
-  .ln.now{background:var(--sup-3);color:var(--txt)}
-  .ln .t{font-family:var(--f-mono);font-size:12px;color:var(--ouro);padding-top:1px}
-  .ln.ag .t{color:var(--info)}
-  .ln b{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--txt-3);margin-bottom:2px}
-
-  /* screens */
-  .steps{display:flex;flex-direction:column;gap:20px}
-  .step{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;padding:20px;align-items:start}
-  .step .txt{display:flex;flex-direction:column;gap:10px;position:sticky;top:16px}
-  .step .n{font-family:var(--f-mono);font-size:12px;color:var(--ouro)}
-  .step h3{font-size:17px;font-weight:600;color:var(--txt)}
-  .step p{color:var(--txt-2)}
-  .step .img{display:block;border:1px solid var(--linha);border-radius:6px;overflow:hidden;background:#fff}
-  .step .img img{display:block;width:100%;height:auto}
-  .step.tall .img{max-width:380px}
-  .step.mid .img{max-width:620px}
-
-  details.tr-d summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--linha);border-radius:8px;background:var(--sup-2);font-weight:600;font-size:13px;color:var(--txt)}
-  details.tr-d summary::-webkit-details-marker{display:none}
-  details.tr-d[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
-  details.tr-d .tr{border-top:0;border-radius:0 0 8px 8px}
-  .step.mid .img{max-width:620px}
-  .facts{width:100%;border-collapse:collapse}
-  .facts th{text-align:left;padding:7px 14px;background:var(--sup-2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3);border-bottom:1px solid var(--linha)}
-  .facts td{padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent);font-size:13px;vertical-align:top;color:var(--txt-2)}
-  .facts td:first-child{font-weight:600;color:var(--txt);white-space:nowrap}
-  .facts tr:last-child td{border-bottom:none}
-
-  .cta{background:var(--sup-3);border:1px solid var(--linha);border-radius:8px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .cta h2{font-family:var(--f-display);font-weight:600;font-size:24px;letter-spacing:.02em}
-  .cta p{color:var(--txt-2);margin-top:6px}
-  .row-btns{display:flex;gap:10px;flex-wrap:wrap}
-  footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--txt-3)}
-
-  @media(max-width:900px){
-    .wrap{padding:16px 16px 32px;gap:24px}
-    .hero h1{font-size:28px}
-    .hero p{font-size:15px}
-    .step{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}
-    .step .txt{position:static}
-    .step.tall .img{max-width:300px}
-    .call{padding:16px}
-    .cta{padding:20px}
-  }
-  @media(max-width:600px){
-    .ln{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px}
-    .facts td:first-child{white-space:normal}
-  }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
-  .back,.lang{min-height:24px}
-  footer a{display:inline-flex;align-items:center;min-height:24px}
-  @media(prefers-reduced-motion:no-preference){details.tr-d[open] > :not(summary){animation:abre .25s ease}}
-  @keyframes abre{from{opacity:0;transform:translateY(-4px)}}
 </style>
 <script defer src="medicao.js"></script>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="bar">
-    <a class="back" href="./#projetos"><span class="ms" aria-hidden="true">arrow_back</span><span data-pt="Voltar ao portfólio">Back to portfolio</span></a>
-    <button class="lang" type="button" data-lang-btn aria-label="Idioma / Language"><span class="l-en">EN</span><span aria-hidden="true">/</span><span class="l-pt">PT</span></button>
+<a class="skip" href="#main" data-pt="Pular para o projeto">Skip to project</a>
+<header class="shell">
+  <div class="mast">
+    <a class="brand" href="./"><img src="foto.jpg" width="160" height="160" alt=""><span>Gabriel Belcastro</span></a>
+    <nav>
+      <a class="back" href="./#projetos" data-pt="Voltar ao portfólio">Back to portfolio</a>
+      <button class="language" type="button" data-lang-btn aria-label="Switch to Portuguese"><span class="l-pt">PT</span> / <span class="l-en on">EN</span></button>
+    </nav>
   </div>
+</header>
 
-  <header class="hero">
-    <span class="rot" data-pt="Central de atendimento · Domus">Call center · Domus</span>
-    <h1 data-pt="Do pedido à ligação resolvida">From request to resolved call</h1>
-    <hr />
-    <p data-pt="A Clara é uma voz de IA que liga para a companhia aérea, espera na linha e pede o reembolso da taxa de quem não embarcou. O Lucas recebe os pedidos numa fila e acompanha cada um até o fim.">Clara is an AI voice that calls the airline, waits on the line and claims the boarding-fee refund for no-show passengers. Lucas gets the requests in a queue and follows each one to the end.</p>
-  </header>
-
-  <section class="steps" aria-labelledby="h-steps">
-    <div class="sec-h">
-      <h2 id="h-steps" data-pt="O caminho de um pedido">The path of a request</h2>
-    </div>
-    <article class="card step">
-      <div class="txt">
-        <span class="n">01</span>
-        <h3 data-pt="O pedido é escolhido">The request is picked</h3>
-        <p data-pt="A lista de no-shows vem da planilha. Só o localizador, o prazo, a taxa e os pontos.">The no-show list comes from the spreadsheet. Only the booking code, deadline, fee and points.</p>
-      </div>
-    </article>
-    <article class="card step mid">
-      <div class="txt">
-        <span class="n">02</span>
-        <h3 data-pt="Enviado ao Lucas">Sent to Lucas</h3>
-        <p data-pt="O supervisor clica em &quot;Mandar ao Lucas&quot;. Ele recebe um WhatsApp com o localizador e o link da página dele.">The supervisor clicks &quot;Send to Lucas&quot;. He gets a WhatsApp with the code and the link to his page.</p>
-      </div>
-      <a class="img" href="screenshots/central-fila-do-lucas.webp"><img src="screenshots/central-fila-do-lucas.webp" width="1121" height="978" loading="lazy" alt="Aba Atendimentos: fila do Lucas com pedidos de teste TSTAAA, TSTBBB e TSTCCC" /></a>
-    </article>
-    <article class="card step mid">
-      <div class="txt">
-        <span class="n">03</span>
-        <h3 data-pt="Fila, uma ligação por vez">Queue, one call at a time</h3>
-        <p data-pt="Ocupado? O pedido espera na fila e entra quando o anterior acaba. Só uma página liga por vez. As outras só veem a fila.">Busy? The request waits in line and enters when the last one is done. Only one page can call. Any other sees the queue.</p>
-      </div>
-      <a class="img" href="screenshots/central-pagina-do-lucas.webp"><img src="screenshots/central-pagina-do-lucas.webp" width="1350" height="960" loading="lazy" alt="Página do atendente com a vez de ligar e a fila de dois pedidos de teste" /></a>
-    </article>
-    <article class="card step">
-      <div class="txt">
-        <span class="n">04</span>
-        <h3 data-pt="Confere e liga">Check, then call</h3>
-        <p data-pt="No toque em &quot;Ligar&quot; o app confere a planilha de novo. Não compensa mais? Não disca. Se compensa, a Clara espera na linha e fala com a atendente. Áudio e transcrição ficam salvos.">On &quot;Call&quot; the app re-checks the spreadsheet. No longer worth it? It does not dial. Otherwise Clara waits on the line and talks to the agent. Audio and transcript are saved.</p>
-      </div>
-      <a class="img" href="screenshots/central-em-ligacao.webp"><img src="screenshots/central-em-ligacao.webp" width="1600" height="1000" loading="lazy" alt="Tela em chamada com cronômetro, localizador e gravação" /></a>
-    </article>
-    <article class="card step">
-      <div class="txt">
-        <span class="n">05</span>
-        <h3 data-pt="Resolvido">Resolved</h3>
-        <p data-pt="O Lucas marca o resultado: aceito, recusado ou divergência. O app grava protocolo, valor e pontos na planilha. O pedido sai da fila e entra o próximo.">Lucas marks the result: accepted, refused or mismatch. The app writes protocol, amount and points to the spreadsheet. The request leaves the queue and the next one enters.</p>
-      </div>
-      <a class="img" href="screenshots/central-ultima.webp"><img src="screenshots/central-ultima.webp" width="1600" height="1000" loading="lazy" alt="Última ligação com duração, espera e gravação dos dois lados" /></a>
-    </article>
-  </section>
-
-  <section class="card call" aria-labelledby="h-call">
-    <div class="sec-h">
-      <h2 id="h-call" class="h3"><span class="ms" aria-hidden="true">call</span><span data-pt="Uma ligação de teste">A test call</span></h2>
-      <p data-pt="1 min 42 s, com atendente simulada por IA. Clique numa fala para ouvir dali.">1 min 42 s, with an AI-simulated agent. Click a line to listen from there.</p>
-    </div>
-    <div class="player" id="player">
-      <button class="play" id="playBtn" type="button" aria-label="Play the call">
-        <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
-        <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
-      </button>
-      <div class="wave-box">
-        <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Call position" aria-valuemin="0" aria-valuemax="102" aria-valuenow="0" aria-valuetext="0:00"></div>
-        <div class="times"><span id="tCur">0:00</span><span id="tDur">1:42</span></div>
-      </div>
-      <audio id="audio" preload="metadata" src="audio/clara-ligacao-de-teste.mp3"></audio>
-    </div>
-    <div class="legend">
-      <span><i aria-hidden="true"></i><span data-pt="Clara (voz de IA)">Clara (AI voice)</span></span>
-      <span><i class="ag" aria-hidden="true"></i><span data-pt="Atendente simulado">Simulated agent</span></span>
-    </div>
-    <details class="tr-d">
-      <summary><span class="h3"><span class="ms" aria-hidden="true">subtitles</span><span data-pt="Ver a transcrição">Show the transcript</span></span><span class="selo s-at" data-pt="em português">in Portuguese</span></summary>
-    <div class="tr" id="tr">
-      <button class="ln" type="button" data-t="0"><span class="t">0:00</span><span><b>Clara</b>Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.</span></button>
-      <button class="ln ag" type="button" data-t="5"><span class="t">0:05</span><span><b>Azul</b>Tudo bem, Clara? Me passa, por gentileza, o código da reserva?</span></button>
-      <button class="ln" type="button" data-t="12"><span class="t">0:12</span><span><b>Clara</b>T de tatu, S de sapo, T de tatu, R de rato, B de bola, O de olho.</span></button>
-      <button class="ln ag" type="button" data-t="19"><span class="t">0:19</span><span><b>Azul</b>Só um momento, por favor.</span></button>
-      <button class="ln ag" type="button" data-t="22"><span class="t">0:22</span><span><b>Azul</b>Localizei, reserva da Leila Rangel, voo AD 4021, Campinas para Recife, não embarcada. Você quer o cancelamento com reembolso da taxa de embarque, é isso?</span></button>
-      <button class="ln" type="button" data-t="38"><span class="t">0:38</span><span><b>Clara</b>Confirmo, sim.</span></button>
-      <button class="ln ag" type="button" data-t="39"><span class="t">0:39</span><span><b>Azul</b>Certo. Então eu faço o cancelamento sem devolução dos pontos, e a taxa de embarque, no valor de R$ 71,06, é estornada no mesmo cartão de crédito usado na compra, em até duas faturas. Posso dar andamento?</span></button>
-      <button class="ln" type="button" data-t="59"><span class="t">0:59</span><span><b>Clara</b>Positivo. Pode prosseguir com o cancelamento, sem os pontos de volta, só com a devolução da taxa de embarque, setenta e um reais e seis centavos, na forma de pagamento original.</span></button>
-      <button class="ln ag" type="button" data-t="69"><span class="t">1:09</span><span><b>Azul</b>Prontinho. Cancelamento realizado e estorno solicitado. Posso ajudar em algo mais?</span></button>
-      <button class="ln" type="button" data-t="77"><span class="t">1:17</span><span><b>Clara</b>Não, só isso. Ficam os setenta e um reais e seis centavos na forma de pagamento original, em até duas faturas, protocolo L A Z C, três três zero quatro, um nove seis sete. Obrigada, Luís, e tenha uma ótima tarde.</span></button>
-      <button class="ln ag" type="button" data-t="91"><span class="t">1:31</span><span><b>Azul</b>Eu que agradeço, Clara. A Azul agradece o seu contato. Tenha uma boa tarde.</span></button>
-      <button class="ln" type="button" data-t="99"><span class="t">1:39</span><span><b>Clara</b>Obrigada, tchau.</span></button>
-    </div>
-    </details>
-  </section>
-
-  <div class="card note">
-    <span class="ms" aria-hidden="true">lock</span>
-    <span data-pt="O código é privado. As telas rodam com dados de teste: os pedidos TST e a passageira são fictícios. O CPF vem do cofre e nunca aparece na tela.">The code is private. The screens run with test data: the TST requests and the passenger are made up. The tax ID comes from the vault and is never shown.</span>
-  </div>
-
-  <section class="cta">
+<main id="main">
+<div class="shell">
+  <div class="intro spread">
     <div>
-      <h2 data-pt="Quer conversar?">Want to talk?</h2>
-      <p data-pt="Estou buscando vaga remota como desenvolvedor de automação e IA.">I am looking for a remote role as an automation and AI developer.</p>
+      <h1 data-pt="Central de atendimento da Domus">Domus call center</h1>
+      <p class="lead" data-pt="Construí a central que acompanha o pedido de reembolso da taxa de embarque de quem não embarcou. Lucas recebe o pedido na fila. Clara, a voz de IA, liga para a companhia aérea, espera na linha e pede o reembolso.">I built the call center that tracks boarding-fee refund requests for passengers who missed their flight. Lucas receives the request in a queue. Clara, the AI voice, calls the airline, waits on the line and asks for the refund.</p>
+      <section class="feature" aria-labelledby="h-call">
+        <h2 id="h-call" data-pt="Ouça a ligação de teste">Listen to the test call</h2>
+        <p data-pt="1 min 42 s em português. Clara fala com um atendente simulado por IA. A passageira e a reserva são fictícias.">1 min 42 s in Portuguese. Clara speaks with an AI-simulated agent. The passenger and booking are fictitious.</p>
+        <audio id="audio" controls preload="metadata" src="audio/clara-ligacao-de-teste.mp3"></audio>
+        <div class="player" id="player" hidden>
+          <button class="play" id="playBtn" type="button" aria-label="Play the call">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="wave-box">
+            <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Call position" aria-valuemin="0" aria-valuemax="102" aria-valuenow="0" aria-valuetext="0:00 / 1:42"></div>
+            <div class="times" aria-hidden="true"><span id="tCur">0:00</span><span id="tDur">1:42</span></div>
+          </div>
+        </div>
+        <p id="audio-error" role="status" hidden data-pt="O áudio não abriu. A transcrição está disponível abaixo.">Audio could not play. The transcript is available below.</p>
+      </section>
     </div>
-    <div class="row-btns">
-      <a class="btn btn-p" href="./#contato"><span class="ms" aria-hidden="true">mail</span><span data-pt="Contato">Contact</span></a>
-      <a class="btn btn-s" href="./#projetos"><span class="ms" aria-hidden="true">arrow_back</span><span data-pt="Outros projetos">Other projects</span></a>
-    </div>
-  </section>
+    <figure id="call-screen">
+      <a class="frame" href="screenshots/central-em-ligacao.webp"><img src="screenshots/central-em-ligacao.webp" width="1600" height="1000" fetchpriority="high" alt="Enlarge the active call with its timer, booking code, two-sided recording and phone keypad." data-alt-pt="Ampliar a chamada em andamento com cronômetro, localizador, gravação dos dois lados e teclado da URA."></a>
+      <figcaption data-pt="Chamada em andamento, com dados de teste. O cronômetro e o estado da gravação ficam ao lado do teclado da URA.">Call in progress with test data. The timer and recording status sit beside the phone menu keypad.</figcaption>
+    </figure>
+  </div>
 
-  <footer>
-    <span>© 2026 Gabriel Belcastro · gabrielbelcastro.labsaero.com</span>
-    <a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a>
-    <span data-pt="Telas com dados de teste">Screens with test data</span>
-  </footer>
+  <details class="transcript">
+    <summary data-pt="Ver a transcrição e ouvir a partir de uma fala">Read the transcript and play from any line</summary>
+    <div class="transcript-body" id="tr">
+      <p class="meta" data-pt="Áudio em português. Selecione uma fala para ouvir dali.">Audio in Portuguese, transcript translated below. Select a line to play from that point.</p>
+      <button class="ln" type="button" data-t="0"><span class="t">0:00</span><span><b data-pt="Clara · voz de IA">Clara · AI voice</b><span data-pt="Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.">Hello, good afternoon. My name is Clara and I’d like to request the boarding fee for a no-show.</span></span></button>
+      <button class="ln ag" type="button" data-t="5"><span class="t">0:05</span><span><b data-pt="Azul · atendente simulado">Azul · simulated agent</b><span data-pt="Tudo bem, Clara? Me passa, por gentileza, o código da reserva?">How are you, Clara? Could you give me the booking reference, please?</span></span></button>
+      <button class="ln" type="button" data-t="12"><span class="t">0:12</span><span><b>Clara</b><span data-pt="T de tatu, S de sapo, T de tatu, R de rato, B de bola, O de olho.">T as in “tatu,” S as in “sapo,” T as in “tatu,” R as in “rato,” B as in “bola,” O as in “olho.”</span></span></button>
+      <button class="ln ag" type="button" data-t="19"><span class="t">0:19</span><span><b>Azul</b><span data-pt="Só um momento, por favor.">One moment, please.</span></span></button>
+      <button class="ln ag" type="button" data-t="22"><span class="t">0:22</span><span><b>Azul</b><span data-pt="Localizei, reserva da Leila Rangel, voo AD 4021, Campinas para Recife, não embarcada. Você quer o cancelamento com reembolso da taxa de embarque, é isso?">I found it. Leila Rangel’s booking, flight AD 4021, Campinas to Recife. The passenger did not board. You want to cancel and get the boarding fee refunded, correct?</span></span></button>
+      <button class="ln" type="button" data-t="38"><span class="t">0:38</span><span><b>Clara</b><span data-pt="Confirmo, sim.">Yes, that’s correct.</span></span></button>
+      <button class="ln ag" type="button" data-t="39"><span class="t">0:39</span><span><b>Azul</b><span data-pt="Certo. Então eu faço o cancelamento sem devolução dos pontos, e a taxa de embarque, no valor de R$ 71,06, é estornada no mesmo cartão de crédito usado na compra, em até duas faturas. Posso dar andamento?">All right. I’ll cancel without returning the points. The boarding fee of R$ 71.06 will go back to the credit card used for the purchase within two billing cycles. May I proceed?</span></span></button>
+      <button class="ln" type="button" data-t="59"><span class="t">0:59</span><span><b>Clara</b><span data-pt="Positivo. Pode prosseguir com o cancelamento, sem os pontos de volta, só com a devolução da taxa de embarque, setenta e um reais e seis centavos, na forma de pagamento original.">Yes. Please proceed with the cancellation without returning the points. Just refund the boarding fee of R$ 71.06 to the original payment method.</span></span></button>
+      <button class="ln ag" type="button" data-t="69"><span class="t">1:09</span><span><b>Azul</b><span data-pt="Prontinho. Cancelamento realizado e estorno solicitado. Posso ajudar em algo mais?">All done. The booking has been canceled and the refund requested. Can I help with anything else?</span></span></button>
+      <button class="ln" type="button" data-t="77"><span class="t">1:17</span><span><b>Clara</b><span data-pt="Não, só isso. Ficam os setenta e um reais e seis centavos na forma de pagamento original, em até duas faturas, protocolo L A Z C, três três zero quatro, um nove seis sete. Obrigada, Luís, e tenha uma ótima tarde.">No, that’s all. R$ 71.06 to the original payment method within two billing cycles, confirmation L A Z C, three three zero four, one nine six seven. Thank you, Luís, and have a lovely afternoon.</span></span></button>
+      <button class="ln ag" type="button" data-t="91"><span class="t">1:31</span><span><b>Azul</b><span data-pt="Eu que agradeço, Clara. A Azul agradece o seu contato. Tenha uma boa tarde.">Thank you, Clara. Azul appreciates your call. Have a good afternoon.</span></span></button>
+      <button class="ln" type="button" data-t="99"><span class="t">1:39</span><span><b>Clara</b><span data-pt="Obrigada, tchau.">Thank you, goodbye.</span></span></button>
+    </div>
+  </details>
+
+  <section class="chapter" aria-labelledby="h-steps">
+    <header>
+      <h2 id="h-steps" data-pt="O caminho de um pedido">The path of a request</h2>
+      <p class="note" data-pt="O código é privado. As telas usam dados de teste. Os pedidos TST e a passageira são fictícios. O CPF vem do cofre e nunca aparece na tela.">The code is private. These screens use test data. The TST requests and the passenger are fictitious. The tax ID comes from the vault and is never shown on screen.</p>
+    </header>
+    <ol class="sequence">
+      <li class="text-step">
+        <h3 data-pt="Escolher o pedido">Pick the request</h3>
+        <p data-pt="A lista de no-shows vem da planilha. Cada pedido traz só o localizador, o prazo, a taxa e os pontos.">The no-show list comes from the spreadsheet. Each request carries only the booking code, deadline, fee and points.</p>
+      </li>
+      <li class="spread">
+        <div><h3 data-pt="Enviar ao Lucas">Send it to Lucas</h3>
+          <p data-pt="O supervisor clica em “Mandar ao Lucas”. Lucas recebe pelo WhatsApp o localizador e o link da página dele.">The supervisor selects “Send to Lucas.” Lucas gets the booking code and a link to his page over WhatsApp.</p>
+        </div>
+        <a class="frame" href="screenshots/central-fila-do-lucas.webp"><img src="screenshots/central-fila-do-lucas.webp" width="1121" height="978" loading="lazy" alt="Enlarge Lucas’s queue with test requests TSTAAA, TSTBBB and TSTCCC." data-alt-pt="Ampliar a fila do Lucas com os pedidos de teste TSTAAA, TSTBBB e TSTCCC."></a>
+      </li>
+      <li class="spread">
+        <div><h3 data-pt="Aguardar a vez de ligar">Wait for the next call</h3>
+          <p data-pt="Quando Lucas está ocupado, o pedido espera até o anterior acabar. Só uma página pode ligar por vez. Nas outras, a equipe acompanha a fila.">When Lucas is busy, the request waits until the previous one is finished. Only one page can make a call at a time. The other pages show the queue.</p>
+        </div>
+        <a class="frame" href="screenshots/central-pagina-do-lucas.webp"><img src="screenshots/central-pagina-do-lucas.webp" width="1350" height="960" loading="lazy" alt="Enlarge the agent’s page showing whose turn it is to call and two test requests in the queue." data-alt-pt="Ampliar a página do atendente com a vez de ligar e dois pedidos de teste na fila."></a>
+      </li>
+      <li class="text-step">
+        <h3 data-pt="Conferir e ligar">Check, then call</h3>
+        <div><p data-pt="Ao tocar em “Ligar”, o app confere a planilha de novo. Se o pedido deixou de compensar, a ligação para ali, antes de discar. Caso contrário, Clara espera na linha e fala com a atendente. O app salva o áudio e a transcrição.">When Lucas selects “Call,” the app checks the spreadsheet again. If the request is no longer worthwhile, it stops before dialing. Otherwise, Clara waits on the line and speaks to the agent. The app saves the audio and transcript.</p>
+          <a href="screenshots/central-em-ligacao.webp" data-pt="Abrir a tela da ligação em tamanho original">Open the full-size call screen</a>
+        </div>
+      </li>
+      <li class="spread">
+        <div><h3 data-pt="Registrar o resultado">Record the outcome</h3>
+          <p data-pt="Lucas marca o pedido como aceito, recusado ou com divergência. A central grava protocolo, valor e pontos na planilha. O pedido sai da fila e entra o próximo.">Lucas marks the request as accepted, refused or a mismatch. The call center writes the confirmation number, amount and points to the spreadsheet. The request leaves the queue and the next one enters.</p>
+        </div>
+        <a class="frame" href="screenshots/central-ultima.webp"><img src="screenshots/central-ultima.webp" width="1600" height="1000" loading="lazy" alt="Enlarge the completed test call showing duration, time on hold and the recording of both sides." data-alt-pt="Ampliar a última ligação de teste com duração, espera e gravação dos dois lados."></a>
+      </li>
+    </ol>
+  </section>
 </div>
 
-<script>
-  (function(){
-    var els=document.querySelectorAll('[data-pt]');
-    els.forEach(function(e){ e.setAttribute('data-en', e.textContent); });
-    var lang=null; try{ lang=localStorage.getItem('lang'); }catch(e){}
-    if(lang!=='pt' && lang!=='en') lang=((navigator.language||'en').toLowerCase().indexOf('pt')===0)?'pt':'en';
-    var ARIA={ play:{pt:'Tocar a ligação',en:'Play the call'}, pause:{pt:'Pausar',en:'Pause'}, seek:{pt:'Posição da ligação',en:'Call position'} };
-    var playBtn=document.getElementById('playBtn'), wave=document.getElementById('wave'), audio=document.getElementById('audio');
-    function apply(l){
-      lang=l;
-      els.forEach(function(e){ e.textContent=(l==='pt')?e.getAttribute('data-pt'):e.getAttribute('data-en'); });
-      document.documentElement.lang=(l==='pt')?'pt-BR':'en';
-      document.title=(l==='pt')?'Central de atendimento · Gabriel Belcastro':'Call center · Gabriel Belcastro';
-      document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.querySelector('.l-en').classList.toggle('on', l==='en'); b.querySelector('.l-pt').classList.toggle('on', l==='pt'); });
-      playBtn.setAttribute('aria-label', (!audio.paused) ? ARIA.pause[l] : ARIA.play[l]);
-      wave.setAttribute('aria-label', ARIA.seek[l]);
-      try{ localStorage.setItem('lang',l); }catch(e){}
-    }
-    document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click',function(){ apply(lang==='pt'?'en':'pt'); }); });
+<section class="closing">
+  <div class="shell"><div><h2 data-pt="Vamos conversar">Let’s talk</h2><p data-pt="Busco vaga remota como desenvolvedor de automação e IA.">I’m looking for a remote role as an automation and AI developer.</p></div>
+    <div class="actions"><a class="button" href="./#contato" data-pt="Contato">Contact</a><a href="./#projetos" data-pt="Outros projetos">Other projects</a></div>
+  </div>
+</section>
+</main>
 
-    // waveform of the call (RMS of 96 slices), same as the portfolio home
-    var PEAKS=[83,85,86,81,57,71,63,66,81,64,77,60,59,64,78,66,96,56,80,65,12,4,79,78,84,80,82,71,76,74,45,67,79,82,80,54,72,50,54,77,76,80,69,71,70,81,83,79,64,85,75,81,80,56,58,77,67,81,70,64,86,67,56,62,85,52,73,85,78,76,16,79,75,57,69,80,67,69,75,69,80,77,73,62,99,100,56,71,56,77,79,50,74,70,70,60];
-    function halve(a){ var h=[]; for(var j=0;j<a.length;j+=2) h.push(Math.max(a[j],a[j+1]===undefined?a[j]:a[j+1])); return h; }
-    if(matchMedia('(max-width:600px)').matches) PEAKS=halve(PEAKS);
-    var bars=[], mn=Math.min.apply(null,PEAKS), mx=Math.max.apply(null,PEAKS);
-    PEAKS.forEach(function(v){ var s=document.createElement('span'); s.style.height=(12+88*Math.pow((v-mn)/(mx-mn),1.6))+'%'; wave.appendChild(s); bars.push(s); });
-    var player=document.getElementById('player'), tCur=document.getElementById('tCur'), tDur=document.getElementById('tDur');
-    var lines=[].slice.call(document.querySelectorAll('#tr .ln'));
-    function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
-    function dur(){ return (isFinite(audio.duration) && audio.duration>0) ? audio.duration : 102.3; }
-    function paint(){
-      var t=audio.currentTime, n=Math.round(t/dur()*bars.length);
-      for(var i=0;i<bars.length;i++) bars[i].classList.toggle('on', i<n);
-      tCur.textContent=fmt(t);
-      wave.setAttribute('aria-valuenow', String(Math.floor(t)));
-      wave.setAttribute('aria-valuetext', fmt(t)+' / '+fmt(dur()));
-      var cur=-1;
-      if(t>0 || !audio.paused) lines.forEach(function(l,i){ if(parseFloat(l.dataset.t)<=t+0.05) cur=i; });
-      lines.forEach(function(l,i){ l.classList.toggle('now', i===cur); });
+<footer class="shell foot">
+  <span>© 2026 Gabriel Belcastro · gabrielbelcastro.labsaero.com</span>
+  <a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a>
+  <span data-pt="Telas com dados de teste">Screens with test data</span>
+</footer>
+
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const audio = get('audio');
+  const player = get('player');
+  const playButton = get('playBtn');
+  const wave = get('wave');
+  const lines = Array.from(document.querySelectorAll('#tr .ln'));
+  const language = document.querySelector('[data-lang-btn]');
+  const texts = document.querySelectorAll('[data-pt]');
+  const images = document.querySelectorAll('[data-alt-pt]');
+  const englishTitle = document.title;
+  texts.forEach(el => { el.dataset.en = el.textContent; });
+  images.forEach(el => { el.dataset.altEn = el.alt; });
+
+  let lang = /^pt/i.test(navigator.language) ? 'pt' : 'en';
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en' || saved === 'pt') lang = saved;
+  } catch {}
+
+  function syncButton() {
+    const playing = !audio.paused && !audio.ended;
+    player.classList.toggle('playing', playing);
+    playButton.setAttribute('aria-label', playing
+      ? (lang === 'pt' ? 'Pausar' : 'Pause')
+      : (lang === 'pt' ? 'Tocar a ligação' : 'Play the call'));
+  }
+  function apply(next) {
+    lang = next;
+    const pt = lang === 'pt';
+    texts.forEach(el => { el.textContent = pt ? el.dataset.pt : el.dataset.en; });
+    images.forEach(el => { el.alt = pt ? el.dataset.altPt : el.dataset.altEn; });
+    document.documentElement.lang = pt ? 'pt-BR' : 'en';
+    document.title = pt ? 'Central de atendimento · Gabriel Belcastro' : englishTitle;
+    language.querySelector('.l-pt').classList.toggle('on', pt);
+    language.querySelector('.l-en').classList.toggle('on', !pt);
+    language.setAttribute('aria-label', pt ? 'Mudar para inglês' : 'Switch to Portuguese');
+    wave.setAttribute('aria-label', pt ? 'Posição da ligação' : 'Call position');
+    syncButton();
+    try { localStorage.setItem('lang', next); } catch {}
+  }
+  language.addEventListener('click', () => apply(lang === 'pt' ? 'en' : 'pt'));
+
+  const measured = [83,85,86,81,57,71,63,66,81,64,77,60,59,64,78,66,96,56,80,65,12,4,79,78,84,80,82,71,76,74,45,67,79,82,80,54,72,50,54,77,76,80,69,71,70,81,83,79,64,85,75,81,80,56,58,77,67,81,70,64,86,67,56,62,85,52,73,85,78,76,16,79,75,57,69,80,67,69,75,69,80,77,73,62,99,100,56,71,56,77,79,50,74,70,70,60];
+  let peaks = measured;
+  if (matchMedia('(max-width:600px)').matches) {
+    peaks = [];
+    for (let i = 0; i < measured.length; i += 2) peaks.push(Math.max(measured[i], measured[i + 1]));
+  }
+  const min = Math.min(...peaks);
+  const max = Math.max(...peaks);
+  const bars = peaks.map(value => {
+    const bar = document.createElement('span');
+    bar.style.height = (12 + 88 * Math.pow((value - min) / (max - min), 1.6)) + '%';
+    wave.append(bar);
+    return bar;
+  });
+  function duration() {
+    return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 102.3;
+  }
+  function clock(value) {
+    const seconds = Math.max(0, Math.floor(value || 0));
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
+  function paint() {
+    const time = audio.currentTime;
+    const total = duration();
+    const count = Math.round(time / total * bars.length);
+    bars.forEach((bar, index) => bar.classList.toggle('on', index < count));
+    get('tCur').textContent = clock(time);
+    get('tDur').textContent = clock(total);
+    wave.setAttribute('aria-valuemax', String(Math.floor(total)));
+    wave.setAttribute('aria-valuenow', String(Math.floor(time)));
+    wave.setAttribute('aria-valuetext', clock(time) + ' / ' + clock(total));
+    let active = -1;
+    if (time > 0 || !audio.paused) {
+      lines.forEach((line, index) => { if (Number(line.dataset.t) <= time + 0.05) active = index; });
     }
-    audio.addEventListener('loadedmetadata', function(){ tDur.textContent=fmt(audio.duration); wave.setAttribute('aria-valuemax', String(Math.floor(audio.duration))); });
-    audio.addEventListener('timeupdate', paint);
-    audio.addEventListener('play', function(){ player.classList.add('playing'); playBtn.setAttribute('aria-label', ARIA.pause[lang]); });
-    audio.addEventListener('pause', function(){ player.classList.remove('playing'); playBtn.setAttribute('aria-label', ARIA.play[lang]); });
-    audio.addEventListener('ended', function(){ audio.currentTime=0; paint(); });
-    function playIt(){ var pr=audio.play(); if(pr && pr.catch) pr.catch(function(){}); }
-    playBtn.addEventListener('click', function(){ if(audio.paused) playIt(); else audio.pause(); });
-    lines.forEach(function(l){ l.addEventListener('click', function(){ audio.currentTime=parseFloat(l.dataset.t); paint(); playIt(); }); });
-    function seekAt(x){ var r=wave.getBoundingClientRect(); audio.currentTime=Math.min(1,Math.max(0,(x-r.left)/r.width))*dur(); paint(); }
-    var dragging=false;
-    wave.addEventListener('pointerdown', function(e){ dragging=true; try{ wave.setPointerCapture(e.pointerId); }catch(_){} seekAt(e.clientX); });
-    wave.addEventListener('pointermove', function(e){ if(dragging) seekAt(e.clientX); });
-    ['pointerup','pointercancel'].forEach(function(t){ wave.addEventListener(t, function(){ dragging=false; }); });
-    wave.addEventListener('keydown', function(e){
-      if(e.key==='ArrowRight'){ audio.currentTime=Math.min(dur(),audio.currentTime+5); paint(); e.preventDefault(); }
-      else if(e.key==='ArrowLeft'){ audio.currentTime=Math.max(0,audio.currentTime-5); paint(); e.preventDefault(); }
-      else if(e.key===' '||e.key==='Enter'){ playBtn.click(); e.preventDefault(); }
+    lines.forEach((line, index) => {
+      line.classList.toggle('now', index === active);
+      if (index === active) line.setAttribute('aria-current', 'true');
+      else line.removeAttribute('aria-current');
     });
-    apply(lang);
-  })();
+  }
+  async function play() {
+    try {
+      await audio.play();
+      get('audio-error').hidden = true;
+    } catch {
+      get('audio-error').hidden = false;
+    }
+  }
+  function seek(time) {
+    audio.currentTime = Math.max(0, Math.min(duration(), time));
+    paint();
+  }
+  playButton.addEventListener('click', () => { if (audio.paused) play(); else audio.pause(); });
+  lines.forEach(line => line.addEventListener('click', () => {
+    seek(Number(line.dataset.t));
+    play();
+  }));
+  function seekAt(x) {
+    const box = wave.getBoundingClientRect();
+    seek((x - box.left) / box.width * duration());
+  }
+  let pointer = null;
+  wave.addEventListener('pointerdown', event => {
+    if (pointer !== null) return;
+    pointer = event.pointerId;
+    wave.setPointerCapture(pointer);
+    seekAt(event.clientX);
+  });
+  wave.addEventListener('pointermove', event => {
+    if (event.pointerId === pointer) seekAt(event.clientX);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+    wave.addEventListener(type, event => { if (event.pointerId === pointer) pointer = null; });
+  });
+  wave.addEventListener('keydown', event => {
+    switch (event.key) {
+      case 'ArrowRight': seek(audio.currentTime + 5); break;
+      case 'ArrowLeft': seek(audio.currentTime - 5); break;
+      case 'Home': seek(0); break;
+      case 'End': seek(duration()); break;
+      case ' ':
+      case 'Enter': if (!event.repeat) playButton.click(); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked'].forEach(type => audio.addEventListener(type, paint));
+  ['play', 'pause'].forEach(type => audio.addEventListener(type, () => { syncButton(); paint(); }));
+  audio.addEventListener('ended', () => { audio.currentTime = 0; syncButton(); paint(); });
+  apply(lang);
+  paint();
+  audio.hidden = true;
+  player.hidden = false;
+})();
 </script>
 </body>
 </html>
