@@ -1,15 +1,19 @@
 # Direção da inicial
 
-Na captura de celular, dá para ler o cargo do Gabriel, ver como entrar em contato e chegar ao número de commits. Para descobrir o que ele construiu, ainda é preciso rolar. No desktop, a navegação lateral e a tabela dão mais espaço aos nomes dos repositórios do que ao trabalho que eles documentam. A melhor peça do portfólio já existe mais abaixo. Dá para **ouvir um software do Gabriel trabalhando**.
+A primeira rodada acertou a abertura. Na captura de desktop, o nome identifica o autor e a central mostra o tipo de software que ele constrói. Na captura de 390 × 844, porém, a página explica a gravação e termina poucos pixels antes de deixar o visitante ouvi-la. A correção principal é de ordem de leitura. Dentro da peça da Clara, entram primeiro o título, a identificação do teste e o play. A imagem vem em seguida.
 
-Considerei três direções.
+## Cor
 
-- **Catálogo de interfaces.** Abrir com uma composição do painel, do terminal e das extensões mostraria amplitude. No celular, porém, várias telas pequenas competiriam entre si, especialmente as duas extensões que dependem de ler o painel lateral.
-- **Perfil tipográfico.** Nome grande, retrato, cargo e trajetória dariam autoria ao site. A única foto tem 160 px. Ela funciona como assinatura pessoal, mas ampliar o retrato sacrificaria o espaço da demonstração.
-- **Perfil com uma chamada em primeiro plano.** Escolhi esta direção. O nome e o cargo apresentam Gabriel. Ao lado, uma página de cor intensa reúne a tela da central, a gravação e a identificação do atendente simulado. No celular, a peça vem imediatamente depois da apresentação.
+O violeta separava bem a demonstração do restante da página, mas sua escolha era compositiva. Há uma referência mais específica no próprio material. Na central, o azul identifica a linha **em chamada**. Essa é justamente a ação que o visitante pode ouvir. Adotei um azul de tinta para a superfície da gravação e um azul mais vivo para links, foco editorial e comandos. O contato retoma a tinta da abertura. As capturas ficam sobre a página, com borda neutra e sem os fundos lilás e verde-água. O verde fica reservado à disponibilidade.
 
-A identidade combina papel branco, tinta quase preta e violeta escuro. A foto aparece pequena, em seu tamanho útil. Uma linha horizontal organiza o topo. O título principal é o nome do autor, em duas linhas grandes. As interfaces mantêm suas próprias cores dentro das imagens.
+## Seleção de trabalho
 
-A lembrança que procuro é específica: “Gabriel é o desenvolvedor daquela central cuja assistente eu pude ouvir”. A gravação tem valor mesmo para quem não pode dar play. A tela, a descrição, a transcrição bilíngue e a distinção entre etapas reais e simuladas contam a mesma história em silêncio.
+A central continua sendo a peça de abertura. Na seção seguinte, o **Capturador Smiles** ganha a maior composição. Há uma ligação direta entre a tela, a autoria e a extensão que o recrutador pode abrir na Chrome Web Store. O **Capturador Azul** ocupa uma peça menor ao lado. No celular, a imagem muda para o comparador lateral, enquadrado nos preços de ida e volta. Depois vêm **Miles Terminal** e **Painel Domus**, em duas entradas horizontais com destinos explícitos para o vídeo e a demonstração.
 
-Depois da abertura, o leitor encontra exemplos visuais, o índice dos 18 projetos, sites, experiência, método e contato. Os números ganham contexto junto ao acervo. A primeira decisão do visitante pode ser ouvir a chamada, ver o trabalho ou escrever ao Gabriel.
+A diferença entre os quatro projetos vem do que se pode examinar em cada um. A extensão publicada pede uma apresentação ampla. O comparador pede aproximação. Os gráficos e o painel pedem uma visão geral e um caminho curto para abrir o caso.
+
+## Acabamento
+
+O nome conserva duas linhas. Títulos ganham espaçamento entre palavras, tracking mais leve e distância própria até o parágrafo seguinte. A tela da central parte da borda superior original. Na Renda Aérea, o enquadramento termina ainda dentro da área escura da página.
+
+A contagem de 18 projetos passa a conduzir a um controle do índice com contorno, área inteira clicável e estados de abrir e fechar. A lembrança desejada continua concreta: Gabriel construiu uma central que se pode ouvir e uma extensão que se pode conferir.

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Belcastro · Automation and AI developer</title>
 <meta name="description" content="Gabriel Belcastro, automation and AI developer: agents and voice AI. Hear Clara, a voice assistant, call an airline, and see the projects and experience.">
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#16335d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/">
@@ -27,166 +27,192 @@
 </script>
 <script defer src="medicao.js"></script>
 <style>
-:root{--paper:#fafafa;--ink:#191722;--muted:#595762;--line:#d5d2da;--accent:#5134a0;--deep:#33235c;--lilac:#e4dbff;--green:#236646;--gutter:clamp(1.15rem,4.6vw,5rem);--section:clamp(3.5rem,7vw,7rem);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;color-scheme:light}
+:root{
+  --paper:#fafafa;--ink:#181c23;--quiet:#4e5965;--line:#c8ced4;
+  --blue:#174fa9;--deep:#16335d;--green:#206445;--light:#dceaff;
+  --gutter:clamp(1.15rem,4.6vw,5rem);--chapter:clamp(3.5rem,6.5vw,6rem);
+  font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  line-height:1.55;color-scheme:light
+}
 *{box-sizing:border-box}
-body,figure,p,h1,h2,h3,dl,dd,ul,ol{margin:0}
+body,h1,h2,h3,p,figure,dl,dd,ul,ol{margin:0}
 body{font-size:1rem}
-img{display:block;max-width:100%;height:auto}
+img,picture{display:block;max-width:100%}
+img{height:auto}
+a{color:var(--blue);text-underline-offset:.2em;text-decoration-thickness:.075em;display:inline-flex;align-items:center;min-height:1.5rem}
+a:hover{text-decoration-thickness:.14em}
 button,input{font:inherit}
 button,summary{cursor:pointer}
-a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:.08em}
-a:hover{text-decoration-thickness:.16em}
-:focus-visible{outline:3px solid #976000;outline-offset:4px}
-section,[id]{scroll-margin-top:1.5rem}
-.shell{width:min(100%,91rem);margin-inline:auto;padding-inline:var(--gutter)}
-.skip{position:absolute;left:1rem;top:-8rem;z-index:5;background:white;padding:.8rem}
-.skip:focus{top:.6rem}
-.mast,.signature,.nav,.actions,.locale,.heading-row,.foot{display:flex;align-items:center}
-.mast{min-height:5rem;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--ink)}
-.signature{gap:.65rem;color:var(--ink);font-weight:700;text-decoration:none}
-.signature img{width:2.5rem;height:2.5rem;border-radius:50%}
-.nav,.actions{gap:clamp(.85rem,2vw,2rem);flex-wrap:wrap}
-.nav a,.locale button{color:var(--ink);font-size:.9375rem;font-weight:600}
-.nav a{padding:.6rem 0;text-decoration:none}
+button{color:inherit}
+:focus-visible{outline:3px solid #995400;outline-offset:4px}
+.feature :focus-visible,.closing :focus-visible{outline-color:#ffd271}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:1.25rem}
+.shell{width:min(100%,91rem);margin:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:1rem;top:-8rem;background:white;padding:.75rem;z-index:2}
+.skip:focus{top:.5rem}
+.mast,.brand,.nav,.lang,.actions,.head,.foot{display:flex;align-items:center}
+.mast{justify-content:space-between;gap:.75rem;min-height:5rem;border-bottom:1px solid var(--ink)}
+.brand{gap:.7rem;font-weight:700;color:inherit;text-decoration:none}
+.brand img{width:2.5rem;height:2.5rem;border-radius:50%}
+.nav,.actions{gap:clamp(.8rem,2vw,2rem);flex-wrap:wrap}
+.nav a,.lang button{font-weight:600;font-size:.9375rem}
+.nav a{color:var(--ink);min-height:2.75rem;text-decoration:none}
 .nav a:hover{text-decoration:underline}
-.locale{border-left:1px solid var(--line);padding-left:.65rem}
-.locale button{border:0;background:none;min-width:2.65rem;min-height:2.75rem}
-.locale [aria-pressed=true]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
-h1,h2,h3,.display,.metric strong{font-family:Manrope,system-ui,sans-serif;line-height:1.08;letter-spacing:-.045em}
-h1{font-size:clamp(3.9rem,7.7vw,7.9rem);font-weight:800;line-height:.96;letter-spacing:-.075em}
+.lang{padding-left:.5rem;border-left:1px solid var(--line)}
+.lang button{min-width:2.5rem;min-height:2.75rem;background:none;border:0}
+.lang [aria-pressed=true]{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+h1,h2,h3,.metric strong{font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.012em;word-spacing:.055em;line-height:1.15}
+h1{font-size:clamp(4.2rem,7vw,7.1rem);line-height:1.01;letter-spacing:-.032em;font-weight:800}
 h1 span{display:block}
-h2{font-size:clamp(2.2rem,4.2vw,4.35rem)}
-h3,.display{font-size:clamp(1.45rem,2.1vw,2.15rem)}
-.hero{padding-block:clamp(2rem,4.8vw,5rem) 1.5rem;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(2rem,4.5vw,5rem);align-items:center}
-.availability,.meta,figcaption,.foot,.tech,.times,.compact dd small{font-size:.9375rem}
-.availability{display:flex;align-items:baseline;gap:.55rem;color:var(--green);font-weight:600;margin-bottom:1.65rem}
-.availability::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--green);flex:none}
-.role{font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.25;font-weight:600;margin:1.2rem 0 .8rem}
-.intro{max-width:46ch;color:var(--muted);font-size:1.0625rem}
-.actions{margin-top:1.45rem}
-.button{display:inline-flex;justify-content:center;align-items:center;min-height:2.85rem;border-radius:.35rem;padding:.62rem 1.1rem;border:1px solid var(--ink);background:var(--ink);color:white;font-weight:600;text-decoration:none}
-.button:hover{background:var(--accent);border-color:var(--accent)}
-.feature{background:var(--deep);color:white;padding:clamp(1.1rem,2.5vw,2.4rem);border-radius:.6rem}
+h2{font-size:clamp(2.12rem,3.9vw,3.8rem)}
+h3{font-size:clamp(1.4rem,2vw,1.95rem)}
+h3+p{margin-top:.65rem}
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(2rem,4vw,4.5rem);align-items:center;padding-block:clamp(2rem,4.4vw,4.5rem) 0}
+.available,.meta,.times,.foot,.tech,.index dd small{font-size:.9375rem}
+.available{display:flex;align-items:baseline;gap:.55rem;color:var(--green);font-weight:600;margin-bottom:1.35rem}
+.available::before{content:"";width:.55rem;height:.55rem;background:var(--green);border-radius:50%;flex:none}
+.role{font-size:clamp(1.24rem,2vw,1.72rem);font-weight:600;line-height:1.28;margin:1.15rem 0 .7rem}
+.lead{max-width:45ch;font-size:1.0625rem;color:var(--quiet)}
+.actions{margin-top:1.25rem}
+.button{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:white;font-weight:600;border:1px solid var(--ink);border-radius:.32rem;padding:.65rem 1rem;min-height:2.85rem;text-decoration:none}
+.button:hover{background:var(--blue)}
+.feature{color:white;background:var(--deep);border-radius:.55rem;padding:clamp(1.1rem,2.1vw,2rem)}
+.feature h2{font-size:clamp(1.7rem,2.65vw,2.65rem)}
+.feature .meta,.times{color:var(--light)}
+.feature .meta{margin:.5rem 0 0;max-width:60ch}
 .feature a{color:white}
-.feature :focus-visible,.closing :focus-visible{outline-color:#ffcc65}
-.feature-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;margin-bottom:1rem}
-.feature-head h2{font-size:clamp(1.65rem,2.7vw,2.7rem)}
-.feature .meta,.feature figcaption{color:var(--lilac)}
-.call-image{display:block;overflow:hidden;border-radius:.25rem;background:#f4f3ef;aspect-ratio:1.98;position:relative}
-.call-image img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.feature figcaption{margin-top:.55rem;line-height:1.4}
-.player{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid #82739b}
-.play{display:grid;place-items:center;width:3.25rem;height:3.25rem;border:0;border-radius:50%;background:var(--lilac);color:var(--deep)}
+audio{width:100%;margin-top:1rem}
+.player{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.9rem;margin:.65rem 0 .95rem}
+.play{display:grid;place-items:center;width:3.15rem;height:3.15rem;background:#fff;color:var(--deep);border:0;border-radius:50%}
 .play svg{width:1.35rem;height:1.35rem;fill:currentColor}
 .pause-icon,.playing .play-icon{display:none}
 .playing .pause-icon{display:block}
-.seek{position:relative}
+.track{position:relative}
+.track:focus-within{outline:3px solid #ffd271;outline-offset:2px}
 .wave{height:2.75rem;display:flex;align-items:center;gap:2px}
-.wave i{flex:1;min-width:0;background:#ab9fbe;border-radius:2px}
-.wave i.played{background:#fff}
-.seek input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.seek:focus-within{outline:3px solid #ffcc65;outline-offset:2px}
-.times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:var(--lilac)}
-.player[hidden],audio[hidden],[hidden]{display:none}
-audio{width:100%;margin-top:1rem}
-.feature-more{display:inline-block;margin-top:.7rem}
-.block{margin-top:var(--section);border-top:1px solid var(--ink);padding-top:1.4rem}
-.heading-row{justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem;align-items:baseline}
-.meta,.tech,figcaption,.foot,.compact dd small{color:var(--muted)}
-.case-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.35rem,3vw,3rem);align-items:start}
-.case-grid article:nth-child(2){padding-top:clamp(1rem,4vw,4rem)}
-.plate{display:block;background:#e5e0ed;border-radius:.35rem;padding:clamp(.75rem,1.8vw,1.8rem)}
-.plate img{width:100%;border:1px solid #cbc7d2;border-radius:.2rem}
-.plate.dark{background:#d9e5e5}
-.case-grid h3,.sites h3{margin:.85rem 0 .35rem}
-.case-grid h3 a,.sites h3 a,.compact a{color:var(--ink)}
-.case-grid p,.sites p{max-width:55ch;color:var(--muted)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:2.75rem 0 1.5rem;border-block:1px solid var(--line);padding:1.4rem 0;gap:1.5rem}
-.metric strong{display:block;font-size:clamp(2.25rem,4vw,3.8rem);font-weight:600}
-.metric span{display:block;max-width:34ch;margin-top:.45rem}
+.wave i{background:#91afd4;flex:1;min-width:0;border-radius:2px}
+.wave i.played{background:white}
+.track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.call-frame{display:block;border-radius:.25rem;overflow:hidden;background:white}
+.call-frame img{width:100%;aspect-ratio:1600/920;object-fit:cover;object-position:center top}
+.feature-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.8rem;font-size:.9375rem}
+.block{margin-top:var(--chapter);border-top:1px solid var(--ink);padding-top:1.45rem}
+.head{justify-content:space-between;align-items:baseline;gap:.65rem 1.25rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.meta,.tech,.foot,.index dd small{color:var(--quiet)}
+.lead-cases,.short-cases{display:grid;gap:clamp(1.5rem,3vw,3rem)}
+.lead-cases{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.short-cases{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2.35rem}
+.short-case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.15rem;align-items:start;border-top:1px solid var(--line);padding-top:1.15rem}
+.shot,.site-image{display:block;background:white;border:1px solid var(--line);border-radius:.32rem;overflow:hidden}
+.shot img,.site-image img{width:100%}
+.lead-cases h3,.sites h3{margin-top:1rem}
+.lead-cases p,.short-case p,.sites p{color:var(--quiet);max-width:60ch}
+.case-link{font-weight:600;margin-top:.65rem}
+.short-case .case-link{font-size:.9375rem}
+.short-case h3{font-size:clamp(1.3rem,1.8vw,1.7rem)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-top:1px solid var(--line);margin-top:2.65rem;padding:1.4rem 0}
+.metric strong{display:block;font-weight:600;font-size:clamp(2.1rem,3.8vw,3.6rem);line-height:1.1;letter-spacing:-.02em}
+.metric span{display:block;max-width:36ch;margin-top:.5rem}
 details{border-bottom:1px solid var(--line)}
-summary{padding:1rem .25rem;font-size:1.0625rem;font-weight:700;color:var(--accent)}
-summary::marker{color:var(--accent)}
-details[open]>summary{margin-bottom:.4rem}
-.compact{display:grid;grid-template-columns:minmax(12rem,.8fr) minmax(0,1.6fr)}
-.compact dt,.compact dd{padding:.75rem .25rem;border-top:1px solid var(--line)}
-.compact dt{font-weight:700;padding-right:1rem}
-.compact dd small{display:block;overflow-wrap:anywhere}
-.repo-note{margin:1rem 0}
-.voice-intro{max-width:63ch;font-size:1.125rem}
-.voice-detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);margin:1.5rem 0;align-items:start}
-.checks{padding:0;list-style:none}
+summary{padding:1rem .2rem;font-weight:700;color:var(--blue);font-size:1.0625rem}
+.index{border:1px solid #8599ae;border-radius:.35rem;background:white}
+.index summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;color:var(--deep);padding:1rem 1.2rem}
+.index summary::-webkit-details-marker{display:none}
+.index summary:hover{background:#f2f5f8}
+.index summary i{flex:none;display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid currentColor;border-radius:50%;font-style:normal;font-size:1.25rem;line-height:1}
+.index summary i::before{content:"+"}
+.index[open] summary i::before{content:"−"}
+.index .close-label,.index[open] .open-label{display:none}
+.index[open] .close-label{display:inline}
+.index dl{padding:0 1.2rem .65rem;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.65fr)}
+.index dt,.index dd{border-top:1px solid var(--line);padding:.7rem .25rem}
+.index dt{font-weight:700;padding-right:1rem}
+.index dd small{display:block;overflow-wrap:anywhere}
+.repo-note{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .9rem;margin-top:.85rem}
+.intro-note{max-width:66ch;font-size:1.125rem}
+.voice-body,.profile{display:grid;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.voice-body{grid-template-columns:repeat(2,minmax(0,1fr));margin:1.6rem 0}
+.checks,.dialogue{padding:0;list-style:none}
 .checks li{padding:.65rem 0;border-top:1px solid var(--line)}
-.checks strong{display:block;color:var(--accent);font-size:.9375rem}
-.voice-detail .tech{margin:1rem 0}
-.dialogue{padding:0;list-style:none;max-width:76ch;margin:0 auto 1.5rem}
-.dialogue li{padding:.75rem 1rem;border-left:3px solid var(--accent);margin:.75rem 0;background:#f0edf6}
-.dialogue li:nth-child(even){border-color:#647877;background:#eff3f2}
-.dialogue b{display:block;margin-bottom:.2rem;font-size:.9375rem}
+.checks b,.dialogue b{display:block;font-size:.9375rem;color:var(--blue)}
+.tech{margin-bottom:.8rem}
+.dialogue{max-width:76ch;margin:0 auto 1.5rem}
+.dialogue li{padding:.75rem 1rem;border-left:3px solid var(--blue);margin:.8rem 0;background:#f0f4f8}
+.dialogue li:nth-child(even){background:#f0f1f2;border-color:#707985}
+.dialogue b{margin-bottom:.25rem}
 .sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
-.sites img{width:100%;border:1px solid var(--line);border-radius:.3rem}
-.aside-note{margin-top:1.5rem;color:var(--muted)}
-.profile{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem}
+.site-image img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+.sites h3 a{color:var(--ink)}
+.aside-note{margin-top:1.5rem;color:var(--quiet)}
+.profile{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 .job{padding-bottom:1.4rem;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
-.job h3{margin:.35rem 0}
+.job h3{margin-top:.35rem}
 .method{padding-left:1.3rem}
-.method li{margin-bottom:.7rem;padding-left:.35rem}
-.method li::marker{color:var(--accent)}
-.stack{margin-bottom:1rem}
+.method li{margin-bottom:.7rem}
+.method li::marker{color:var(--blue)}
+.stack{padding-bottom:1rem}
 .stack dt{font-weight:700;margin-top:.7rem}
-.closing{margin-top:var(--section);padding-block:clamp(2.6rem,5vw,5rem);background:var(--deep);color:white}
-.closing h2{margin-bottom:.6rem}
+.closing{margin-top:var(--chapter);padding:clamp(2.5rem,5vw,5rem) 0;background:var(--deep);color:white}
+.closing h2{margin-bottom:.8rem}
 .closing a{color:white}
-.address{display:inline-block;font-family:Manrope,system-ui,sans-serif;font-weight:600;font-size:clamp(1.1rem,2.8vw,2.7rem);overflow-wrap:anywhere;margin-top:1rem}
+.address{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;font:600 clamp(1.1rem,2.8vw,2.7rem)/1.45 Manrope,system-ui,sans-serif;margin-top:.85rem}
 .closing .button{background:white;color:var(--deep);border-color:white}
-.foot{justify-content:space-between;gap:.6rem 1.3rem;flex-wrap:wrap;padding-block:1.35rem}
-.foot a{padding:.4rem 0}
-@media(max-width:55rem){
-.hero{grid-template-columns:1fr 1fr;gap:1.5rem}
-h1{font-size:clamp(3.3rem,7.4vw,4.5rem)}
-.profile{grid-template-columns:1fr 1.5fr}
+.foot{justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.2rem;padding-block:1.3rem}
+@media(max-width:60rem){
+  .short-case{grid-template-columns:1fr;align-content:start}
+  .short-case .shot img{aspect-ratio:2;object-fit:cover;object-position:top}
 }
 @media(max-width:45rem){
-.mast{min-height:3.8rem;gap:.4rem}
-.nav a{display:none}
-.nav a[href="#work"]{display:inline-block}
-.nav{gap:.3rem}
-.signature{gap:.45rem;font-size:.9375rem}
-.signature img{width:2rem;height:2rem}
-.locale{padding-left:.25rem}
-.locale button{min-width:2.15rem}
-.hero,.case-grid,.sites,.profile,.voice-detail{grid-template-columns:1fr}
-.hero{gap:1.7rem;padding-top:1.7rem}
-h1{font-size:clamp(3.5rem,14vw,5.6rem)}
-.availability{margin-bottom:1rem}
-.role{margin:.9rem 0 .55rem}
-.actions{margin-top:1rem}
-.call-image{aspect-ratio:1.9}
-.call-image img{max-width:none;width:143%;height:143%;position:absolute;left:-24%;top:-15%;object-fit:cover}
-.case-grid article:nth-child(2){padding-top:0}
-.metrics{grid-template-columns:1fr;gap:0;padding:.35rem 0}
-.metric{display:grid;grid-template-columns:6.7rem 1fr;align-items:baseline;gap:1rem;padding:.7rem 0}
-.metric+.metric{border-top:1px solid var(--line)}
-.metric span{margin:0}
-.compact{display:block}
-.compact dt{padding-bottom:.1rem}
-.compact dd{border:0;padding:.1rem .25rem .75rem}
-.profile{gap:1.35rem}
-.voice-detail{gap:1rem}
+  .mast{min-height:3.8rem;gap:.4rem}
+  .brand{gap:.45rem;font-size:.9375rem}
+  .brand img{width:2rem;height:2rem}
+  .nav{gap:.3rem}
+  .nav a:not([href="#work"]){display:none}
+  .lang{padding-left:.25rem}
+  .lang button{min-width:2.15rem}
+  .hero,.lead-cases,.voice-body,.profile,.sites{grid-template-columns:1fr}
+  .hero{padding-top:1.55rem;gap:1.45rem}
+  h1{font-size:clamp(3.35rem,13.4vw,5.1rem)}
+  .available{margin-bottom:.85rem}
+  .role{margin:.85rem 0 .5rem}
+  .actions{margin-top:.95rem}
+  .lead-cases{gap:2rem}
+  .smiles img{width:100%;height:auto}
+  .azul img{aspect-ratio:1.5;object-fit:cover;object-position:center 69%}
+  .short-cases{grid-template-columns:1fr;gap:1.1rem;margin-top:1.65rem}
+  .short-case{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:.9rem;align-items:start}
+  .short-case .shot img{aspect-ratio:1.12;object-fit:cover;object-position:70% top}
+  .metrics{display:block;padding:.25rem 0 1rem}
+  .metric{display:grid;grid-template-columns:6.5rem minmax(0,1fr);align-items:baseline;gap:.8rem;padding:.7rem 0}
+  .metric+.metric{border-top:1px solid var(--line)}
+  .metric span{margin:0}
+  .index dl{display:block}
+  .index dt{padding-bottom:.15rem}
+  .index dd{border:0;padding-top:0}
+  .head{margin-bottom:1.25rem}
 }
-@media(max-width:23rem){.signature img{display:none}.nav{gap:0}.mast{flex-wrap:wrap}.metric{grid-template-columns:5.8rem 1fr}}
+@media(max-width:23rem){
+  .brand img{display:none}
+  .mast{flex-wrap:wrap}
+  .metric{grid-template-columns:5.7rem 1fr}
+  .short-case{grid-template-columns:1fr}
+  .short-case .shot img{aspect-ratio:2;object-position:center top}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
 <div class="shell" id="top">
 <header class="mast">
-  <a class="signature" href="#top"><img src="foto.jpg" width="40" height="40" alt=""><span data-pt="Gabriel Belcastro">Gabriel Belcastro</span></a>
+  <a class="brand" href="#top"><img src="foto.jpg" alt="" width="40" height="40"><span data-pt="Gabriel Belcastro">Gabriel Belcastro</span></a>
   <nav class="nav" aria-label="Main navigation" data-label-pt="Navegação principal">
     <a href="#work" data-pt="Projetos">Work</a>
     <a href="#experience" data-pt="Experiência">Experience</a>
     <a href="#contact" data-pt="Contato">Contact</a>
-    <div class="locale" role="group" aria-label="Language" data-label-pt="Idioma">
+    <div class="lang" role="group" aria-label="Language" data-label-pt="Idioma">
       <button type="button" data-lang-btn="pt" aria-label="Português" aria-pressed="false" data-pt="PT">PT</button>
       <button type="button" data-lang-btn="en" aria-label="English" aria-pressed="true" data-pt="EN">EN</button>
     </div>
@@ -197,66 +223,91 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
 <div class="shell">
 <section class="hero" aria-labelledby="name">
   <div>
-    <p class="availability" data-pt="Disponível para vagas remotas e freelance">Available for remote roles and freelance</p>
-    <h1 id="name"><span data-pt="Gabriel">Gabriel</span><span data-pt="Belcastro">Belcastro</span></h1>
+    <p class="available" data-pt="Disponível para vagas remotas e freelance">Available for remote roles and freelance</p>
+    <h1 id="name"><span data-pt="Gabriel">Gabriel</span> <span data-pt="Belcastro">Belcastro</span></h1>
     <p class="role" data-pt="Desenvolvedor de Automação e IA">Automation and AI developer</p>
-    <p class="intro" data-pt="Construí sozinho, com Claude Code, o sistema que a equipe da Domus usa no dia a dia. Ele reúne agentes de voz, extensões do Chrome, automações e painéis.">I built the system the Domus team uses every day, working solo with Claude Code. It brings together voice agents, Chrome extensions, automations and dashboards.</p>
+    <p class="lead" data-pt="Construí sozinho, com Claude Code, os agentes de voz, extensões, automações e painéis que a equipe da Domus usa no dia a dia.">Working solo with Claude Code, I built the voice agents, extensions, automations and dashboards the Domus team uses every day.</p>
     <div class="actions">
       <a class="button" href="mailto:gabrielbelcastro.contatos@gmail.com" data-pt="Mandar e-mail">Email me</a>
       <a href="https://www.linkedin.com/in/gabrielbelcastro" data-pt="LinkedIn">LinkedIn</a>
     </div>
   </div>
+
   <article class="feature" id="voz" aria-labelledby="call-title">
-    <div class="feature-head">
-      <h2 id="call-title" data-pt="A ligação da Clara">Clara’s call</h2>
-      <span class="meta" data-pt="Teste de voz · 1:42">Voice test · 1:42</span>
-    </div>
-    <figure>
-      <a class="call-image" href="central-de-atendimento.html">
-        <img src="screenshots/central-em-ligacao.webp" width="1600" height="1000" fetchpriority="high" alt="Explore the call center. Its screen shows the call timer, recording and keypad." data-alt-pt="Conheça a central. A tela mostra a duração da ligação, a gravação e o teclado da URA.">
-      </a>
-      <figcaption data-pt="Tela real com dados fictícios. Na gravação em português, Clara pede um reembolso a um atendente simulado.">Real screen with fictitious data. In the Portuguese recording, Clara asks a simulated airline agent for a refund.</figcaption>
-    </figure>
+    <h2 id="call-title" data-pt="A ligação da Clara">Clara’s call</h2>
+    <p class="meta" data-pt="Teste em português. Clara pede um reembolso a um atendente simulado.">Test call in Portuguese. Clara asks a simulated airline agent for a refund.</p>
     <audio controls preload="metadata" id="audio" src="audio/clara-ligacao-de-teste.mp3" aria-label="Clara’s test call" data-label-pt="Ligação de teste da Clara"></audio>
     <div id="player" class="player" hidden>
       <button class="play" type="button" id="playBtn" aria-label="Play the call">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M6 3v18l15-9z"/><path class="pause-icon" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
       </button>
       <div>
-        <div class="seek">
+        <div class="track">
           <div class="wave" id="wave" aria-hidden="true"></div>
           <input id="position" type="range" min="0" max="102" step="1" value="0" aria-label="Call position" data-label-pt="Posição da ligação" aria-valuetext="0:00 / 1:42">
         </div>
         <div class="times" aria-hidden="true"><span id="current">0:00</span><span id="duration">1:42</span></div>
       </div>
     </div>
-    <p hidden id="audio-error" role="status" data-pt="Não foi possível tocar o áudio. A transcrição está disponível abaixo.">Audio could not play. The transcript is available below.</p>
-    <a class="feature-more" href="#call-notes" data-pt="Transcrição e etapas do teste">Transcript and test details</a>
+    <p hidden id="audio-error" role="status" data-pt="O áudio não abriu. A transcrição está disponível no link abaixo.">Audio could not play. The transcript is available below.</p>
+    <a class="call-frame" href="central-de-atendimento.html">
+      <img src="screenshots/central-em-ligacao.webp" width="1600" height="1000" fetchpriority="high" alt="Explore the call center. Its screen shows a call in progress, the recording status and the keypad." data-alt-pt="Conheça a central. A tela mostra a chamada em andamento, o estado da gravação e o teclado da URA.">
+    </a>
+    <div class="feature-links"><span data-pt="Tela real com dados fictícios">Real screen with fictitious data</span><a href="#call-notes" data-pt="Transcrição e teste">Transcript and test details</a></div>
   </article>
 </section>
 
 <section class="block" id="projetos" aria-labelledby="work">
-  <div class="heading-row"><h2 id="work" data-pt="Projetos selecionados">Selected work</h2><span class="meta" data-pt="Telas reais com dados fictícios">Real screens with fictitious data</span></div>
-  <div class="case-grid">
+  <div class="head"><h2 id="work" data-pt="Projetos selecionados">Selected work</h2><span class="meta" data-pt="Telas reais com dados fictícios">Real screens with fictitious data</span></div>
+  <div class="lead-cases">
     <article>
-      <a class="plate" href="capturador-azul.html"><img loading="lazy" width="1833" height="1006" src="screenshots/capturador-azul-busca.webp" alt="Explore Capturador Azul. A flight search and its price per leg appear side by side." data-alt-pt="Conheça o Capturador Azul. A busca de voos e o preço por trecho aparecem lado a lado."></a>
-      <h3><a href="capturador-azul.html" data-pt="Capturador Azul">Capturador Azul</a></h3>
-      <p data-pt="A equipe vê o preço por trecho ao lado do voo na Azul, sem redigitar os dados da busca.">The team sees the price per leg beside the flight on Azul, without retyping the search details.</p>
+      <a class="shot smiles" href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj">
+        <picture>
+          <source media="(max-width:45rem)" srcset="screenshots/capturador-smiles-painel.webp" width="678" height="312">
+          <img src="screenshots/capturador-smiles-acao.webp" width="1200" height="737" loading="lazy" alt="Open Capturador Smiles in the Chrome Web Store. The extension runs beside the Smiles booking page." data-alt-pt="Abra o Capturador Smiles na Chrome Web Store. A extensão acompanha a página de emissão da Smiles.">
+        </picture>
+      </a>
+      <h3 data-pt="Capturador Smiles">Capturador Smiles</h3>
+      <p data-pt="Publiquei uma extensão do Chrome que reúne dados de extrato e emissão ao lado da página da Smiles.">I published a Chrome extension that brings statement and booking data alongside the Smiles page.</p>
+      <a class="case-link" href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" data-pt="Ver na Chrome Web Store">View in the Chrome Web Store</a>
     </article>
     <article>
-      <a class="plate dark" href="https://domuspi.com.br/demonstracao.html"><img loading="lazy" width="1280" height="800" src="screenshots/card-painel.webp" alt="Open the Domus demo. The dashboard groups balances by airline and shows the day’s runs." data-alt-pt="Abra a demonstração da Domus. O painel agrupa saldos por companhia e mostra as rodadas do dia."></a>
-      <h3><a href="https://domuspi.com.br/demonstracao.html" data-pt="Painel Domus">Domus dashboard</a></h3>
-      <p data-pt="Saldos, custos e execuções dos agentes reunidos na tela que a equipe consulta durante o dia.">Balances, costs and agent runs share the screen the team checks throughout the day.</p>
+      <a class="shot azul" href="capturador-azul.html">
+        <picture>
+          <source media="(max-width:45rem)" srcset="screenshots/capturador-azul-comparador-painel.webp" width="468" height="1006">
+          <img src="screenshots/capturador-azul-busca.webp" width="1833" height="1006" loading="lazy" alt="Explore Capturador Azul. Its side panel shows outbound and return prices." data-alt-pt="Conheça o Capturador Azul. O painel lateral mostra os preços de ida e de volta.">
+        </picture>
+      </a>
+      <h3 data-pt="Capturador Azul">Capturador Azul</h3>
+      <p data-pt="A equipe vê o preço por trecho ao lado do voo, sem redigitar os dados da busca.">The team sees the price per leg beside the flight, without retyping the search details.</p>
+      <a class="case-link" href="capturador-azul.html" data-pt="Conhecer a extensão">Explore the extension</a>
     </article>
   </div>
+  <div class="short-cases">
+    <article class="short-case">
+      <a class="shot" href="miles-terminal.html"><img src="screenshots/miles-mt-desempenho-graficos.webp" width="1280" height="800" loading="lazy" alt="Explore Miles Terminal. Charts show monthly revenue, profit and booking status." data-alt-pt="Conheça o Miles Terminal. Os gráficos mostram faturamento, lucro mensal e situação das emissões."></a>
+      <div><h3 data-pt="Miles Terminal">Miles Terminal</h3>
+        <p data-pt="Um print do cliente vira busca em quatro companhias. O terminal também mostra o desempenho por emissor.">A customer screenshot becomes a search across four airlines. The terminal also shows performance by agent.</p>
+        <a class="case-link" href="miles-terminal.html" data-pt="Ver o projeto e o vídeo">View project and video</a>
+      </div>
+    </article>
+    <article class="short-case">
+      <a class="shot" href="https://domuspi.com.br/demonstracao.html"><img src="screenshots/card-painel.webp" width="1280" height="800" loading="lazy" alt="Open the Domus demonstration. The dashboard groups balances by airline." data-alt-pt="Abra a demonstração da Domus. O painel agrupa os saldos por companhia."></a>
+      <div><h3 data-pt="Painel Domus">Domus dashboard</h3>
+        <p data-pt="Saldos, custos e execuções dos agentes na tela que a equipe consulta durante o dia.">Balances, costs and agent runs on the screen the team checks throughout the day.</p>
+        <a class="case-link" href="https://domuspi.com.br/demonstracao.html" data-pt="Abrir a demonstração">Open the demo</a>
+      </div>
+    </article>
+  </div>
+
   <div class="metrics">
     <p class="metric"><strong data-pt="18">18</strong><span data-pt="projetos em produção, feitos sozinho">projects in production, built solo</span></p>
     <p class="metric"><strong data-pt="9.067">9,067</strong><span data-pt="commits em 25 repositórios, de março a novembro de 2026">commits across 25 repositories, March to November 2026</span></p>
     <p class="metric"><strong data-pt="275">275</strong><span data-pt="pull requests integrados nos repositórios da Domus">pull requests merged in Domus repositories</span></p>
   </div>
-  <details id="project-index">
-    <summary data-pt="Índice completo dos 18 projetos">Full index of 18 projects</summary>
-    <dl class="compact">
+  <details class="index" id="project-index">
+    <summary><span class="open-label" data-pt="Explorar os 18 projetos">Explore all 18 projects</span><span class="close-label" data-pt="Fechar o índice de 18 projetos">Close the index of 18 projects</span><i aria-hidden="true"></i></summary>
+    <dl>
       <dt><a href="central-de-atendimento.html" data-pt="Central de atendimento">Call center</a></dt>
       <dd><span data-pt="Espera na linha, audita e transcreve ligações e acompanha pedidos remotamente.">Waits on the line, audits and transcribes calls, and tracks requests remotely.</span><small data-pt="Domus · Python">Domus · Python</small></dd>
       <dt><a href="https://domuspi.com.br/demonstracao.html" data-pt="Painel Domus">Domus dashboard</a></dt>
@@ -270,17 +321,17 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
       <dt data-pt="Cadastro em promoções">Promo enrollment</dt>
       <dd><span data-pt="Cadastra CPFs em promoções pelo WhatsApp.">Enrolls customers in promotions over WhatsApp.</span><small data-pt="cadastro-de-promocao-* · JavaScript">cadastro-de-promocao-* · JavaScript</small></dd>
       <dt><a href="capturador-azul.html" data-pt="Capturador Azul">Capturador Azul</a></dt>
-      <dd><span data-pt="Calcula o preço por trecho na Azul sem digitação.">Calculates the price per leg on Azul without retyping.</span><small data-pt="capturador-azul · JavaScript">capturador-azul · JavaScript</small></dd>
+      <dd><span data-pt="Mostra o preço por trecho na Azul sem digitação.">Shows the price per leg on Azul without retyping.</span><small data-pt="capturador-azul · JavaScript">capturador-azul · JavaScript</small></dd>
       <dt><a href="https://chromewebstore.google.com/detail/capturador-smiles/magommhhlfhpeblednfmnkabgigddmnj" data-pt="Capturador Smiles">Capturador Smiles</a></dt>
       <dd><span data-pt="Extensão de extrato e emissão na Smiles, publicada na Chrome Web Store.">Chrome Web Store extension for statements and booking on Smiles.</span><small data-pt="capturador-smiles-privado · JavaScript">capturador-smiles-privado · JavaScript</small></dd>
       <dt><a href="miles-terminal.html" data-pt="Miles Terminal">Miles Terminal</a></dt>
-      <dd><span data-pt="Transforma um print em busca em quatro companhias e mostra o desempenho por emissor.">Turns a customer screenshot into a search across four airlines and shows performance by agent.</span><small data-pt="miles-terminal-labsaero · JavaScript, TypeScript">miles-terminal-labsaero · JavaScript, TypeScript</small></dd>
+      <dd><span data-pt="Transforma um print em busca em quatro companhias e mostra o desempenho por emissor.">Turns a screenshot into a search across four airlines and shows performance by agent.</span><small data-pt="miles-terminal-labsaero · JavaScript, TypeScript">miles-terminal-labsaero · JavaScript, TypeScript</small></dd>
       <dt data-pt="WhatsApp Milhas">WhatsApp Milhas</dt>
       <dd><span data-pt="Leva dados do WhatsApp para a planilha sem digitar.">Moves data from WhatsApp to the spreadsheet without typing.</span><small data-pt="MCP-Grupo-Investimentos · Python">MCP-Grupo-Investimentos · Python</small></dd>
       <dt data-pt="Transcrevedor de documentos">Document transcriber</dt>
       <dd><span data-pt="Evita redigitar RG, CNH e passaporte.">Saves retyping IDs, driver’s licenses and passports.</span><small data-pt="Transcrevedor-de-Documentos · JavaScript">Transcrevedor-de-Documentos · JavaScript</small></dd>
       <dt data-pt="Conferência Smiles">Smiles daily check</dt>
-      <dd><span data-pt="Confere diariamente o saldo e o extrato das contas Smiles.">Checks Smiles account balances and statements daily.</span><small data-pt="domus-smiles · JavaScript">domus-smiles · JavaScript</small></dd>
+      <dd><span data-pt="Confere diariamente o saldo e o extrato das contas Smiles.">Checks Smiles balances and statements daily.</span><small data-pt="domus-smiles · JavaScript">domus-smiles · JavaScript</small></dd>
       <dt data-pt="Extrato Azul">Azul statement</dt>
       <dd><span data-pt="Lê o extrato Azul em um clique.">Reads the Azul statement in one click.</span><small data-pt="extensao-manual-azul · JavaScript">extensao-manual-azul · JavaScript</small></dd>
       <dt data-pt="Lote no Clube Smiles">Smiles Club batch</dt>
@@ -295,17 +346,17 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
       <dd><span data-pt="Compartilha regras, hooks e skills com a equipe.">Shares rules, hooks and skills across the team.</span><small data-pt="configuracao-do-claude-code* · Python">configuracao-do-claude-code* · Python</small></dd>
     </dl>
   </details>
-  <p class="repo-note"><span data-pt="Os repositórios da Domus são privados.">Domus repositories are private.</span> <a href="https://github.com/gabrielbelcastro" data-pt="Meu GitHub">My GitHub</a> · <a href="https://domuspi.com.br/servicos.html#t-provas" data-pt="Serviços da Domus">Domus services</a></p>
+  <p class="repo-note"><span data-pt="Os repositórios da Domus são privados.">Domus repositories are private.</span><a href="https://github.com/gabrielbelcastro" data-pt="Meu GitHub">My GitHub</a><a href="https://domuspi.com.br/servicos.html#t-provas" data-pt="Serviços da Domus">Domus services</a></p>
 </section>
 
 <section class="block" id="call-notes" aria-labelledby="verification">
-  <div class="heading-row"><h2 id="verification" data-pt="Por dentro da ligação">Inside the call</h2><a href="#voz" data-pt="Ouvir a Clara">Listen to Clara</a></div>
-  <p class="voice-intro" data-pt="A central parte de um pedido de reembolso por no-show. O teste acompanha a Clara até o protocolo. A reserva, o voo e o protocolo da gravação são fictícios.">The call center starts with a no-show refund request. The test follows Clara through to the confirmation number. The booking, flight and confirmation number in the recording are fictitious.</p>
-  <div class="voice-detail">
+  <div class="head"><h2 id="verification" data-pt="Por dentro da ligação">Inside the call</h2><a href="#voz" data-pt="Ouvir a Clara">Listen to Clara</a></div>
+  <p class="intro-note" data-pt="A central parte de um pedido de reembolso por no-show. O teste acompanha a Clara até o protocolo. A reserva, o voo e o protocolo da gravação são fictícios.">The call center starts with a no-show refund request. The test follows Clara through to the confirmation number. The booking, flight and confirmation number in the recording are fictitious.</p>
+  <div class="voice-body">
     <ul class="checks">
-      <li><strong data-pt="Em produção">In production</strong><span data-pt="Partir de um pedido pronto na fila.">Start from a ready request in the queue.</span></li>
-      <li><strong data-pt="Medido em ligações reais">Measured on real calls</strong><span data-pt="Navegar pela URA e reconhecer a entrada do atendente.">Navigate the phone menu and recognize when an agent joins.</span></li>
-      <li><strong data-pt="Com atendente simulado">With a simulated agent</strong><span data-pt="Conduzir a conversa até o protocolo do reembolso.">Carry the conversation through to the refund confirmation number.</span></li>
+      <li><b data-pt="Em produção">In production</b><span data-pt="Partir de um pedido pronto na fila.">Start from a ready request in the queue.</span></li>
+      <li><b data-pt="Medido em ligações reais">Measured on real calls</b><span data-pt="Navegar pela URA e reconhecer a entrada do atendente.">Navigate the phone menu and recognize when an agent joins.</span></li>
+      <li><b data-pt="Com atendente simulado">With a simulated agent</b><span data-pt="Conduzir a conversa até o protocolo do reembolso.">Carry the conversation through to the refund confirmation number.</span></li>
     </ul>
     <div>
       <h3 data-pt="Voz e implementação">Voice and implementation</h3>
@@ -332,16 +383,23 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
 </section>
 
 <section class="block" id="sites" aria-labelledby="sites-title">
-  <div class="heading-row"><h2 id="sites-title" data-pt="Sites">Websites</h2></div>
+  <div class="head"><h2 id="sites-title" data-pt="Sites">Websites</h2></div>
   <div class="sites">
-    <article><img src="screenshots/site-rendaaerea.webp" alt="" loading="lazy" width="1280" height="800">
+    <article>
+      <a class="site-image" href="https://rendaaerea.com.br/"><img src="screenshots/site-rendaaerea.webp" alt="Visit Renda Aérea" data-alt-pt="Visitar a Renda Aérea" loading="lazy" width="1280" height="800"></a>
       <h3><a href="https://rendaaerea.com.br/" data-pt="Renda Aérea">Renda Aérea</a></h3>
-      <p data-pt="Página de captação de parceiros para renda com milhas.">Partner sign-up page for earning income from miles.</p></article>
-    <article><img src="screenshots/site-house.webp" alt="" loading="lazy" width="1280" height="800">
+      <p data-pt="Página de captação de parceiros para renda com milhas.">Partner sign-up page for earning income from miles.</p>
+    </article>
+    <article>
+      <a class="site-image" href="https://houseacessoriosmcz.com.br/"><img src="screenshots/site-house.webp" alt="Visit Apple House" data-alt-pt="Visitar a Apple House" loading="lazy" width="1280" height="800"></a>
       <h3><a href="https://houseacessoriosmcz.com.br/" data-pt="Apple House">Apple House</a></h3>
-      <p data-pt="Loja e assistência Apple em Maceió, com orçamento pelo WhatsApp.">Apple store and repair shop in Maceió, with quotes over WhatsApp.</p></article>
-    <article><img src="screenshots/site-turistae.webp" alt="" loading="lazy" width="1280" height="800">
-      <h3 data-pt="Turistaê">Turistaê</h3><p data-pt="Roteiros de viagem sob medida. Fora do ar no momento.">Tailor-made travel itineraries. Currently offline.</p></article>
+      <p data-pt="Loja e assistência Apple em Maceió, com orçamento pelo WhatsApp.">Apple store and repair shop in Maceió, with quotes over WhatsApp.</p>
+    </article>
+    <article>
+      <div class="site-image"><img src="screenshots/site-turistae.webp" alt="" loading="lazy" width="1280" height="800"></div>
+      <h3 data-pt="Turistaê">Turistaê</h3>
+      <p data-pt="Roteiros de viagem sob medida. Fora do ar no momento.">Tailor-made travel itineraries. Currently offline.</p>
+    </article>
   </div>
   <p class="aside-note" data-pt="Também fiz o blog do Boletim de Milhas, com vídeos montados por um fluxo no n8n. O blog está fora do ar.">I also built the Miles Bulletin blog, with videos assembled by an n8n workflow. The blog is currently offline.</p>
 </section>
@@ -398,7 +456,7 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
       <a href="https://www.linkedin.com/in/gabrielbelcastro" data-pt="LinkedIn">LinkedIn</a>
       <a href="https://github.com/gabrielbelcastro" data-pt="GitHub">GitHub</a>
     </div>
-    <p id="copy-status" role="status"></p>
+    <p id="copy-status" role="status"><span hidden id="copied" data-pt="E-mail copiado.">Email copied.</span><span hidden id="copy-help" data-pt="Copie o endereço acima.">Copy the address above.</span></p>
   </div>
 </section>
 </main>
@@ -417,11 +475,11 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
   const playButton = byId('playBtn');
   const position = byId('position');
   const wave = byId('wave');
-  const copyStatus = byId('copy-status');
   const texts = Array.from(document.querySelectorAll('[data-pt]'));
   const labels = Array.from(document.querySelectorAll('[data-label-pt]'));
   const images = Array.from(document.querySelectorAll('[data-alt-pt]'));
   const languages = Array.from(document.querySelectorAll('[data-lang-btn]'));
+
   texts.forEach(el => { el.dataset.en = el.textContent; });
   labels.forEach(el => { el.dataset.labelEn = el.getAttribute('aria-label'); });
   images.forEach(el => { el.dataset.altEn = el.alt; });
@@ -431,12 +489,14 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
     const saved = localStorage.getItem('lang');
     if (saved === 'pt' || saved === 'en') lang = saved;
   } catch {}
+
   function syncPlay() {
     const playing = !audio.paused && !audio.ended;
     player.classList.toggle('playing', playing);
-    playButton.setAttribute('aria-label', playing
+    const name = playing
       ? (lang === 'pt' ? 'Pausar a ligação' : 'Pause the call')
-      : (lang === 'pt' ? 'Tocar a ligação' : 'Play the call'));
+      : (lang === 'pt' ? 'Tocar a ligação' : 'Play the call');
+    playButton.setAttribute('aria-label', name);
   }
   function apply(next) {
     lang = next;
@@ -446,15 +506,14 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
     texts.forEach(el => { el.textContent = pt ? el.dataset.pt : el.dataset.en; });
     labels.forEach(el => { el.setAttribute('aria-label', pt ? el.dataset.labelPt : el.dataset.labelEn); });
     images.forEach(el => { el.alt = pt ? el.dataset.altPt : el.dataset.altEn; });
-    languages.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.langBtn === lang)));
-    copyStatus.textContent = '';
+    languages.forEach(el => { el.setAttribute('aria-pressed', String(el.dataset.langBtn === lang)); });
     syncPlay();
     try { localStorage.setItem('lang', lang); } catch {}
   }
   languages.forEach(el => el.addEventListener('click', () => apply(el.dataset.langBtn)));
   apply(lang);
 
-  // Peak levels from the original recording, paired for a legible small player.
+  // Measured peaks of the original recording, grouped in pairs for display.
   const peaks = [83,85,86,81,57,71,63,66,81,64,77,60,59,64,78,66,96,56,80,65,12,4,79,78,84,80,82,71,76,74,45,67,79,82,80,54,72,50,54,77,76,80,69,71,70,81,83,79,64,85,75,81,80,56,58,77,67,81,70,64,86,67,56,62,85,52,73,85,78,76,16,79,75,57,69,80,67,69,75,69,80,77,73,62,99,100,56,71,56,77,79,50,74,70,70,60];
   for (let i = 0; i < peaks.length; i += 2) {
     const bar = document.createElement('i');
@@ -463,7 +522,7 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
     wave.append(bar);
   }
   const bars = Array.from(wave.children);
-  function length() {
+  function duration() {
     return Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 102.3;
   }
   function clock(value) {
@@ -471,22 +530,27 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   }
   function paint() {
-    const total = length();
+    const total = duration();
     const current = audio.currentTime || 0;
+    const currentLabel = clock(current);
+    const totalLabel = clock(total);
     position.max = String(Math.floor(total));
     position.value = String(Math.floor(current));
-    position.setAttribute('aria-valuetext', clock(current) + ' / ' + clock(total));
-    byId('current').textContent = clock(current);
-    byId('duration').textContent = clock(total);
+    position.setAttribute('aria-valuetext', currentLabel + ' / ' + totalLabel);
+    byId('current').textContent = currentLabel;
+    byId('duration').textContent = totalLabel;
     const count = Math.round(current / total * bars.length);
     bars.forEach((bar, i) => bar.classList.toggle('played', i < count));
   }
   function seek(value) {
-    audio.currentTime = Math.max(0, Math.min(length(), value));
+    audio.currentTime = Math.max(0, Math.min(duration(), value));
     paint();
   }
   async function togglePlay() {
-    if (!audio.paused) { audio.pause(); return; }
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
     try {
       await audio.play();
       byId('audio-error').hidden = true;
@@ -499,11 +563,29 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
   position.addEventListener('input', () => seek(Number(position.value)));
   position.addEventListener('keydown', event => {
     switch (event.key) {
-      case 'ArrowRight': case 'ArrowUp': event.preventDefault(); seek(audio.currentTime + 5); break;
-      case 'ArrowLeft': case 'ArrowDown': event.preventDefault(); seek(audio.currentTime - 5); break;
-      case 'Home': event.preventDefault(); seek(0); break;
-      case 'End': event.preventDefault(); seek(length()); break;
-      case ' ': case 'Enter': event.preventDefault(); if (!event.repeat) togglePlay(); break;
+      case 'ArrowRight':
+      case 'ArrowUp':
+        event.preventDefault();
+        seek(audio.currentTime + 5);
+        break;
+      case 'ArrowLeft':
+      case 'ArrowDown':
+        event.preventDefault();
+        seek(audio.currentTime - 5);
+        break;
+      case 'Home':
+        event.preventDefault();
+        seek(0);
+        break;
+      case 'End':
+        event.preventDefault();
+        seek(duration());
+        break;
+      case ' ':
+      case 'Enter':
+        event.preventDefault();
+        if (!event.repeat) togglePlay();
+        break;
     }
   });
   ['loadedmetadata','durationchange','timeupdate','seeked'].forEach(type => audio.addEventListener(type, paint));
@@ -513,13 +595,11 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
   audio.hidden = true;
   player.hidden = false;
 
-  const copyButton = byId('copyEmail');
-  copyButton.addEventListener('click', async () => {
+  byId('copyEmail').addEventListener('click', async () => {
     const address = document.querySelector('.address');
-    const email = address.textContent.trim();
     let copied = false;
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(address.textContent.trim());
       copied = true;
     } catch {
       const selection = window.getSelection();
@@ -532,9 +612,8 @@ h1{font-size:clamp(3.5rem,14vw,5.6rem)}
         if (copied) selection.removeAllRanges();
       }
     }
-    copyStatus.textContent = copied
-      ? (lang === 'pt' ? 'E-mail copiado.' : 'Email copied.')
-      : (lang === 'pt' ? 'Copie o endereço acima.' : 'Copy the address above.');
+    byId('copied').hidden = !copied;
+    byId('copy-help').hidden = copied;
   });
 })();
 </script>

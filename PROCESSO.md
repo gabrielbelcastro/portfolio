@@ -1,56 +1,70 @@
-# Como redesenhar um portfólio a partir do trabalho real
+# Processo de design de portfólio
 
-## 1. Definir a decisão do visitante
+## 1. Escreva a decisão que a página precisa facilitar
 
-**Decisão.** Escolha quem precisa agir e qual ação encerra uma visita bem-sucedida. **Base.** Use o público, o tipo de oportunidade e o dispositivo descritos no pedido. **Entrega.** Escreva uma frase de teste. Aqui foi “em trinta segundos, um recrutador no celular consegue identificar Gabriel, dizer o que ele construiu e encontrar seu e-mail”. **Critério.** A frase permite reprovar uma página bonita que esconde o trabalho ou o contato.
+**Decida** quem chega, quanto tempo tem e o que precisa conseguir fazer. **Use** o pedido, a origem provável da visita e o dispositivo de leitura. **Produza** uma frase observável, como “uma pessoa consegue identificar o autor, explicar um projeto e entrar em contato em trinta segundos”. **Confira** se seria possível reprovar uma proposta bonita usando essa frase. Se qualquer página passar, o objetivo ainda está vago.
 
-## 2. Fazer o inventário antes de cortar
+## 2. Faça um inventário de evidências e compromissos
 
-**Decisão.** Separe o que pode mudar de posição, o que admite edição e o que precisa sobreviver literalmente. **Base.** Leia a página, os destinos, as imagens, as legendas e o comportamento dos controles. **Entrega.** Monte uma lista por item com fato, fonte, mídia, destino e condição. Anote também chaves de idioma, IDs públicos, scripts e metadados. **Critério.** Você consegue explicar de onde saiu cada afirmação e localizar cada destino antigo na proposta. “Em teste” acompanha a prova desde o primeiro esboço.
+**Decida** quais fatos são fixos, quais textos admitem edição e quais peças podem mudar de lugar. **Use** as páginas atuais, imagens originais, gravações, destinos públicos e condições de uso. **Produza** uma linha por trabalho com autoria, ação, prova disponível, destino e condição de demonstração. Registre também os comportamentos existentes, como idiomas, âncoras, controles e preferências salvas. **Confira** se cada afirmação importante volta a uma fonte e cada ação antiga tem destino na proposta.
 
-## 3. Escolher uma prova que caiba na abertura
+## 3. Escolha o que o visitante vai lembrar
 
-**Decisão.** Procure algo que uma pessoa possa inspecionar em poucos segundos. **Base.** Compare os materiais pelo que revelam em tamanho de celular, pela participação do autor e pela necessidade de contexto. **Entrega.** Escreva uma legenda para cada candidato antes de desenhar a moldura. Aqui, a tela da central ganha significado quando o visitante pode ouvir Clara pedir o reembolso. **Critério.** Mostre imagem e legenda isoladas. Alguém deve conseguir dizer o que o software faz e reconhecer se está vendo um teste.
+**Decida** qual trabalho merece a primeira oportunidade de atenção. **Use** três perguntas. O que o autor fez pessoalmente? O que o visitante consegue examinar agora? Quanto contexto essa peça exige? **Produza** uma seleção curta e uma legenda concreta para cada candidato. **Confira** mostrando apenas a prova e a legenda. A pessoa deve conseguir explicar o que aconteceu e distinguir uma demonstração de um resultado obtido em produção.
 
-## 4. Comparar composições com o mesmo conteúdo
+## 4. Compare duas ou três direções com material real
 
-**Decisão.** Faça dois ou três esboços que mudem o ponto de entrada. **Base.** Use o nome real, o cargo completo e as proporções reais das imagens. **Entrega.** Um esboço pode começar pelo autor, outro pela coleção e outro por uma demonstração. Escreva para cada um o que o visitante descobriria primeiro e o que ficaria caro encontrar. **Critério.** Escolha pela tarefa do passo 1. Uma troca de cor sobre a mesma composição ainda é o mesmo esboço.
+**Decida** se a abertura funciona melhor pela pessoa, por um caso aprofundado ou por uma coleção. **Use** o nome completo, o cargo real, a imagem nas proporções originais e o texto no idioma mais longo. **Produza** esboços pequenos com o mesmo conteúdo. Em cada um, marque a primeira coisa que se vê e a primeira ação que se pode executar. **Confira** qual deles atende ao objetivo com menos explicação. Trocar apenas as cores ainda não compara duas composições.
 
-## 5. Resolver tipografia e cor com amostras reais
+## 5. Escolha tipografia e cor em contexto
 
-**Decisão.** Defina uma voz para títulos, uma fonte de leitura, um fundo e uma cor de ação. **Base.** Componha o sobrenome, o cargo nos dois idiomas, a legenda mais longa e um endereço de e-mail. Examine quebras, acentos, números e fallback. Coloque as amostras ao lado da captura mais clara e da mais escura. **Entrega.** Uma pequena escala com tamanhos, entrelinhas e pares de cor por função. **Critério.** O corpo continua confortável com zoom, os links se distinguem e as legendas sobrevivem sobre o fundo escolhido. Na validação, meça contraste de texto comum em pelo menos 4,5:1 e de texto grande em 3:1.
+**Decida** como separar nome, títulos, leitura e informação secundária. **Use** palavras reais, números, nomes próprios e frases com acentos. Compare fontes já carregadas e fontes de sistema. Teste uma frase de várias palavras no tamanho final. Um título de uma palavra esconde problemas de espaçamento. **Produza** uma escala curta com tamanho, entrelinha, espaço entre letras e distância até o próximo bloco.
 
-Prefiro começar em preto e branco e acrescentar uma cor quando já consigo distinguir os níveis de leitura. É uma preferência de trabalho. Um portfólio de ilustração ou uma identidade pessoal já estabelecida pode pedir o caminho inverso.
+Para a cor, procure primeiro alguma associação específica com a pessoa, com o material ou com uma ação. **Produza** pares definidos por função e coloque-os ao lado das imagens mais clara e mais escura. **Confira** contraste, foco, estados e leitura em luz ambiente. Prefiro começar com uma base neutra e uma cor funcional. Essa é uma preferência, especialmente útil quando os projetos já trazem paletas muito diferentes.
 
-## 6. Definir grade, ritmo e recorte
+## 6. Construa a grade a partir das relações
 
-**Decisão.** Determine onde duas peças precisam ser vistas juntas e onde a leitura pede sequência. **Base.** Observe a largura útil do texto, a resolução de cada imagem e seu ponto de interesse. **Entrega.** Desenhe primeiro a ordem em uma coluna. Abra a segunda coluna apenas quando couberem um texto confortável e uma prova reconhecível. Use três distâncias recorrentes: pequena entre imagem e legenda, média entre peças relacionadas e grande entre capítulos. **Critério.** Ao reduzir a página, a legenda permanece com a imagem, o foco do recorte continua identificável e expansões longas usam toda a largura necessária. Neste caso, abrir a transcrição deixou de criar uma coluna vazia ao lado da experiência.
+**Decida** o que precisa ficar junto e o que merece espaço próprio. **Use** a ordem de leitura em uma coluna, a extensão dos textos e a parte relevante de cada imagem. **Produza** uma abertura, uma seleção hierarquizada e uma rota para explorar o restante. Reserve a menor distância para itens inseparáveis, como imagem e legenda, e distâncias progressivamente maiores para grupos e capítulos.
 
-Minha preferência é usar uma imagem grande quando o detalhe é parte do argumento. Miniaturas funcionam melhor quando o visitante só precisa reconhecer a página e abrir o exemplo.
+**Confira** a largura em que texto e imagem começam a perder utilidade lado a lado. Esse é um bom candidato a ponto de quebra. Se a interface completa se torna uma mancha, selecione outro arquivo ou recorte uma região que permita entender a ação. Preserve um caminho para a visão completa.
 
-## 7. Editar a sequência e os controles
+## 7. Dê uma função clara a cada controle
 
-**Decisão.** Distribua o conteúdo entre o que aparece de imediato, o aprofundamento e o arquivo completo. **Base.** Pergunte o que falta ao leitor depois de cada seção. **Entrega.** Use títulos específicos, uma frase de finalidade por projeto, links descritivos e controles nativos sempre que servirem à tarefa. Preserve as ações de teclado e a versão textual das mídias. **Critério.** Quem só percorre os títulos entende o conjunto. Quem investiga um detalhe encontra fundamento e limitações. Quem já decidiu entrar em contato consegue fazê-lo cedo.
+**Decida** onde o visitante pode agir e o que ele precisa saber antes disso. **Use** a prova escolhida e as condições que qualificam seu significado. **Produza** rótulos com destinos específicos, como “ver o vídeo”, “abrir a demonstração” ou “ler o caso”. Mantenha a explicação de uma simulação perto da ação que inicia a experiência. **Confira** navegação por teclado, foco, área clicável real e feedback. Um índice fechado precisa parecer acionável antes do primeiro clique.
 
-## 8. Remover o que dá aparência de página gerada em série
+## 8. Revise a imagem renderizada em três escalas
 
-**Decisão.** Retire elementos que poderiam ser colados em qualquer outro portfólio sem nenhuma mudança. **Base.** Examine cada selo, ícone, frase e cartão. **Entrega.** Troque uma promessa genérica por um verbo com objeto concreto, como “confere o saldo das contas Smiles”. Agrupe informações do mesmo caso. Apague numeração ornamental, ondas aleatórias, métricas sem período e blocos que só repetem o título anterior. **Critério.** Se remover um elemento melhora a leitura e não tira informação nem função, a remoção fica. Grades regulares continuam adequadas para conteúdos realmente equivalentes, como a pequena coleção de sites.
+**Decida** qual problema perceptível merece correção primeiro. **Use** a página inteira para avaliar ritmo, a captura da primeira dobra para avaliar prioridade e recortes a 100% para avaliar acabamento. Capture depois de as fontes e as imagens carregarem. Anote largura, altura, idioma e estado aberto ou fechado.
 
-## 9. Validar, fotografar e corrigir
+**Produza** observações com localização, efeito e correção verificável. Exemplos:
 
-**Decisão.** Identifique o menor conjunto de provas que cobre leitura, fatos e funcionamento. **Base.** Volte à frase do passo 1 e ao inventário do passo 2. **Entrega.** Capturas comparáveis e um registro curto de verificações executadas, falhas e pendências. **Critério.** O próximo agente consegue reproduzir o achado indicando largura, idioma, estado e elemento.
+| O que a captura revela | O que investigar | Correção a comparar |
+|---|---|---|
+| A explicação cabe na dobra, mas a ação fica logo abaixo | Ordem dos filhos e altura ocupada antes do controle | Aproximar a ação de sua explicação |
+| Palavras parecem emendadas em um título grande | Fonte efetiva, tracking e espaço entre palavras | Comparar a mesma frase no mesmo tamanho |
+| Um cabeçalho de produto começa no meio de um botão | Origem e limites do recorte | Alinhar o quadro a uma borda limpa da interface |
+| A tela é reconhecível, mas a informação prometida é ilegível | Escala do detalhe na largura final | Usar um recorte editorial ou uma fonte móvel |
+| Uma miniatura parece ter margem extra | Pixels do arquivo original e fundo do contêiner | Cortar a faixa na imagem exibida |
+| O acervo parece terminar em uma linha de texto | Forma e contraste do controle fechado | Tornar visíveis o rótulo da ação e sua área inteira |
 
-Lista final para executar na cópia local:
+**Confira** repetindo a captura com os mesmos parâmetros. Uma página sem overflow pode esconder a ação principal. Uma imagem carregada com sucesso pode exibir o recorte errado. A medição da caixa do link complementa a fotografia, pois uma captura não mostra exatamente onde termina a área clicável.
 
-- [ ] Capturar desktop e celular em PT e EN com a mesma escala usada na comparação anterior. Incluir primeira dobra e página inteira.
-- [ ] Fazer a leitura de trinta segundos. Pedir a outra pessoa o nome, o cargo, a disponibilidade, um exemplo concreto e o caminho de contato.
-- [ ] Testar a menor largura suportada e zoom de 200%. Conferir o sobrenome, o e-mail, textos longos, alvos de toque e ausência de rolagem horizontal.
-- [ ] Conferir imagens e recortes com as fontes carregadas e com fallback. A tela principal precisa ser reconhecível mesmo sem ler seus controles internos.
-- [ ] Alternar PT e EN com o índice e a transcrição abertos. Recarregar, verificar persistência, título da aba, nomes acessíveis, textos de erro e de confirmação.
-- [ ] Percorrer com Tab, Shift+Tab e Enter. No áudio, testar play, pausa, avanço, recuo, início, fim, retomada e leitura da posição. Ouvir o arquivo e comparar a transcrição original.
-- [ ] Abrir os 18 projetos no índice, contar entradas e comparar números, datas, cargos, idiomas, URLs e estados com a fonte. Conferir também páginas privadas e links que devem ficar ausentes.
-- [ ] Abrir diretamente as âncoras antigas, o e-mail, a privacidade, as páginas internas e os destinos externos. Testar cópia com e sem acesso à área de transferência.
-- [ ] Verificar carregamento de imagens, áudio e `medicao.js`, erros no console, canonical, JSON-LD, Open Graph e cartão social. Conferir a página em inglês e o áudio nativo com JavaScript desativado.
-- [ ] Corrigir primeiro o que atrapalha identificação, acesso à prova ou contato. Repetir as capturas no mesmo estado para verificar o efeito da mudança.
+## 9. Retire o que faz a página parecer intercambiável
 
-Esta primeira versão foi composta a partir do HTML e das capturas fornecidas. Renderização, reprodução, navegação e contraste medido ficam para a verificação na cópia local.
+**Decida** quais escolhas têm relação com o autor ou ajudam uma tarefa. **Use** um teste simples: substitua mentalmente o nome e os projetos pelos de outra pessoa. **Produza** uma edição que remova slogans genéricos, numeração ornamental, métricas sem contexto e efeitos sem informação. Dê tratamentos diferentes a provas que pedem leituras diferentes. **Confira** se a página continua reconhecível pelo trabalho apresentado. Grades iguais são úteis quando os itens têm a mesma função.
+
+## 10. Entregue com verificações reproduzíveis
+
+**Decida** que evidência confirma cada requisito. **Use** o inventário inicial e as falhas vistas na rodada anterior. **Produza** os arquivos completos, as decisões de design e o registro do que foi efetivamente testado. **Confira** a lista final.
+
+- [ ] Identidade, especialidade, disponibilidade quando pertinente e contato são encontráveis na primeira leitura.
+- [ ] A prova principal e as condições de interpretação aparecem juntas.
+- [ ] Capturas de desktop, celular e idioma mais longo mostram a ordem pretendida.
+- [ ] Títulos têm separação entre palavras e distância suficiente até suas descrições.
+- [ ] Cada imagem tem um ponto de interesse reconhecível e bordas de recorte limpas.
+- [ ] Links, botões e expansões têm área de toque medida, foco visível e rótulo coerente com o destino.
+- [ ] Mídia, teclado, transcrição, idioma e cópia funcionam quando presentes.
+- [ ] Conferir zoom, reflow, contraste, fallback de fonte e falha de carregamento de mídia.
+- [ ] Contagens, datas, atribuições, estados públicos, URLs e âncoras correspondem às fontes.
+- [ ] Verificar SEO, privacidade e medição conforme o escopo.
+- [ ] Identificar separadamente as verificações executadas e as que dependem da próxima captura.
