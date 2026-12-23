@@ -7,32 +7,54 @@
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#0b151b" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Cinzel:wght@600&display=swap" rel="stylesheet" />
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#0b151b;color:#d1c5b4;font:16px/1.5 'Inter',system-ui,sans-serif}
-  .nome{font:600 15px/1.2 'Cinzel',Georgia,serif;letter-spacing:.05em;text-transform:uppercase;color:#e9c176}
-  h1{margin:0;font:600 32px/1.2 'Cinzel',Georgia,serif;color:#dae4ec}
-  p{margin:0;max-width:40ch}
-  a{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:8px;background:#e9c176;color:#412d00;font-weight:600;font-size:14px;text-decoration:none}
-  a:hover{background:#c5a059}
-  a:focus-visible{outline:2px solid #e9c176;outline-offset:2px}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/painel.css" />
+<link rel="stylesheet" href="/interna.css" />
 </head>
 <body>
-<span class="nome">Gabriel Belcastro</span>
-<h1 data-pt="Página não encontrada">Page not found</h1>
-<p data-pt="O endereço mudou ou não existe. O portfólio está a um clique.">This address moved or never existed. The portfolio is one click away.</p>
-<a href="/" data-pt="Ir para o portfólio">Go to the portfolio</a>
+<div class="lay">
+<aside class="side">
+  <a class="brand" href="/"><img class="avatar" src="/foto.jpg" alt="Gabriel Belcastro" width="48" height="48" /><span class="brand-name">Gabriel <span>Belcastro</span></span></a>
+  <nav class="nav" id="nav" aria-label="Page">
+    <a class="keep nav-back" href="/#projetos"><span class="nav-long" data-pt="Voltar ao portfólio">Back to portfolio</span><span class="nav-short" data-pt="Portfólio">Portfolio</span></a>
+    <a class="keep" href="/#contato"><span data-pt="Contato">Contact</span></a>
+  </nav>
+  <div class="side-foot">
+    <span class="where"><span data-pt="Desenvolvedor de Automação e IA">Automation and AI developer</span><br /><span data-pt="Rio de Janeiro, Brasil">Rio de Janeiro, Brazil</span></span>
+    <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
+  </div>
+</aside>
+<main class="not-found-main">
+  <section class="not-found" aria-labelledby="h-404">
+    <p class="in-subtitle" style="margin-top:0">Gabriel Belcastro</p>
+    <h1 id="h-404" data-pt="Página não encontrada">Page not found</h1>
+    <p data-pt="O endereço mudou ou não existe. O portfólio está a um clique.">This address moved or never existed. The portfolio is one click away.</p>
+    <div class="row-btns">
+      <a class="btn btn-p" href="/"><span data-pt="Ir para o portfólio">Go to the portfolio</span></a>
+      <a class="btn btn-s" href="/#projetos"><span data-pt="Ver os projetos">See the projects</span></a>
+    </div>
+  </section>
+</main>
+</div>
 <script>
   (function(){
-    var lang=null;
-    try{ lang=localStorage.getItem('lang'); }catch(e){}
+    var els=document.querySelectorAll('[data-pt]');
+    els.forEach(function(e){ e.setAttribute('data-en', e.textContent); });
+    var lang=null; try{ lang=localStorage.getItem('lang'); }catch(e){}
     if(lang!=='pt' && lang!=='en') lang=((navigator.language||'en').toLowerCase().indexOf('pt')===0)?'pt':'en';
-    if(lang!=='pt') return;
-    document.documentElement.lang='pt-BR';
-    document.title='Página não encontrada · Gabriel Belcastro';
-    document.querySelectorAll('[data-pt]').forEach(function(e){ e.textContent=e.getAttribute('data-pt'); });
+    function apply(l){
+      lang=l;
+      els.forEach(function(e){ e.textContent=(l==='pt')?e.getAttribute('data-pt'):e.getAttribute('data-en'); });
+      document.documentElement.lang=(l==='pt')?'pt-BR':'en';
+      document.title=(l==='pt')?'Página não encontrada · Gabriel Belcastro':'Page not found · Gabriel Belcastro';
+      document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.querySelector('.l-en').classList.toggle('on', l==='en'); b.querySelector('.l-pt').classList.toggle('on', l==='pt'); });
+      document.getElementById('nav').setAttribute('aria-label', l==='pt'?'Página':'Page');
+      try{ localStorage.setItem('lang',l); }catch(e){}
+    }
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click',function(){ apply(lang==='pt'?'en':'pt'); }); });
+    apply(lang);
   })();
 </script>
 </body>

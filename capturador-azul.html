@@ -15,231 +15,164 @@
 <meta property="og:image" content="https://gabrielbelcastro.labsaero.com/screenshots/capturador-azul-card.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
-    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
-    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
-    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
-    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:var(--ouro);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
-  h1,h2,h3,p,figure{margin:0}
-  img{max-width:100%;height:auto;display:block}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-  .wrap-l{max-width:1240px}
-  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
-  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.2px;text-decoration:none!important;line-height:1.2}
-  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important}
-  .btn-p:hover{background:var(--ouro-forte)}
-  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
-  .btn-s:hover{border-color:var(--txt-3)}
-
-  /* top band */
-  .band{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-  .band-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--txt-2)}
-  .back:hover{color:var(--txt);text-decoration:none}
-  .back svg{transition:transform .2s}
-  .back:hover svg{transform:translateX(-3px)}
-  .brand{display:flex;align-items:center;gap:10px;color:inherit}
-  .brand:hover{text-decoration:none}
-  .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.3px solid var(--ouro-forte);padding:2px;background:var(--fundo)}
-  .brand-name{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ouro);white-space:nowrap}
-  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:1px solid var(--linha);border-radius:999px;padding:5px 12px;color:var(--txt-3);cursor:pointer;font-family:inherit}
-  .lang .on{color:var(--txt)}
-
-  /* hero */
-  .hero{padding:56px 0 0}
-  .hero .rot{color:var(--ouro)}
-  .hero h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance;max-width:24ch}
-  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:4px 0}
-  .lead{font-size:clamp(16px,1.6vw,18px);color:var(--txt-2);max-width:52ch;text-wrap:pretty}
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-  .stat{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
-  .stat b{font-size:30px;font-weight:600;line-height:1;color:var(--txt-forte)}
-  .stat span{font-size:12.5px;color:var(--txt-3);line-height:1.45}
-
-  /* screenshots */
-  .shots{padding-top:48px}
-  .shot{overflow:hidden}
-  .shot img{width:100%;border-bottom:1px solid var(--linha);background:#fff}
-  .shot-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-  .shot-pair .shot img{border-bottom:1px solid var(--linha)}
-  .shot figcaption{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px}
-  .shot figcaption b{font-size:14.5px;font-weight:600;color:var(--txt)}
-  .shot figcaption span{font-size:14px;color:var(--txt-2);max-width:90ch}
-
-  /* sections */
-  .sec{padding-top:64px}
-  .stack{display:flex;flex-direction:column;gap:18px}
-  .sec-h{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
-  .sec-h h2{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance}
-  .sec-h p{color:var(--txt-2);max-width:70ch}
-  .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .item{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
-  .item h3{font-size:15px;font-weight:600;color:var(--txt)}
-  .item p{color:var(--txt-2);font-size:14px;text-wrap:pretty}
-  .item .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro)}
-
-  /* table */
-  .tb-wrap{overflow:hidden}
-  .tb{width:100%;border-collapse:collapse}
-  .tb th{text-align:left;padding:8px 14px;background:var(--sup-2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3);border-bottom:1px solid var(--linha)}
-  .tb td{padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 35%,transparent);font-size:14px;vertical-align:top;color:var(--txt-2)}
-  .tb tr:last-child td{border-bottom:none}
-  .tb td.w{color:var(--txt);font-weight:600;width:28%}
-
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chips span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--sup-3);border:1px solid color-mix(in srgb,var(--linha) 60%,transparent);color:var(--txt-2)}
-  .note{font-size:13px;color:var(--txt-3);max-width:54ch}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  footer{margin-top:72px;border-top:1px solid var(--linha);padding:22px 0 30px;font-size:12px;color:var(--txt-3)}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-  @media(max-width:900px){
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .g3{grid-template-columns:1fr}
-  }
-  @media(max-width:640px){
-    .shot-pair{grid-template-columns:1fr;gap:20px}
-    .wrap{padding:0 16px}
-    .band .brand-name{display:none}
-    .hero{padding-top:36px}
-    .sec{padding-top:48px}
-    .shots{padding-top:36px}
-    .stat b{font-size:26px}
-    .tb thead{display:none}
-    .tb tr{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 35%,transparent)}
-    .tb tr:last-child{border-bottom:0}
-    .tb td{padding:0;border:0;width:auto}
-    .tb td.w{width:auto}
-  }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back svg{transition:none}}
-  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
-  .back,.lang{min-height:24px}
-  footer a{display:inline-flex;align-items:center;min-height:24px}
-  @media(max-width:900px){
-    .band{transition:transform .2s}
-    .band.off{transform:translateY(-100%)}
-    .band:has(:focus-visible){transform:none}
-  }
-  @media(prefers-reduced-motion:reduce){.band{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="painel.css" />
+<link rel="stylesheet" href="interna.css" />
 <script defer src="medicao.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
-</defs></svg>
+<div class="lay">
 
-<nav class="band" aria-label="Page">
-  <div class="wrap band-in">
-    <a href="./#projetos" class="back"><svg width="18" height="18" aria-hidden="true"><use href="#i-left"/></svg><span data-pt="Voltar ao portfólio">Back to portfolio</span></a>
-    <a href="./" class="brand" aria-label="Gabriel Belcastro">
-      <img class="avatar" src="foto.jpg" alt="" width="32" height="32" />
-      <span class="brand-name">Gabriel Belcastro</span>
-    </a>
+<aside class="side">
+  <a class="brand" href="./">
+    <img class="avatar" src="foto.jpg" alt="Gabriel Belcastro" width="48" height="48" />
+    <span class="brand-name">Gabriel <span>Belcastro</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Page">
+    <a class="keep nav-back" href="./#projetos"><span class="nav-long" data-pt="Voltar ao portfólio">Back to portfolio</span><span class="nav-short" data-pt="Portfólio">Portfolio</span></a>
+    <a href="#busca" data-sec="busca"><span data-pt="A busca ao lado do painel">The search beside the panel</span></a>
+    <a href="#t-what" data-sec="t-what"><span data-pt="Seis trabalhos">Six jobs</span></a>
+    <a href="#t-team" data-sec="t-team"><span data-pt="Equipe e segurança">Team and security</span></a>
+    <a class="keep" href="./#contato"><span data-pt="Contato">Contact</span></a>
+  </nav>
+  <div class="side-foot">
+    <span class="where"><span data-pt="Desenvolvedor de Automação e IA">Automation and AI developer</span><br /><span data-pt="Rio de Janeiro, Brasil">Rio de Janeiro, Brazil</span></span>
     <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
   </div>
-</nav>
+</aside>
 
 <main>
-<header class="hero">
-  <div class="wrap stack" style="gap:16px">
-    <span class="rot" data-pt="Extensão do Chrome · usada pela equipe · projeto Domus">Chrome extension · used by the team · Domus project</span>
-    <h1 data-pt="Capturador Azul — Equipe">Capturador Azul — Team</h1>
-    <hr />
-    <p class="lead" data-pt="Uma extensão do Chrome que trabalha ao lado do site da Azul. Enquanto a pessoa da equipe faz a busca de voo, o painel lateral lê a busca, calcula o preço de cada trecho, compara Pontos + Dinheiro e mostra as contas do grupo. A conta é feita na hora, sem planilha e sem copiar número de uma tela para outra.">A Chrome extension that works beside the Azul website. While someone on the team runs a flight search, the side panel reads it, prices each leg, compares Points + Money and shows the group's accounts. The math happens on the spot, with no spreadsheet and no copying numbers between screens.</p>
-    <div class="stats">
-      <div class="card stat"><b class="num">1.106</b><span data-pt="versão no Chrome da equipe, pela Chrome Web Store (dez. 2026)">version on the team's Chrome, through the Chrome Web Store (Dec 2026)</span></div>
-      <div class="card stat"><b class="num">514</b><span data-pt="commits desde 5/10/2026">commits since Oct 5, 2026</span></div>
-      <div class="card stat"><b class="num">54</b><span data-pt="arquivos de teste automatizado no repositório">automated test files in the repository</span></div>
-      <div class="card stat"><b class="num">2</b><span data-pt="edições do mesmo código: a do dono e a da equipe, montada sem o que é só do dono">editions from one codebase: the owner's, and the team's, built without the owner-only parts</span></div>
+  <header class="in-intro section" id="topo">
+    <div class="in-copy">
+      <h1 data-pt="Capturador Azul, edição da equipe">Capturador Azul, team edition</h1>
+      <p class="in-subtitle" data-pt="Extensão do Chrome usada pela equipe da Domus">Chrome extension used by the Domus team</p>
+      <p class="in-lede" data-pt="A extensão fica ao lado do site da Azul. Durante a busca de voo, o painel lateral lê rota, datas, pontos e taxas, calcula o preço de cada trecho, compara Pontos + Dinheiro e mostra as contas do grupo. A equipe faz a conta na hora, sem planilha e sem copiar número entre telas.">The extension sits beside the Azul website. During a flight search, the side panel reads the route, dates, points and fees, prices each leg, compares Points + Money and shows the group's accounts. The team does the math on the spot, with no spreadsheet and no copying numbers between screens.</p>
     </div>
-  </div>
-</header>
-
-<section class="shots" aria-label="Screenshots">
-  <div class="wrap wrap-l stack" style="gap:28px">
-    <figure class="card shot">
-      <img src="screenshots/capturador-azul-busca.webp" alt="Azul flight search from Campinas to Recife with the Capturador Azul side panel open on the right, showing route, dates, points, fees and price per leg" width="1833" height="1006" />
-      <figcaption><b data-pt="A busca lida enquanto a pessoa trabalha">The search, read while the person works</b><span data-pt="À esquerda, a busca de verdade em voeazul.com.br (Campinas → Recife, sem login). À direita, o painel: origem, destino, datas, pontos e taxas da busca, e o preço por trecho calculado com o milheiro de venda.">On the left, the real search on voeazul.com.br (Campinas → Recife, signed out). On the right, the panel: origin, destination, dates, the search's points and fees, and the price per leg worked out from the sale rate per thousand points.</span></figcaption>
-    </figure>
-    <div class="shot-pair">
-    <figure class="card shot">
-      <img src="screenshots/capturador-azul-comparador-painel.webp" alt="Capturador Azul side panel after the Points + Money comparator finished, showing the chosen price for each leg and the formula" width="468" height="1006" loading="lazy" />
-      <figcaption><b data-pt="Comparador P+D: a opção mais barata em cada trecho">P+D comparator: the cheapest option on each leg</b><span data-pt="Um clique tira o desconto do titular, percorre as opções de Pontos + Dinheiro da página, fica na mais barata da ida e da volta e mostra a conta inteira, para quem for conferir.">One click removes the account-holder discount, walks through the page's Points + Money options, stays on the cheapest one for each leg and shows the whole formula for whoever checks it.</span></figcaption>
-    </figure>
-    <figure class="card shot">
-      <img src="screenshots/capturador-azul-contas-painel.webp" alt="Capturador Azul suppliers window listing the group's accounts with login, balance and cost, using sample data" width="468" height="1006" loading="lazy" />
-      <figcaption><b data-pt="As contas do grupo, só para consulta">The group's accounts, read-only</b><span data-pt="Login, titular, saldo, custo e observação de cada conta do grupo de quem entrou. Senha, cartão e extrato não fazem parte do que o grupo recebe.">Login, holder, balance, cost and note for each account in the signed-in person's group. Passwords, cards and statements are not part of what the group receives.</span></figcaption>
-    </figure>
+    <div class="ledger" aria-label="Numbers">
+      <div class="ledger-row"><b class="num">1.106</b><span data-pt="versão da equipe no Chrome, pela Chrome Web Store, em dezembro de 2026">team version in Chrome, through the Chrome Web Store, in December 2026</span></div>
+      <div class="ledger-row"><b class="num">514</b><span data-pt="commits desde 5 de outubro de 2026">commits since October 5, 2026</span></div>
+      <div class="ledger-row"><b class="num">54</b><span data-pt="arquivos de teste automatizado no repositório">automated test files in the repository</span></div>
+      <div class="ledger-row"><b class="num">2</b><span data-pt="edições do mesmo código: a completa do dono e a da equipe, montada sem as partes só do dono">editions from one codebase: the owner's complete edition and the team's, built without the owner-only parts</span></div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="sec" aria-labelledby="t-what">
-  <div class="wrap stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="O que ela faz">What it does</span>
+  <section class="section" id="busca" aria-labelledby="h-busca">
+    <figure class="wide-shot">
+      <a class="shot-link" href="screenshots/muse-azul-busca.webp"><picture><source media="(max-width:700px)" srcset="screenshots/muse-azul-busca-celular.webp" width="473" height="560" /><img src="screenshots/muse-azul-busca.webp" width="1833" height="1006" alt="Busca de voo da Azul de Campinas para Recife com o painel do Capturador Azul aberto à direita" /></picture></a>
+      <figcaption class="shot-cap">
+        <b id="h-busca" data-pt="A busca lida enquanto a pessoa trabalha">The search, read while the person works</b>
+        <span data-pt="A busca de verdade em voeazul.com.br, de Campinas para Recife, sem login. O painel ao lado traz origem, destino, datas, pontos e taxas da busca, e o preço por trecho calculado com o milheiro de venda.">The real search on voeazul.com.br, from Campinas to Recife, signed out. The panel beside it shows the search's origin, destination, dates, points and fees, and the price per leg worked out from the sale rate per thousand points.</span>
+        <span class="dark-note" data-pt="Painel com contas e números de exemplo, cores escurecidas para o portfólio.">Panel with sample accounts and numbers, colors darkened for the portfolio.</span>
+        <a class="open-full" href="screenshots/muse-azul-busca.webp"><span data-pt="Abrir a tela em tamanho cheio">Open the screen at full size</span></a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="t-what">
+    <div class="section-head">
       <h2 id="t-what" data-pt="Seis trabalhos que antes eram à mão">Six jobs that used to be manual</h2>
+      <p class="note" data-pt="O painel acompanha a busca e entrega a conta pronta para conferir.">The panel follows the search and delivers math that can be checked.</p>
     </div>
-    <div class="g3">
-      <div class="card item"><span class="k" data-pt="Registro">Record</span><h3 data-pt="Pontos e taxas de cada busca">Points and fees of every search</h3><p data-pt="O painel guarda, por aba, a rota, as datas, os pontos e as taxas que a página da Azul mostrou. Ninguém copia número de uma tela para outra.">The panel keeps, per tab, the route, dates, points and fees the Azul page showed. Nobody copies numbers from one screen to another.</p></div>
-      <div class="card item"><span class="k" data-pt="Preço">Price</span><h3 data-pt="Preço por trecho com a tabela do dia">Price per leg from the day's table</h3><p data-pt="O milheiro de venda vem da tabela de preços da agência, e o painel diz de quando ela é. A ida e a volta saem prontas, por pagante.">The sale rate comes from the agency's price table, and the panel says how recent it is. Outbound and return come out ready, per paying passenger.</p></div>
-      <div class="card item"><span class="k">P+D</span><h3 data-pt="Comparador Pontos + Dinheiro">Points + Money comparator</h3><p data-pt="Escolhe a combinação mais barata em cada trecho e tira sozinho o desconto do titular, que não vale quando o titular não viaja.">Picks the cheapest mix on each leg and removes the account-holder discount on its own, since it doesn't apply when the holder isn't flying.</p></div>
-      <div class="card item"><span class="k" data-pt="Contas">Accounts</span><h3 data-pt="Contas do grupo">Group accounts</h3><p data-pt="Cada pessoa vê só as contas do próprio grupo, atualizadas pelo serviço da equipe, sem poder editar.">Each person sees only their own group's accounts, refreshed from the team service, with no way to edit them.</p></div>
-      <div class="card item"><span class="k" data-pt="Passageiros">Passengers</span><h3 data-pt="Dados colados, lidos por IA, sem CPF">Pasted details, read by AI, without CPFs</h3><p data-pt="O texto com os passageiros é lido por IA no serviço da equipe. Antes de sair do computador, cada CPF vira um marcador, e o número só volta na hora de preencher a página.">The passenger text is read by AI on the team service. Before it leaves the computer, every CPF (Brazilian tax ID) becomes a placeholder, and the number only comes back when the page is filled in.</p></div>
-      <div class="card item"><span class="k" data-pt="Saídas">Outputs</span><h3 data-pt="Extratos, planilha e retorno">Statements, sheet and feedback</h3><p data-pt="Extrato para o cliente e para o fornecedor, linha pronta para a planilha, link do bilhete e um botão de retorno que manda print e contexto para quem mantém a extensão.">Statements for the customer and the supplier, a row ready for the spreadsheet, the ticket link, and a feedback button that sends a screenshot and context to whoever maintains the extension.</p></div>
-    </div>
-  </div>
-</section>
+    <div class="work-grid">
+      <ul class="jobs">
+        <li>
+          <h3 data-pt="Pontos e taxas de cada busca">Points and fees of every search</h3>
+          <p data-pt="O painel guarda, por aba, a rota, as datas, os pontos e as taxas que a página da Azul mostrou. Ninguém copia número de uma tela para outra.">The panel keeps, per tab, the route, dates, points and fees the Azul page showed. Nobody copies numbers from one screen to another.</p>
+        </li>
+        <li>
+          <h3 data-pt="Preço por trecho com a tabela do dia">Price per leg from the day's table</h3>
+          <p data-pt="O milheiro de venda vem da tabela de preços da agência, e o painel diz de quando ela é. A ida e a volta saem prontas, por pagante.">The sale rate comes from the agency's price table, and the panel says how recent it is. Outbound and return come out ready, per paying passenger.</p>
+        </li>
+        <li>
+          <h3 data-pt="Comparador Pontos + Dinheiro">Points + Money comparator</h3>
+          <p data-pt="Escolhe a combinação mais barata em cada trecho e tira sozinho o desconto do titular, que não vale quando o titular não viaja.">Picks the cheapest mix on each leg and removes the account-holder discount on its own, since it does not apply when the holder is not flying.</p>
+        </li>
+        <li>
+          <h3 data-pt="Contas do grupo">Group accounts</h3>
+          <p data-pt="Cada pessoa vê só as contas do próprio grupo, atualizadas pelo serviço da equipe, sem poder editar.">Each person sees only their own group's accounts, refreshed from the team service, with no way to edit them.</p>
+        </li>
+        <li>
+          <h3 data-pt="Dados colados, lidos por IA, sem CPF">Pasted details, read by AI, without CPFs</h3>
+          <p data-pt="O texto com os passageiros é lido por IA no serviço da equipe. Antes de sair do computador, cada CPF vira um marcador, e o número só volta na hora de preencher a página.">The passenger text is read by AI on the team service. Before it leaves the computer, every CPF (Brazilian tax ID) becomes a placeholder, and the number only comes back when the page is filled in.</p>
+        </li>
+        <li>
+          <h3 data-pt="Extratos, planilha e retorno">Statements, sheet and feedback</h3>
+          <p data-pt="Extrato para o cliente e para o fornecedor, linha pronta para a planilha, link do bilhete e um botão de retorno que manda print e contexto para quem mantém a extensão.">Statements for the customer and the supplier, a row ready for the spreadsheet, the ticket link, and a feedback button that sends a screenshot and context to whoever maintains the extension.</p>
+        </li>
+      </ul>
 
-<section class="sec" aria-labelledby="t-team">
-  <div class="wrap stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Segurança">Security</span>
+      <figure class="panel-shot">
+        <a class="shot-link" href="screenshots/muse-azul-comparador.webp"><img src="screenshots/muse-azul-comparador-conta.webp" width="468" height="590" loading="lazy" alt="Painel do Capturador Azul com preço por trecho, comparador Pontos + Dinheiro e a conta aberta" /></a>
+        <figcaption class="shot-cap">
+          <b data-pt="Comparador P+D: a opção mais barata em cada trecho">P+D comparator: the cheapest option on each leg</b>
+          <span data-pt="Um clique tira o desconto do titular, percorre as opções de Pontos + Dinheiro da página, fica na mais barata da ida e da volta e mostra a conta inteira, para quem for conferir.">One click removes the account-holder discount, walks through the page's Points + Money options, stays on the cheapest one for each leg and shows the whole formula for whoever checks it.</span>
+          <span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-team">
+    <div class="section-head">
       <h2 id="t-team" data-pt="Feita para uma equipe, sem espalhar credencial">Built for a team, without spreading credentials</h2>
-      <p data-pt="A edição da equipe é montada a partir do mesmo código, e o publicador recusa o pacote se encontrar nele algo que só o dono usa.">The team edition is built from the same code, and the publisher refuses the package if it finds anything only the owner uses.</p>
+      <p class="note" data-pt="A edição da equipe é montada a partir do mesmo código, e o publicador recusa o pacote se encontrar nele algo que só o dono usa.">The team edition is built from the same code, and the publisher refuses the package if it finds anything only the owner uses.</p>
     </div>
-    <div class="card tb-wrap">
-      <table class="tb">
-        <thead><tr><th data-pt="Ponto">Topic</th><th data-pt="Como funciona">How it works</th></tr></thead>
-        <tbody>
-          <tr><td class="w" data-pt="Acesso">Access</td><td data-pt="E-mail e senha por pessoa, com sessão de 30 dias.">E-mail and password per person, with a 30-day session.</td></tr>
-          <tr><td class="w" data-pt="O que o grupo recebe">What the group receives</td><td data-pt="Login, titular, saldo, custo e observação. Senha, cartão, validade, CVV, token e extrato ficam na máquina do dono.">Login, holder, balance, cost and note. Password, card, expiry, CVV, token and statement stay on the owner's machine.</td></tr>
-          <tr><td class="w" data-pt="Senha na edição da equipe">Password in the team edition</td><td data-pt="Só a que a pessoa digita naquela aba, guardada na memória do navegador. Nunca vai para o disco nem para o histórico.">Only the one the person types in that tab, kept in the browser's memory. It never goes to disk or to history.</td></tr>
-          <tr><td class="w" data-pt="Acesso revogado">Access revoked</td><td data-pt="A lista some da extensão e o painel avisa que a sessão terminou.">The list is wiped from the extension and the panel says the session has ended.</td></tr>
-          <tr><td class="w" data-pt="Distribuição">Distribution</td><td data-pt="Chrome Web Store, em lista privada.">Chrome Web Store, private listing.</td></tr>
-          <tr><td class="w" data-pt="Testes">Tests</td><td data-pt="54 arquivos de teste, testes de mutação e um roteiro de ponta a ponta num Chromium de teste com páginas falsas da Azul.">54 test files, mutation tests and an end-to-end script in a test Chromium with fake Azul pages.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="chips" aria-label="Stack">
-      <span>JavaScript</span><span>Chrome MV3</span><span data-pt="Painel lateral">Side panel</span><span>Node.js</span><span>Playwright</span><span>PHP</span><span>Claude Code</span>
-    </div>
-    <p class="note" data-pt="Uso interno da Domus; o código é privado. Nas imagens, a página da Azul é a busca pública de verdade, sem login. O painel é a versão 1.106 da edição da equipe, rodando num navegador de teste com contas e números de exemplo, e foi posto ao lado da página. Nenhum dado real de cliente, conta ou reserva aparece.">Internal Domus tool; the code is private. In the images, the Azul page is the real public search, signed out. The panel is version 1.106 of the team edition, running in a test browser with sample accounts and numbers, placed beside the page. No real customer, account or booking data appears.</p>
-    <div class="cta">
-      <a href="./#projetos" class="btn btn-p"><span data-pt="Ver os outros projetos">See the other projects</span><svg width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></a>
-      <a href="./#contato" class="btn btn-s" data-pt="Falar comigo">Get in touch</a>
-    </div>
-  </div>
-</section>
-</main>
+    <div class="security-grid">
+      <div>
+        <div class="table-wrap">
+          <table class="tb security-table">
+            <thead><tr><th data-pt="Ponto">Topic</th><th data-pt="Como funciona">How it works</th></tr></thead>
+            <tbody>
+              <tr><td data-pt="Acesso">Access</td><td data-pt="E-mail e senha por pessoa, com sessão de 30 dias.">E-mail and password per person, with a 30-day session.</td></tr>
+              <tr><td data-pt="O que o grupo recebe">What the group receives</td><td data-pt="Login, titular, saldo, custo e observação. Senha, cartão, validade, CVV, token e extrato ficam na máquina do dono.">Login, holder, balance, cost and note. Password, card, expiry, CVV, token and statement stay on the owner's machine.</td></tr>
+              <tr><td data-pt="Senha na edição da equipe">Password in the team edition</td><td data-pt="Só a que a pessoa digita naquela aba, guardada na memória do navegador. Nunca vai para o disco nem para o histórico.">Only the one the person types in that tab, kept in the browser's memory. It never goes to disk or to history.</td></tr>
+              <tr><td data-pt="Acesso revogado">Access revoked</td><td data-pt="A lista some da extensão e o painel avisa que a sessão terminou.">The list is wiped from the extension and the panel says the session has ended.</td></tr>
+              <tr><td data-pt="Distribuição">Distribution</td><td data-pt="Chrome Web Store, em lista privada.">Chrome Web Store, private listing.</td></tr>
+              <tr><td data-pt="Testes">Tests</td><td data-pt="54 arquivos de teste, testes de mutação e um roteiro de ponta a ponta num Chromium de teste com páginas falsas da Azul.">54 test files, mutation tests and an end-to-end script in a test Chromium with fake Azul pages.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tech-row" aria-label="Stack">
+          <li>JavaScript</li>
+          <li>Chrome MV3</li>
+          <li data-pt="Painel lateral">Side panel</li>
+          <li>Node.js</li>
+          <li>Playwright</li>
+          <li>PHP</li>
+          <li>Claude Code</li>
+        </ul>
+        <p class="note-block" data-pt="Uso interno da Domus; o código é privado. Nas imagens, a página da Azul é a busca pública de verdade, sem login. O painel é a versão 1.106 da edição da equipe, rodando num navegador de teste com contas e números de exemplo, e foi posto ao lado da página. Nenhum dado real de cliente, conta ou reserva aparece.">Internal Domus tool; the code is private. In the images, the Azul page is the real public search, signed out. The panel is version 1.106 of the team edition, running in a test browser with sample accounts and numbers, placed beside the page. No real customer, account or booking data appears.</p>
+      </div>
 
-<footer>
-  <div class="wrap"><span>© 2026 Gabriel Belcastro</span><a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a><a href="./">gabrielbelcastro.labsaero.com</a></div>
-</footer>
+      <figure class="panel-shot">
+        <a class="shot-link" href="screenshots/muse-azul-contas.webp"><img src="screenshots/muse-azul-contas.webp" width="452" height="729" loading="lazy" alt="Lista de contas da equipe no Capturador Azul, com login, saldo, custo e observação de exemplo" /></a>
+        <figcaption class="shot-cap">
+          <b data-pt="As contas do grupo, só para consulta">The group's accounts, read-only</b>
+          <span data-pt="Login, titular, saldo, custo e observação de cada conta do grupo de quem entrou. Senha, cartão e extrato não fazem parte do que o grupo recebe.">Login, holder, balance, cost and note for each account in the signed-in person's group. Passwords, cards and statements are not part of what the group receives.</span>
+          <span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="contact in-contact section" aria-labelledby="h-contact">
+    <div class="l">
+      <h2 id="h-contact" data-pt="Falar comigo">Get in touch</h2>
+      <span data-pt="Outros sistemas estão na página principal do portfólio.">Other systems are on the portfolio home page.</span>
+    </div>
+    <div class="row-btns">
+      <a class="btn btn-p" href="./#projetos"><span data-pt="Ver os outros projetos">See the other projects</span></a>
+      <a class="btn btn-s" href="./#contato"><span data-pt="Contato">Contact</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Gabriel Belcastro</span>
+    <a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a>
+    <a href="./">gabrielbelcastro.labsaero.com</a>
+  </footer>
+</main>
+</div>
 
 <script>
   (function(){
@@ -257,19 +190,22 @@
         b.querySelector('.l-en').classList.toggle('on', l==='en');
         b.querySelector('.l-pt').classList.toggle('on', l==='pt');
       });
+      document.getElementById('nav').setAttribute('aria-label', l==='pt'?'Página':'Page');
       try{ localStorage.setItem('lang',l); }catch(e){}
     }
     document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click',function(){ apply(lang==='pt'?'en':'pt'); }); });
     apply(lang);
 
-    // phone: the bar hides going down and comes back going up
-    var bar=document.querySelector('.band'), lastY=window.scrollY;
-    window.addEventListener('scroll', function(){
-      var y=window.scrollY;
-      if(Math.abs(y-lastY)<6) return;
-      bar.classList.toggle('off', y>lastY && y>120);
-      lastY=y;
-    }, {passive:true});
+    var links=document.querySelectorAll('.nav a[data-sec]');
+    function mark(id){ links.forEach(function(l){ var on=l.dataset.sec===id; l.classList.toggle('on', on); if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current'); }); }
+    function onScroll(){
+      var y=window.innerHeight*0.35, best='busca', bestTop=-Infinity;
+      links.forEach(function(l){ var el=document.getElementById(l.dataset.sec); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=y && t>bestTop+8){ best=l.dataset.sec; bestTop=t; } });
+      mark(best);
+    }
+    var tick=false;
+    window.addEventListener('scroll', function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; onScroll(); }); } }, {passive:true});
+    onScroll();
   })();
 </script>
 </body>

@@ -15,249 +15,148 @@
 <meta property="og:image" content="https://gabrielbelcastro.labsaero.com/screenshots/central-ultima.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,call,desktop_windows,lock,mail,subtitles&display=block" rel="stylesheet" />
-<style>
-  :root{
-    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
-    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
-    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
-    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
-    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--ouro);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
-  h1,h2,h3,p{margin:0}
-  .ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-smoothing:antialiased;width:1em;overflow:hidden;flex-shrink:0}
-  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
-  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.05)}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-family:var(--f-sans);font-weight:600;font-size:13px;letter-spacing:.2px;cursor:pointer;text-decoration:none!important;line-height:1.2}
-  .btn .ms{font-size:18px}
-  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important;border:none}
-  .btn-p:hover{background:var(--ouro-forte)}
-  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
-  .btn-s:hover{border-color:var(--txt-3)}
-  .selo{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
-  .s-ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
-  .s-at{background:color-mix(in srgb,var(--atencao) 12%,transparent);color:var(--atencao)}
-  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-  .h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--txt)}
-  .h3 .ms{color:var(--ouro)}
-
-  /* page */
-  .wrap{max-width:1120px;margin:0 auto;padding:18px 32px 40px;display:flex;flex-direction:column;gap:32px}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--linha)}
-  .back{display:inline-flex;align-items:center;gap:8px;color:var(--txt-2);font-size:13px;font-weight:500}
-  .back .ms{font-size:18px;color:var(--ouro)}
-  .back:hover{color:var(--txt);text-decoration:none}
-  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:0;padding:4px 0;color:var(--txt-3);cursor:pointer;font-family:inherit}
-  .lang .on{color:var(--txt)}
-
-  .hero{display:flex;flex-direction:column;gap:14px;max-width:780px}
-  .hero .rot{color:var(--ouro)}
-  .hero h1{font-family:var(--f-display);font-weight:600;font-size:38px;line-height:1.15;letter-spacing:.02em;text-wrap:balance}
-  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:0}
-  .hero p{font-size:17px;line-height:1.6;color:var(--txt-2);max-width:52ch}
-  .note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:13px;color:var(--txt-2)}
-  .note .ms{color:var(--ouro);font-size:18px;margin-top:1px}
-
-  .sec-h{display:flex;flex-direction:column;gap:6px}
-  .sec-h h2{font-family:var(--f-display);font-weight:600;font-size:24px;letter-spacing:.02em}
-  .sec-h p{color:var(--txt-2);max-width:70ch}
-
-  /* call */
-  .call{padding:24px;display:flex;flex-direction:column;gap:16px}
-  .player{display:flex;align-items:center;gap:14px;background:var(--sup-2);border:1px solid var(--linha);border-radius:8px;padding:12px 14px}
-  .play{width:44px;height:44px;border-radius:50%;background:var(--ouro);color:var(--sobre-ouro);border:0;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
-  .play:hover{background:var(--ouro-forte)}
-  .play .i-pause,.player.playing .i-play{display:none}
-  .player.playing .i-pause{display:block}
-  .wave-box{flex:1;min-width:0}
-  .wave{display:flex;align-items:center;gap:2px;height:38px;cursor:pointer;touch-action:none}
-  .wave span{flex:1;min-width:2px;border-radius:2px;background:color-mix(in srgb,var(--txt-3) 45%,transparent)}
-  .wave span.on{background:var(--ouro)}
-  .times{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--txt-3);margin-top:4px}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--txt-3)}
-  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ouro);margin-right:6px}
-  .legend i.ag{background:var(--info)}
-  .tr{display:flex;flex-direction:column;gap:2px;border:1px solid var(--linha);border-radius:8px;background:var(--sup-2);padding:8px}
-  .tr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 8px 8px;flex-wrap:wrap}
-  .ln{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;width:100%;text-align:left;font:inherit;color:var(--txt-2);background:none;border:0;border-left:2px solid var(--ouro);border-radius:0 6px 6px 0;padding:8px 10px;cursor:pointer}
-  .ln.ag{border-left-color:var(--info)}
-  .ln:hover{background:var(--sup-3)}
-  .ln.now{background:var(--sup-3);color:var(--txt)}
-  .ln .t{font-family:var(--f-mono);font-size:12px;color:var(--ouro);padding-top:1px}
-  .ln.ag .t{color:var(--info)}
-  .ln b{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--txt-3);margin-bottom:2px}
-
-  /* screens */
-  .steps{display:flex;flex-direction:column;gap:20px}
-  .step{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;padding:20px;align-items:start}
-  .step .txt{display:flex;flex-direction:column;gap:10px;position:sticky;top:16px}
-  .step .n{font-family:var(--f-mono);font-size:12px;color:var(--ouro)}
-  .step h3{font-size:17px;font-weight:600;color:var(--txt)}
-  .step p{color:var(--txt-2)}
-  .step .img{display:block;border:1px solid var(--linha);border-radius:6px;overflow:hidden;background:#fff}
-  .step .img img{display:block;width:100%;height:auto}
-  .step.tall .img{max-width:380px}
-  .step.mid .img{max-width:620px}
-
-  details.tr-d summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--linha);border-radius:8px;background:var(--sup-2);font-weight:600;font-size:13px;color:var(--txt)}
-  details.tr-d summary::-webkit-details-marker{display:none}
-  details.tr-d[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
-  details.tr-d .tr{border-top:0;border-radius:0 0 8px 8px}
-  .step.mid .img{max-width:620px}
-  .facts{width:100%;border-collapse:collapse}
-  .facts th{text-align:left;padding:7px 14px;background:var(--sup-2);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3);border-bottom:1px solid var(--linha)}
-  .facts td{padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--linha) 30%,transparent);font-size:13px;vertical-align:top;color:var(--txt-2)}
-  .facts td:first-child{font-weight:600;color:var(--txt);white-space:nowrap}
-  .facts tr:last-child td{border-bottom:none}
-
-  .cta{background:var(--sup-3);border:1px solid var(--linha);border-radius:8px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .cta h2{font-family:var(--f-display);font-weight:600;font-size:24px;letter-spacing:.02em}
-  .cta p{color:var(--txt-2);margin-top:6px}
-  .row-btns{display:flex;gap:10px;flex-wrap:wrap}
-  footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--txt-3)}
-
-  @media(max-width:900px){
-    .wrap{padding:16px 16px 32px;gap:24px}
-    .hero h1{font-size:28px}
-    .hero p{font-size:15px}
-    .step{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}
-    .step .txt{position:static}
-    .step.tall .img{max-width:300px}
-    .call{padding:16px}
-    .cta{padding:20px}
-  }
-  @media(max-width:600px){
-    .ln{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px}
-    .facts td:first-child{white-space:normal}
-  }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
-  .back,.lang{min-height:24px}
-  footer a{display:inline-flex;align-items:center;min-height:24px}
-  @media(prefers-reduced-motion:no-preference){details.tr-d[open] > :not(summary){animation:abre .25s ease}}
-  @keyframes abre{from{opacity:0;transform:translateY(-4px)}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="painel.css" />
+<link rel="stylesheet" href="interna.css" />
 <script defer src="medicao.js"></script>
 </head>
 <body>
-<div class="wrap">
+<div class="lay">
 
-  <div class="bar">
-    <a class="back" href="./#projetos"><span class="ms" aria-hidden="true">arrow_back</span><span data-pt="Voltar ao portfólio">Back to portfolio</span></a>
-    <button class="lang" type="button" data-lang-btn aria-label="Idioma / Language"><span class="l-en">EN</span><span aria-hidden="true">/</span><span class="l-pt">PT</span></button>
+<aside class="side">
+  <a class="brand" href="./">
+    <img class="avatar" src="foto.jpg" alt="Gabriel Belcastro" width="48" height="48" />
+    <span class="brand-name">Gabriel <span>Belcastro</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Page">
+    <a class="keep nav-back" href="./#projetos"><span class="nav-long" data-pt="Voltar ao portfólio">Back to portfolio</span><span class="nav-short" data-pt="Portfólio">Portfolio</span></a>
+    <a href="#ligacao" data-sec="ligacao"><span data-pt="Ligação de teste">Test call</span></a>
+    <a href="#caminho" data-sec="caminho"><span data-pt="Caminho do pedido">Path of a request</span></a>
+    <a class="keep" href="./#contato"><span data-pt="Contato">Contact</span></a>
+  </nav>
+  <div class="side-foot">
+    <span class="where"><span data-pt="Desenvolvedor de Automação e IA">Automation and AI developer</span><br /><span data-pt="Rio de Janeiro, Brasil">Rio de Janeiro, Brazil</span></span>
+    <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
   </div>
+</aside>
 
-  <header class="hero">
-    <span class="rot" data-pt="Central de atendimento · Domus">Call center · Domus</span>
-    <h1 data-pt="Do pedido à ligação resolvida">From request to resolved call</h1>
-    <hr />
-    <p data-pt="A Clara é uma voz de IA que liga para a companhia aérea, espera na linha e pede o reembolso da taxa de quem não embarcou. O Lucas recebe os pedidos numa fila e acompanha cada um até o fim.">Clara is an AI voice that calls the airline, waits on the line and claims the boarding-fee refund for no-show passengers. Lucas gets the requests in a queue and follows each one to the end.</p>
+<main>
+  <header class="in-intro section" id="topo">
+    <div class="in-copy">
+      <h1 data-pt="Do pedido à ligação resolvida">From request to resolved call</h1>
+      <p class="in-subtitle" data-pt="Central de atendimento da Domus">Domus call center</p>
+      <p class="in-lede" data-pt="A Clara, voz de IA da Domus, liga para a companhia aérea, espera na linha e pede a taxa de embarque de quem não embarcou. O Lucas recebe cada pedido numa fila e acompanha o caso até o resultado entrar na planilha.">Clara, Domus's AI voice, calls the airline, waits on the line and claims the boarding fee for a passenger who did not fly. Lucas receives each request in a queue and follows the case until the result reaches the spreadsheet.</p>
+    </div>
+
+    <section class="clara-panel call-panel section" id="ligacao" aria-labelledby="h-call">
+      <h2 id="h-call" data-pt="Uma ligação de teste">A test call</h2>
+      <p class="call-intro" data-pt="Ligação de teste com atendente simulado por IA. Dura 1 min 42 s e trata de uma taxa de R$ 71,06. Clique numa fala para ouvir a partir dela.">A test call with an AI-simulated agent. It lasts 1 min 42 s and covers a fee of R$71.06. Click a line to listen from there.</p>
+      <div class="player" id="player">
+        <button class="play" id="playBtn" type="button" aria-label="Play the call">
+          <svg class="i-play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+        </button>
+        <div class="wave-box">
+          <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Call position" aria-valuemin="0" aria-valuemax="102" aria-valuenow="0" aria-valuetext="0:00"></div>
+          <div class="times"><span id="tCur">0:00</span><span id="tDur">1:42</span></div>
+        </div>
+        <audio id="audio" preload="metadata" src="audio/clara-ligacao-de-teste.mp3"></audio>
+      </div>
+      <div class="legend">
+        <span><i aria-hidden="true"></i><span data-pt="Clara (voz de IA)">Clara (AI voice)</span></span>
+        <span><i class="ag" aria-hidden="true"></i><span data-pt="Atendente simulado">Simulated agent</span></span>
+      </div>
+      <details class="log">
+        <summary><span data-pt="Ver a transcrição em português">Show the transcript in Portuguese</span></summary>
+        <div class="tr-lines" id="tr">
+          <button class="ln" type="button" data-t="0"><span class="t">0:00</span><span><b>Clara</b>Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.</span></button>
+          <button class="ln ag" type="button" data-t="5"><span class="t">0:05</span><span><b>Azul</b>Tudo bem, Clara? Me passa, por gentileza, o código da reserva?</span></button>
+          <button class="ln" type="button" data-t="12"><span class="t">0:12</span><span><b>Clara</b>T de tatu, S de sapo, T de tatu, R de rato, B de bola, O de olho.</span></button>
+          <button class="ln ag" type="button" data-t="19"><span class="t">0:19</span><span><b>Azul</b>Só um momento, por favor.</span></button>
+          <button class="ln ag" type="button" data-t="22"><span class="t">0:22</span><span><b>Azul</b>Localizei, reserva da Leila Rangel, voo AD 4021, Campinas para Recife, não embarcada. Você quer o cancelamento com reembolso da taxa de embarque, é isso?</span></button>
+          <button class="ln" type="button" data-t="38"><span class="t">0:38</span><span><b>Clara</b>Confirmo, sim.</span></button>
+          <button class="ln ag" type="button" data-t="39"><span class="t">0:39</span><span><b>Azul</b>Certo. Então eu faço o cancelamento sem devolução dos pontos, e a taxa de embarque, no valor de R$ 71,06, é estornada no mesmo cartão de crédito usado na compra, em até duas faturas. Posso dar andamento?</span></button>
+          <button class="ln" type="button" data-t="59"><span class="t">0:59</span><span><b>Clara</b>Positivo. Pode prosseguir com o cancelamento, sem os pontos de volta, só com a devolução da taxa de embarque, setenta e um reais e seis centavos, na forma de pagamento original.</span></button>
+          <button class="ln ag" type="button" data-t="69"><span class="t">1:09</span><span><b>Azul</b>Prontinho. Cancelamento realizado e estorno solicitado. Posso ajudar em algo mais?</span></button>
+          <button class="ln" type="button" data-t="77"><span class="t">1:17</span><span><b>Clara</b>Não, só isso. Ficam os setenta e um reais e seis centavos na forma de pagamento original, em até duas faturas, protocolo L A Z C, três três zero quatro, um nove seis sete. Obrigada, Luís, e tenha uma ótima tarde.</span></button>
+          <button class="ln ag" type="button" data-t="91"><span class="t">1:31</span><span><b>Azul</b>Eu que agradeço, Clara. A Azul agradece o seu contato. Tenha uma boa tarde.</span></button>
+          <button class="ln" type="button" data-t="99"><span class="t">1:39</span><span><b>Clara</b>Obrigada, tchau.</span></button>
+        </div>
+      </details>
+    </section>
   </header>
 
-  <section class="steps" aria-labelledby="h-steps">
-    <div class="sec-h">
+  <section class="section" id="caminho" aria-labelledby="h-steps">
+    <div class="section-head">
       <h2 id="h-steps" data-pt="O caminho de um pedido">The path of a request</h2>
+      <p class="note" data-pt="Cinco passos, do pedido escolhido ao resultado na planilha.">Five steps, from the picked request to the result in the spreadsheet.</p>
     </div>
-    <article class="card step">
-      <div class="txt">
-        <span class="n">01</span>
-        <h3 data-pt="O pedido é escolhido">The request is picked</h3>
-        <p data-pt="A lista de no-shows vem da planilha. Só o localizador, o prazo, a taxa e os pontos.">The no-show list comes from the spreadsheet. Only the booking code, deadline, fee and points.</p>
-      </div>
-    </article>
-    <article class="card step mid">
-      <div class="txt">
-        <span class="n">02</span>
-        <h3 data-pt="Enviado ao Lucas">Sent to Lucas</h3>
-        <p data-pt="O supervisor clica em &quot;Mandar ao Lucas&quot;. Ele recebe um WhatsApp com o localizador e o link da página dele.">The supervisor clicks &quot;Send to Lucas&quot;. He gets a WhatsApp with the code and the link to his page.</p>
-      </div>
-      <a class="img" href="screenshots/central-fila-do-lucas.webp"><img src="screenshots/central-fila-do-lucas.webp" width="1121" height="978" loading="lazy" alt="Aba Atendimentos: fila do Lucas com pedidos de teste TSTAAA, TSTBBB e TSTCCC" /></a>
-    </article>
-    <article class="card step mid">
-      <div class="txt">
-        <span class="n">03</span>
-        <h3 data-pt="Fila, uma ligação por vez">Queue, one call at a time</h3>
-        <p data-pt="Ocupado? O pedido espera na fila e entra quando o anterior acaba. Só uma página liga por vez. As outras só veem a fila.">Busy? The request waits in line and enters when the last one is done. Only one page can call. Any other sees the queue.</p>
-      </div>
-      <a class="img" href="screenshots/central-pagina-do-lucas.webp"><img src="screenshots/central-pagina-do-lucas.webp" width="1350" height="960" loading="lazy" alt="Página do atendente com a vez de ligar e a fila de dois pedidos de teste" /></a>
-    </article>
-    <article class="card step">
-      <div class="txt">
-        <span class="n">04</span>
-        <h3 data-pt="Confere e liga">Check, then call</h3>
-        <p data-pt="No toque em &quot;Ligar&quot; o app confere a planilha de novo. Não compensa mais? Não disca. Se compensa, a Clara espera na linha e fala com a atendente. Áudio e transcrição ficam salvos.">On &quot;Call&quot; the app re-checks the spreadsheet. No longer worth it? It does not dial. Otherwise Clara waits on the line and talks to the agent. Audio and transcript are saved.</p>
-      </div>
-      <a class="img" href="screenshots/central-em-ligacao.webp"><img src="screenshots/central-em-ligacao.webp" width="1600" height="1000" loading="lazy" alt="Tela em chamada com cronômetro, localizador e gravação" /></a>
-    </article>
-    <article class="card step">
-      <div class="txt">
-        <span class="n">05</span>
-        <h3 data-pt="Resolvido">Resolved</h3>
-        <p data-pt="O Lucas marca o resultado: aceito, recusado ou divergência. O app grava protocolo, valor e pontos na planilha. O pedido sai da fila e entra o próximo.">Lucas marks the result: accepted, refused or mismatch. The app writes protocol, amount and points to the spreadsheet. The request leaves the queue and the next one enters.</p>
-      </div>
-      <a class="img" href="screenshots/central-ultima.webp"><img src="screenshots/central-ultima.webp" width="1600" height="1000" loading="lazy" alt="Última ligação com duração, espera e gravação dos dois lados" /></a>
-    </article>
+
+    <div class="path-grid">
+      <article class="step s1">
+        <div class="step-head"><span class="step-n">1</span><h3 data-pt="O pedido é escolhido">The request is picked</h3></div>
+        <p data-pt="A lista de no-shows vem da planilha. Ela entrega só quatro dados de cada pedido.">The no-show list comes from the spreadsheet. It provides only four details for each request.</p>
+        <ul class="fields">
+          <li data-pt="Localizador">Booking code</li>
+          <li data-pt="Prazo">Deadline</li>
+          <li data-pt="Taxa">Fee</li>
+          <li data-pt="Pontos">Points</li>
+        </ul>
+      </article>
+
+      <article class="step s2">
+        <div class="step-head"><span class="step-n">2</span><h3 data-pt="Enviado ao Lucas">Sent to Lucas</h3></div>
+        <p data-pt="O supervisor clica em &quot;Mandar ao Lucas&quot;. O Lucas recebe um WhatsApp com o localizador e o link da página dele.">The supervisor clicks &quot;Send to Lucas&quot;. Lucas gets a WhatsApp message with the booking code and the link to his page.</p>
+        <figure>
+          <a class="shot-link" href="screenshots/muse-central-fila.webp"><img src="screenshots/muse-central-fila.webp" width="1121" height="978" loading="lazy" alt="Fila do Lucas com pedidos de teste TSTAAA, TSTBBB e TSTCCC, valores, pontos e situação de cada um" /></a>
+          <figcaption class="shot-cap" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</figcaption>
+        </figure>
+      </article>
+
+      <aside class="path-note">
+        <h3 data-pt="Dados de teste e código privado">Test data and private code</h3>
+        <p data-pt="O código é privado. As telas rodam com dados de teste: os pedidos TST e a passageira são fictícios. O CPF vem do cofre e nunca aparece na tela.">The code is private. The screens run with test data: the TST requests and the passenger are made up. The tax ID comes from the vault and never appears on screen.</p>
+      </aside>
+
+      <article class="step s3">
+        <div class="step-head"><span class="step-n">3</span><h3 data-pt="Fila, uma ligação por vez">Queue, one call at a time</h3></div>
+        <p data-pt="O pedido espera na fila e entra quando o anterior acaba. Só uma página liga por vez. As outras páginas mostram a fila.">The request waits in the queue and enters when the previous one ends. Only one page calls at a time. The other pages show the queue.</p>
+        <figure>
+          <a class="shot-link" href="screenshots/muse-central-pagina.webp"><img src="screenshots/muse-central-pagina.webp" width="838" height="866" loading="lazy" alt="Página do Lucas com a vez de ligar, o localizador TSTAAA e a fila de pedidos" /></a>
+          <figcaption class="shot-cap" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</figcaption>
+        </figure>
+      </article>
+
+      <article class="step s4">
+        <div class="step-head"><span class="step-n">4</span><h3 data-pt="Confere e liga">Check, then call</h3></div>
+        <p data-pt="No toque em &quot;Ligar&quot;, o aplicativo confere a planilha de novo. Se o pedido não compensa mais, ele não disca. Se compensa, a Clara espera na linha e fala com a atendente. O áudio e a transcrição ficam salvos.">When &quot;Call&quot; is tapped, the app checks the spreadsheet again. If the request is no longer worth it, it does not dial. If it is, Clara waits on the line and talks to the agent. The audio and transcript are saved.</p>
+        <figure>
+          <a class="shot-link" href="screenshots/muse-central-ligacao.webp"><img src="screenshots/muse-central-ligacao.webp" width="834" height="724" loading="lazy" alt="Ligação em andamento para a Azul, com cronômetro, localizador e gravação dos dois lados" /></a>
+          <figcaption class="shot-cap" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</figcaption>
+        </figure>
+      </article>
+
+      <article class="step s5">
+        <div>
+          <div class="step-head"><span class="step-n">5</span><h3 data-pt="Resolvido">Resolved</h3></div>
+          <p data-pt="O Lucas marca o resultado: aceito, recusado ou divergência. O aplicativo grava protocolo, valor e pontos na planilha. O pedido sai da fila e o próximo entra.">Lucas marks the result: accepted, refused or mismatch. The app writes the protocol, amount and points to the spreadsheet. The request leaves the queue and the next one enters.</p>
+        </div>
+        <figure>
+          <a class="shot-link" href="screenshots/muse-central-ultima.webp"><img src="screenshots/muse-central-ultima.webp" width="834" height="654" loading="lazy" alt="Última ligação guardada, com duração, tempo de espera e gravação dos dois lados" /></a>
+          <figcaption class="shot-cap" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</figcaption>
+        </figure>
+      </article>
+    </div>
   </section>
 
-  <section class="card call" aria-labelledby="h-call">
-    <div class="sec-h">
-      <h2 id="h-call" class="h3"><span class="ms" aria-hidden="true">call</span><span data-pt="Uma ligação de teste">A test call</span></h2>
-      <p data-pt="1 min 42 s, com atendente simulada por IA. Clique numa fala para ouvir dali.">1 min 42 s, with an AI-simulated agent. Click a line to listen from there.</p>
-    </div>
-    <div class="player" id="player">
-      <button class="play" id="playBtn" type="button" aria-label="Play the call">
-        <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
-        <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
-      </button>
-      <div class="wave-box">
-        <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Call position" aria-valuemin="0" aria-valuemax="102" aria-valuenow="0" aria-valuetext="0:00"></div>
-        <div class="times"><span id="tCur">0:00</span><span id="tDur">1:42</span></div>
-      </div>
-      <audio id="audio" preload="metadata" src="audio/clara-ligacao-de-teste.mp3"></audio>
-    </div>
-    <div class="legend">
-      <span><i aria-hidden="true"></i><span data-pt="Clara (voz de IA)">Clara (AI voice)</span></span>
-      <span><i class="ag" aria-hidden="true"></i><span data-pt="Atendente simulado">Simulated agent</span></span>
-    </div>
-    <details class="tr-d">
-      <summary><span class="h3"><span class="ms" aria-hidden="true">subtitles</span><span data-pt="Ver a transcrição">Show the transcript</span></span><span class="selo s-at" data-pt="em português">in Portuguese</span></summary>
-    <div class="tr" id="tr">
-      <button class="ln" type="button" data-t="0"><span class="t">0:00</span><span><b>Clara</b>Oi, boa tarde. Meu nome é Clara e eu quero pedir a taxa de embarque de um no-show.</span></button>
-      <button class="ln ag" type="button" data-t="5"><span class="t">0:05</span><span><b>Azul</b>Tudo bem, Clara? Me passa, por gentileza, o código da reserva?</span></button>
-      <button class="ln" type="button" data-t="12"><span class="t">0:12</span><span><b>Clara</b>T de tatu, S de sapo, T de tatu, R de rato, B de bola, O de olho.</span></button>
-      <button class="ln ag" type="button" data-t="19"><span class="t">0:19</span><span><b>Azul</b>Só um momento, por favor.</span></button>
-      <button class="ln ag" type="button" data-t="22"><span class="t">0:22</span><span><b>Azul</b>Localizei, reserva da Leila Rangel, voo AD 4021, Campinas para Recife, não embarcada. Você quer o cancelamento com reembolso da taxa de embarque, é isso?</span></button>
-      <button class="ln" type="button" data-t="38"><span class="t">0:38</span><span><b>Clara</b>Confirmo, sim.</span></button>
-      <button class="ln ag" type="button" data-t="39"><span class="t">0:39</span><span><b>Azul</b>Certo. Então eu faço o cancelamento sem devolução dos pontos, e a taxa de embarque, no valor de R$ 71,06, é estornada no mesmo cartão de crédito usado na compra, em até duas faturas. Posso dar andamento?</span></button>
-      <button class="ln" type="button" data-t="59"><span class="t">0:59</span><span><b>Clara</b>Positivo. Pode prosseguir com o cancelamento, sem os pontos de volta, só com a devolução da taxa de embarque, setenta e um reais e seis centavos, na forma de pagamento original.</span></button>
-      <button class="ln ag" type="button" data-t="69"><span class="t">1:09</span><span><b>Azul</b>Prontinho. Cancelamento realizado e estorno solicitado. Posso ajudar em algo mais?</span></button>
-      <button class="ln" type="button" data-t="77"><span class="t">1:17</span><span><b>Clara</b>Não, só isso. Ficam os setenta e um reais e seis centavos na forma de pagamento original, em até duas faturas, protocolo L A Z C, três três zero quatro, um nove seis sete. Obrigada, Luís, e tenha uma ótima tarde.</span></button>
-      <button class="ln ag" type="button" data-t="91"><span class="t">1:31</span><span><b>Azul</b>Eu que agradeço, Clara. A Azul agradece o seu contato. Tenha uma boa tarde.</span></button>
-      <button class="ln" type="button" data-t="99"><span class="t">1:39</span><span><b>Clara</b>Obrigada, tchau.</span></button>
-    </div>
-    </details>
-  </section>
-
-  <div class="card note">
-    <span class="ms" aria-hidden="true">lock</span>
-    <span data-pt="O código é privado. As telas rodam com dados de teste: os pedidos TST e a passageira são fictícios. O CPF vem do cofre e nunca aparece na tela.">The code is private. The screens run with test data: the TST requests and the passenger are made up. The tax ID comes from the vault and is never shown.</span>
-  </div>
-
-  <section class="cta">
-    <div>
-      <h2 data-pt="Quer conversar?">Want to talk?</h2>
-      <p data-pt="Estou buscando vaga remota como desenvolvedor de automação e IA.">I am looking for a remote role as an automation and AI developer.</p>
+  <section class="contact in-contact section" aria-labelledby="h-contact">
+    <div class="l">
+      <h2 id="h-contact" data-pt="Quer conversar?">Want to talk?</h2>
+      <span data-pt="Estou buscando vaga remota como desenvolvedor de automação e IA.">I am looking for a remote role as an automation and AI developer.</span>
     </div>
     <div class="row-btns">
-      <a class="btn btn-p" href="./#contato"><span class="ms" aria-hidden="true">mail</span><span data-pt="Contato">Contact</span></a>
-      <a class="btn btn-s" href="./#projetos"><span class="ms" aria-hidden="true">arrow_back</span><span data-pt="Outros projetos">Other projects</span></a>
+      <a class="btn btn-p" href="./#contato"><span data-pt="Contato">Contact</span></a>
+      <a class="btn btn-s" href="./#projetos"><span data-pt="Outros projetos">Other projects</span></a>
     </div>
   </section>
 
@@ -266,6 +165,7 @@
     <a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a>
     <span data-pt="Telas com dados de teste">Screens with test data</span>
   </footer>
+</main>
 </div>
 
 <script>
@@ -274,7 +174,7 @@
     els.forEach(function(e){ e.setAttribute('data-en', e.textContent); });
     var lang=null; try{ lang=localStorage.getItem('lang'); }catch(e){}
     if(lang!=='pt' && lang!=='en') lang=((navigator.language||'en').toLowerCase().indexOf('pt')===0)?'pt':'en';
-    var ARIA={ play:{pt:'Tocar a ligação',en:'Play the call'}, pause:{pt:'Pausar',en:'Pause'}, seek:{pt:'Posição da ligação',en:'Call position'} };
+    var ARIA={ play:{pt:'Tocar a ligação',en:'Play the call'}, pause:{pt:'Pausar',en:'Pause'}, seek:{pt:'Posição da ligação',en:'Call position'}, nav:{pt:'Página',en:'Page'} };
     var playBtn=document.getElementById('playBtn'), wave=document.getElementById('wave'), audio=document.getElementById('audio');
     function apply(l){
       lang=l;
@@ -284,6 +184,7 @@
       document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.querySelector('.l-en').classList.toggle('on', l==='en'); b.querySelector('.l-pt').classList.toggle('on', l==='pt'); });
       playBtn.setAttribute('aria-label', (!audio.paused) ? ARIA.pause[l] : ARIA.play[l]);
       wave.setAttribute('aria-label', ARIA.seek[l]);
+      document.getElementById('nav').setAttribute('aria-label', ARIA.nav[l]);
       try{ localStorage.setItem('lang',l); }catch(e){}
     }
     document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click',function(){ apply(lang==='pt'?'en':'pt'); }); });
@@ -327,6 +228,17 @@
       else if(e.key===' '||e.key==='Enter'){ playBtn.click(); e.preventDefault(); }
     });
     apply(lang);
+
+    var links=document.querySelectorAll('.nav a[data-sec]');
+    function mark(id){ links.forEach(function(l){ var on=l.dataset.sec===id; l.classList.toggle('on', on); if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current'); }); }
+    function onScroll(){
+      var y=window.innerHeight*0.35, best='ligacao', bestTop=-Infinity;
+      links.forEach(function(l){ var el=document.getElementById(l.dataset.sec); if(!el) return; var t=el.getBoundingClientRect().top; if(t<=y && t>bestTop+8){ best=l.dataset.sec; bestTop=t; } });
+      mark(best);
+    }
+    var tick=false;
+    window.addEventListener('scroll', function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; onScroll(); }); } }, {passive:true});
+    onScroll();
   })();
 </script>
 </body>

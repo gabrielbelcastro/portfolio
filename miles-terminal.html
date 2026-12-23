@@ -15,261 +15,99 @@
 <meta property="og:image" content="https://gabrielbelcastro.labsaero.com/screenshots/miles-mt-desempenho-kpis.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
-    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
-    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
-    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
-    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:var(--ouro);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
-  h1,h2,h3,p,figure{margin:0}
-  img,video{max-width:100%;height:auto;display:block}
-  html[lang="en"] .only-pt, html[lang="pt-BR"] .only-en{display:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-  .wrap-l{max-width:1240px}
-  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
-  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.2px;text-decoration:none!important;line-height:1.2;border:0;cursor:pointer;font-family:inherit}
-  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important}
-  .btn-p:hover{background:var(--ouro-forte)}
-  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
-  .btn-s:hover{border-color:var(--txt-3)}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-
-  /* top band */
-  .band{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-  .band-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--txt-2)}
-  .back:hover{color:var(--txt);text-decoration:none}
-  .back svg{transition:transform .2s}
-  .back:hover svg{transform:translateX(-3px)}
-  .brand{display:flex;align-items:center;gap:10px;color:inherit}
-  .brand:hover{text-decoration:none}
-  .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.3px solid var(--ouro-forte);padding:2px;background:var(--fundo)}
-  .brand-name{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ouro);white-space:nowrap}
-  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:1px solid var(--linha);border-radius:999px;padding:5px 12px;color:var(--txt-3);cursor:pointer;font-family:inherit}
-  .lang .on{color:var(--txt)}
-
-  /* hero */
-  .hero{padding:56px 0 0}
-  .hero .rot{color:var(--ouro)}
-  .hero h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance;max-width:24ch}
-  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:4px 0}
-  .lead{font-size:clamp(16px,1.6vw,18px);color:var(--txt-2);max-width:52ch;text-wrap:pretty}
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-  .stat{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
-  .stat b{font-size:30px;font-weight:600;line-height:1;color:var(--txt-forte)}
-  .stat span{font-size:12.5px;color:var(--txt-3);line-height:1.45}
-
-  /* sections */
-  .sec{padding-top:64px}
-  .stack{display:flex;flex-direction:column;gap:18px}
-  .sec-h{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
-  .sec-h h2{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance}
-  .sec-h p{color:var(--txt-2);max-width:70ch}
-
-  /* video + screenshots */
-  .player{overflow:hidden}
-  .player video{width:100%;background:#000;border-bottom:1px solid var(--linha)}
-  .shot{overflow:hidden}
-  .shot img{width:100%;border-bottom:1px solid var(--linha);background:#000}
-  .shot figcaption,.player figcaption{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px}
-  .shot figcaption b,.player figcaption b{font-size:14.5px;font-weight:600;color:var(--txt)}
-  .shot figcaption span,.player figcaption span{font-size:14px;color:var(--txt-2);max-width:90ch}
-  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-
-  /* simulation */
-  .sim{padding:20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
-  .sim-print{display:flex;flex-direction:column;gap:12px}
-  .sim-print .ph{position:relative;border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:#fff}
-  .sim-print .scan{position:absolute;left:0;right:0;height:3px;background:var(--ouro);box-shadow:0 0 14px var(--ouro);top:0;opacity:0}
-  .sim-print .ph.lendo .scan{opacity:1;animation:scan 1.6s linear infinite}
-  @keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
-  .sim-act{display:flex;flex-wrap:wrap;gap:8px}
-  .sim-out{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .status{font-family:var(--f-mono);font-size:12.5px;color:var(--txt-3);min-height:20px}
-  .status.ok{color:var(--ok)}
-  .status.go{color:var(--ouro)}
-  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) repeat(2,minmax(0,1.4fr)) minmax(0,.7fr);gap:8px}
-  .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
-  .fld label{font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--txt-3)}
-  .fld output{display:block;font-family:var(--f-mono);font-size:14px;color:var(--txt);background:var(--sup-2);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-height:39px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .3s,background .3s}
-  .fld output.cheio{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--sup-2))}
-  .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .lk{padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--sup-2);border:1px solid color-mix(in srgb,var(--linha) 70%,transparent);border-radius:8px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
-  .lk.on{opacity:1;transform:none}
-  .lk b{font-size:13.5px;color:var(--txt)}
-  .lk span{font-family:var(--f-mono);font-size:12px;color:var(--txt-3);overflow-wrap:anywhere}
-  .lk i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ok)}
-
-  /* calculator */
-  .calc{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-  .calc-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .calc-in label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--txt-3)}
-  .calc-in input{font-family:var(--f-mono);font-size:14px;color:var(--txt);background:var(--sup-2);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
-  .calc-in input:focus{outline:none;border-color:var(--ouro)}
-  .calc-out{display:flex;flex-direction:column;gap:8px}
-  .res{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:8px;background:var(--sup-2);border:1px solid color-mix(in srgb,var(--linha) 70%,transparent)}
-  .res span{font-size:13px;color:var(--txt-2)}
-  .res b{font-family:var(--f-mono);font-size:17px;color:var(--txt-forte);white-space:nowrap}
-  .res.lucro{border-color:var(--ok)}
-  .res.lucro b{color:var(--ok)}
-  .res.neg{border-color:#e08a7a}
-  .res.neg b{color:#e08a7a}
-  .formula{font-family:var(--f-mono);font-size:11.5px;color:var(--txt-3);overflow-wrap:anywhere}
-
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chips span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--sup-3);border:1px solid color-mix(in srgb,var(--linha) 60%,transparent);color:var(--txt-2)}
-  .note{font-size:13px;color:var(--txt-3);max-width:54ch}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  footer{margin-top:72px;border-top:1px solid var(--linha);padding:22px 0 30px;font-size:12px;color:var(--txt-3)}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-  @media(max-width:900px){
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .sim,.calc{grid-template-columns:1fr}
-    .sim-print .ph{max-width:420px}
-  }
-  @media(max-width:640px){
-    .wrap{padding:0 16px}
-    .band .brand-name{display:none}
-    .hero{padding-top:36px}
-    .sec{padding-top:48px}
-    .stat b{font-size:26px}
-    .g2{grid-template-columns:1fr}
-    .sim,.calc{padding:14px}
-    .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .links{grid-template-columns:1fr}
-  }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back svg,.lk{transition:none}.sim-print .ph.lendo .scan{animation:none;top:50%}}
-  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
-  .back,.lang{min-height:24px}
-  footer a{display:inline-flex;align-items:center;min-height:24px}
-  @media(max-width:900px){
-    .band{transition:transform .2s}
-    .band.off{transform:translateY(-100%)}
-    .band:has(:focus-visible){transform:none}
-  }
-  @media(prefers-reduced-motion:reduce){.band{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="painel.css" />
+<link rel="stylesheet" href="interna.css" />
 <script defer src="medicao.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
-</defs></svg>
-
-<nav class="band" aria-label="Page">
-  <div class="wrap band-in">
-    <a href="./#projetos" class="back"><svg width="18" height="18" aria-hidden="true"><use href="#i-left"/></svg><span data-pt="Voltar ao portfólio">Back to portfolio</span></a>
-    <a href="./" class="brand" aria-label="Gabriel Belcastro">
-      <img class="avatar" src="foto.jpg" alt="" width="32" height="32" />
-      <span class="brand-name">Gabriel Belcastro</span>
-    </a>
+<div class="lay">
+<aside class="side">
+  <a class="brand" href="./"><img class="avatar" src="foto.jpg" alt="Gabriel Belcastro" width="48" height="48" /><span class="brand-name">Gabriel <span>Belcastro</span></span></a>
+  <nav class="nav" id="nav" aria-label="Page">
+    <a class="keep nav-back" href="./#projetos"><span class="nav-long" data-pt="Voltar ao portfólio">Back to portfolio</span><span class="nav-short" data-pt="Portfólio">Portfolio</span></a>
+    <a href="#experimentar" data-sec="experimentar"><span data-pt="Experimentar">Try it</span></a>
+    <a href="#telas" data-sec="telas"><span data-pt="Telas da equipe">Team screens</span></a>
+    <a href="#como-foi-feito" data-sec="como-foi-feito"><span data-pt="Como foi feito">How it is built</span></a>
+    <a class="keep" href="./#contato"><span data-pt="Contato">Contact</span></a>
+  </nav>
+  <div class="side-foot">
+    <span class="where"><span data-pt="Desenvolvedor de Automação e IA">Automation and AI developer</span><br /><span data-pt="Rio de Janeiro, Brasil">Rio de Janeiro, Brazil</span></span>
     <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
   </div>
-</nav>
+</aside>
 
 <main>
-<header class="hero">
-  <div class="wrap stack" style="gap:16px">
-    <span class="rot" data-pt="Terminal web · usado pela equipe de emissão · Labs Aero">Web terminal · used by the ticketing team · Labs Aero</span>
-    <h1>Miles Terminal</h1>
-    <hr />
-    <p class="lead" data-pt="O terminal de trabalho de quem emite passagem com milhas. Num só lugar, a pessoa vê o próprio desempenho a partir da planilha de vendas, transforma o print do pedido do cliente em links de busca nas quatro companhias e fecha o preço da venda.">The workspace of the people who issue tickets with miles. In one place, each person sees their own performance from the sales sheet, turns the customer's request screenshot into search links on four airlines, and settles the sale price.</p>
-    <div class="stats">
-      <div class="card stat"><b class="num">84</b><span data-pt="acessos de 33 pessoas, de abril a junho de 2026">sign-ins by 33 people, April to June 2026</span></div>
-      <div class="card stat"><b class="num">3</b><span data-pt="módulos: Desempenho, CUV/Extratos e Buscador de voos">modules: Performance, CUV/Statements and Flight search</span></div>
-      <div class="card stat"><b class="num">4</b><span data-pt="companhias com link de busca a partir de um print">airlines with a search link from one screenshot</span></div>
-      <div class="card stat"><b class="num">0</b><span data-pt="linhas da planilha enviadas ao servidor: o desempenho é calculado no navegador">sheet rows sent to the server: performance is worked out in the browser</span></div>
-    </div>
-  </div>
-</header>
-
-<section class="sec" aria-labelledby="t-screens">
-  <div class="wrap wrap-l stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Telas">Screens</span>
-      <h2 id="t-screens" data-pt="O que a equipe vê">What the team sees</h2>
-    </div>
-    <div class="g2">
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-desempenho-kpis.webp" alt="Performance module with a sample sales sheet loaded for Ana Ribeiro: today's issues and revenue, then 563 issues, R$ 921,541.06 revenue, R$ 99,672.29 profit and 10.8% margin" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Desempenho: o número de cada pessoa">Performance: each person's numbers</b><span data-pt="A pessoa escolhe o próprio nome e vê emissões, faturamento, lucro, margem e ticket médio, do dia e do período. A planilha é lida no navegador e não vai a servidor nenhum.">The person picks their own name and sees issues, revenue, profit, margin and average ticket, for today and for the period. The sheet is read in the browser and goes to no server.</span></figcaption>
-      </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-desempenho-graficos.webp" alt="Performance charts: revenue and profit by month, issue status, issues per day, profit by airline and the start of the monthly table" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Desempenho: mês, status, dia e companhia">Performance: month, status, day and airline</b><span data-pt="Gráficos de faturamento e lucro por mês, status das emissões, emissões por dia e lucro por companhia, com o resultado de cada mês em tabela.">Charts of revenue and profit by month, issue status, issues per day and profit by airline, with each month's result in a table.</span></figcaption>
-      </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-buscador-preenchido.webp" alt="Flight search module after reading the screenshot: AI extracted origin GIG, destination LIS and both dates" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Buscador: o print vira formulário">Flight search: the screenshot becomes a form</b><span data-pt="A pessoa cola o print do pedido. A IA lê origem, destino e datas e preenche os campos.">The person pastes the request screenshot. AI reads origin, destination and dates and fills in the fields.</span></figcaption>
-      </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-buscador-links.webp" alt="Eight generated search links, in miles and in cash, for Smiles, LATAM Pass, Azul Fidelidade and American Airlines" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Buscador: quatro companhias de uma vez">Flight search: four airlines at once</b><span data-pt="Um clique gera oito links com os mesmos dados: Smiles, LATAM Pass, Azul Fidelidade e American Airlines, em milhas e em dinheiro.">One click builds eight links with the same details: Smiles, LATAM Pass, Azul Fidelidade and American Airlines, in miles and in cash.</span></figcaption>
-      </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-cuv.webp" alt="CUV module filled with a sample LATAM order: points, fees, sale and cost rates and commission, with the customer statement ready beside it" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="CUV: preço e extratos da venda LATAM">CUV: price and statements for a LATAM sale</b><span data-pt="Pontos, taxas, milheiro de venda e de custo e comissão. Daí saem o extrato do cliente e o do fornecedor, prontos para colar.">Points, fees, sale and cost rates and commission. From these come the customer and supplier statements, ready to paste.</span></figcaption>
-      </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-inicio.webp" alt="Miles Terminal home: a table of modules showing what the person fills in and what they get" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Início">Home</b><span data-pt="Menu fixo à esquerda; cada módulo abre ao lado sem recarregar a página. Tutoriais em vídeo para quem chega.">Fixed menu on the left; each module opens beside it without reloading the page. Video tutorials for newcomers.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="t-try">
-  <div class="wrap stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Experimente">Try it</span>
-      <h2 id="t-try" data-pt="Do print do cliente aos links de busca">From the customer's screenshot to search links</h2>
-      <p data-pt="Uma simulação do fluxo do Buscador, aqui no navegador. Na ferramenta, a leitura do print é feita por IA no servidor; aqui o resultado é o mesmo das telas acima.">A simulation of the Flight search flow, right here in the browser. In the tool, the screenshot is read by AI on the server; here the result is the same as in the screens above.</p>
-    </div>
-    <div class="card sim">
-      <div class="sim-print">
-        <span class="rot" data-pt="Print recebido do cliente">Screenshot from the customer</span>
-        <div class="ph" id="ph"><img src="screenshots/miles-mt-print-exemplo.webp" alt="Sample itinerary card: Rio de Janeiro GIG to Lisbon LIS, out Friday March 12, 2027, back Friday March 26, 2027, 1 adult, economy" width="520" height="300" /><div class="scan" aria-hidden="true"></div></div>
-        <div class="sim-act">
-          <button class="btn btn-p" type="button" id="bt-ler"><span class="only-en">Read with AI</span><span class="only-pt">Ler com IA</span></button>
-          <button class="btn btn-s" type="button" id="bt-gerar" disabled><span class="only-en">Generate links</span><span class="only-pt">Gerar links</span></button>
-          <button class="btn btn-s" type="button" id="bt-zerar"><span class="only-en">Reset</span><span class="only-pt">Recomeçar</span></button>
-        </div>
+  <header class="in-intro section" id="topo">
+    <div class="in-copy">
+      <h1>Miles Terminal</h1>
+      <p class="in-subtitle" data-pt="Terminal web usado pela equipe de emissão, da Labs Aero">Web terminal used by the ticketing team, by Labs Aero</p>
+      <p class="in-lede" data-pt="Quem emite passagem com milhas trabalha aqui. A pessoa vê o próprio desempenho a partir da planilha de vendas, transforma o print do pedido do cliente em links de busca nas quatro companhias e fecha o preço da venda, num só lugar.">People who issue tickets with miles work here. Each person sees their own performance from the sales sheet, turns the customer's request screenshot into search links on four airlines, and settles the sale price, all in one place.</p>
+      <div class="row-btns" style="margin-top:20px">
+        <a class="btn btn-p" href="#experimentar"><span data-pt="Experimentar o print">Try the screenshot</span></a>
+        <a class="btn btn-s" href="#calculadora"><span data-pt="Calcular o preço">Calculate the price</span></a>
       </div>
-      <div class="sim-out">
-        <div class="status" id="st" role="status" aria-live="polite"><span class="only-en">Waiting for a screenshot.</span><span class="only-pt">Aguardando um print.</span></div>
-        <div class="fields">
-          <div class="fld"><label for="f-o" data-pt="Origem">From</label><output id="f-o"></output></div>
-          <div class="fld"><label for="f-d" data-pt="Destino">To</label><output id="f-d"></output></div>
-          <div class="fld"><label for="f-i" data-pt="Ida">Out</label><output id="f-i"></output></div>
-          <div class="fld"><label for="f-v" data-pt="Volta">Back</label><output id="f-v"></output></div>
-          <div class="fld"><label for="f-a" data-pt="Adultos">Adults</label><output id="f-a"></output></div>
+    </div>
+    <figure>
+      <a class="shot-link" href="screenshots/miles-mt-desempenho-kpis.webp"><picture><source media="(max-width:700px)" srcset="screenshots/muse-miles-desempenho-kpis-celular.webp" width="673" height="405" /><img src="screenshots/miles-mt-desempenho-kpis.webp" width="1280" height="800" alt="Performance module with a sample sales sheet loaded for Ana Ribeiro: today's issues and revenue, then 563 issues, R$ 921,541.06 revenue, R$ 99,672.29 profit and 10.8% margin" /></picture></a>
+      <figcaption class="shot-cap">
+        <b data-pt="Desempenho: o número de cada pessoa">Performance: each person's numbers</b>
+        <span data-pt="Olhe para emissões, faturamento, lucro, margem e ticket médio, do dia e do período. A planilha é lida no navegador e não vai a servidor nenhum.">Look at issues, revenue, profit, margin and average ticket, for today and for the period. The sheet is read in the browser and goes to no server.</span>
+        <span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <section class="proof miles-proof" aria-label="Numbers">
+    <div class="proof-item"><b class="num">84</b><span data-pt="acessos de 33 pessoas">sign-ins by 33 people</span><p data-pt="De abril a junho de 2026.">April to June 2026.</p></div>
+    <div class="proof-item"><b class="num">3</b><span data-pt="módulos">modules</span><p data-pt="Desempenho, CUV/Extratos e Buscador de voos.">Performance, CUV/Statements and Flight search.</p></div>
+    <div class="proof-item"><b class="num">4</b><span data-pt="companhias">airlines</span><p data-pt="Link de busca a partir de um print.">A search link from one screenshot.</p></div>
+    <div class="proof-item"><b class="num">0</b><span data-pt="linhas da planilha ao servidor">sheet rows sent to the server</span><p data-pt="O desempenho é calculado no navegador.">Performance is worked out in the browser.</p></div>
+  </section>
+
+  <section class="section" id="experimentar" aria-labelledby="t-try">
+    <div class="section-head">
+      <h2 id="t-try" data-pt="Experimente o Buscador e o CUV">Try Flight search and CUV</h2>
+      <p class="note" data-pt="Duas demonstrações nesta página, com dados de exemplo.">Two demonstrations on this page, with sample data.</p>
+    </div>
+
+    <div class="demo-panel">
+      <h3 data-pt="Do print do cliente aos links de busca">From the customer's screenshot to search links</h3>
+      <p class="demo-intro" data-pt="Uma simulação do fluxo do Buscador, aqui no navegador. Na ferramenta, a leitura do print é feita por IA no servidor; aqui o resultado é o mesmo das telas abaixo.">A simulation of the Flight search flow, right here in the browser. In the tool, the screenshot is read by AI on the server; here the result is the same as in the screens below.</p>
+      <div class="sim-grid">
+        <div class="sim-print">
+          <h4 data-pt="Print recebido do cliente">Screenshot from the customer</h4>
+          <div class="ph" id="ph"><img src="screenshots/muse-miles-print.webp" alt="Sample itinerary card: Rio de Janeiro GIG to Lisbon LIS, out Friday March 12, 2027, back Friday March 26, 2027, 1 adult, economy" width="500" height="222" /><div class="scan" aria-hidden="true"></div></div>
+          <div class="sim-act">
+            <button class="btn btn-p" type="button" id="bt-ler"><span class="only-en">Read with AI</span><span class="only-pt">Ler com IA</span></button>
+            <button class="btn btn-s" type="button" id="bt-gerar" disabled><span class="only-en">Generate links</span><span class="only-pt">Gerar links</span></button>
+            <button class="btn btn-s" type="button" id="bt-zerar"><span class="only-en">Reset</span><span class="only-pt">Recomeçar</span></button>
+          </div>
         </div>
-        <div class="links" id="links">
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>Smiles</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>LATAM Pass</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>Azul Fidelidade</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>American Airlines</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
+        <div>
+          <div class="status" id="st" role="status" aria-live="polite"><span class="only-en">Waiting for a screenshot.</span><span class="only-pt">Aguardando um print.</span></div>
+          <div class="sim-fields">
+            <div class="fld"><label for="f-o" data-pt="Origem">From</label><output id="f-o"></output></div>
+            <div class="fld"><label for="f-d" data-pt="Destino">To</label><output id="f-d"></output></div>
+            <div class="fld"><label for="f-i" data-pt="Ida">Out</label><output id="f-i"></output></div>
+            <div class="fld"><label for="f-v" data-pt="Volta">Back</label><output id="f-v"></output></div>
+            <div class="fld"><label for="f-a" data-pt="Adultos">Adults</label><output id="f-a"></output></div>
+          </div>
+          <div class="links" id="links">
+            <div class="lk"><i data-pt="Link gerado">Link ready</i><b>Smiles</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
+            <div class="lk"><i data-pt="Link gerado">Link ready</i><b>LATAM Pass</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
+            <div class="lk"><i data-pt="Link gerado">Link ready</i><b>Azul Fidelidade</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
+            <div class="lk"><i data-pt="Link gerado">Link ready</i><b>American Airlines</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
+          </div>
+          <p class="note-block" data-pt="Na ferramenta, cada link abre a busca de milhas da companhia já preenchida. Aqui eles não abrem nada.">In the tool, each link opens the airline's award search already filled in. Here they don't open anything.</p>
         </div>
-        <p class="note" data-pt="Na ferramenta, cada link abre a busca de milhas da companhia já preenchida. Aqui eles não abrem nada.">In the tool, each link opens the airline's award search already filled in. Here they don't open anything.</p>
       </div>
     </div>
 
-    <div class="card calc">
-      <div class="stack" style="gap:12px">
-        <span class="rot" data-pt="CUV · preço da venda">CUV · sale price</span>
+    <div class="demo-panel" id="calculadora">
+      <h3 data-pt="CUV: preço da venda">CUV: sale price</h3>
+      <p class="demo-intro" data-pt="Mude os números: a conta é a mesma que o CUV faz antes de gerar os extratos do cliente e do fornecedor.">Change the numbers: it's the same math CUV runs before producing the customer and supplier statements.</p>
+      <div class="calc-grid">
         <div class="calc-in">
           <label><span data-pt="Pontos">Points</span><input id="c-pts" type="number" inputmode="numeric" min="0" step="100" value="39600" /></label>
           <label><span data-pt="Taxas (R$)">Fees (R$)</span><input id="c-tax" type="number" inputmode="decimal" min="0" step="0.01" value="274.65" /></label>
@@ -277,40 +115,70 @@
           <label><span data-pt="Milheiro de custo (R$)">Cost rate per 1,000 (R$)</span><input id="c-mc" type="number" inputmode="decimal" min="0" step="0.01" value="25.50" /></label>
           <label><span data-pt="Comissão (R$)">Commission (R$)</span><input id="c-com" type="number" inputmode="decimal" min="0" step="0.01" value="50" /></label>
         </div>
-      </div>
-      <div class="calc-out" aria-live="polite">
-        <div class="res"><span data-pt="Cliente paga">Customer pays</span><b id="r-cli"></b></div>
-        <div class="res"><span data-pt="Custo com o fornecedor">Supplier cost</span><b id="r-for"></b></div>
-        <div class="res lucro" id="r-lucro-box"><span data-pt="Lucro, já sem a comissão">Profit, after commission</span><b id="r-lucro"></b></div>
-        <p class="formula" id="r-form"></p>
-        <p class="note" data-pt="Mude os números: a conta é a mesma que o CUV faz antes de gerar os extratos do cliente e do fornecedor.">Change the numbers: it's the same math CUV runs before producing the customer and supplier statements.</p>
+        <div aria-live="polite">
+          <div class="res"><span data-pt="Cliente paga">Customer pays</span><b id="r-cli"></b></div>
+          <div class="res"><span data-pt="Custo com o fornecedor">Supplier cost</span><b id="r-for"></b></div>
+          <div class="res lucro" id="r-lucro-box"><span data-pt="Lucro, já sem a comissão">Profit, after commission</span><b id="r-lucro"></b></div>
+          <p class="formula" id="r-form"></p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" aria-labelledby="t-how">
-  <div class="wrap stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Como foi feito">How it's built</span>
-      <h2 id="t-how" data-pt="Por baixo">Under the hood</h2>
+  <section class="section" id="telas" aria-labelledby="t-screens">
+    <div class="section-head">
+      <h2 id="t-screens" data-pt="O que a equipe vê">What the team sees</h2>
+      <p class="note" data-pt="Clique numa tela para abrir em tamanho cheio.">Click a screen to open it at full size.</p>
     </div>
-    <div class="chips" aria-label="Stack">
-      <span>JavaScript</span><span>Tailwind</span><span>Chart.js</span><span data-pt="SheetJS em Web Worker">SheetJS in a Web Worker</span><span>Node.js</span><span>Express</span><span>Python</span><span data-pt="IA de visão">Vision AI</span><span>OCR</span><span>Puppeteer</span><span>Playwright</span><span data-pt="Login Google com lista de acesso">Google sign-in with an allow-list</span><span>Docker Swarm</span><span>Traefik</span><span>Claude Code</span>
+    <div class="module-row">
+      <figure>
+        <a class="shot-link" href="screenshots/miles-mt-desempenho-graficos.webp"><picture><source media="(max-width:700px)" srcset="screenshots/muse-miles-desempenho-graficos-celular.webp" width="673" height="610" /><img src="screenshots/miles-mt-desempenho-graficos.webp" width="1280" height="800" loading="lazy" alt="Performance charts: revenue and profit by month, issue status, issues per day, profit by airline and the start of the monthly table" /></picture></a>
+        <figcaption class="shot-cap"><span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span></figcaption>
+      </figure>
+      <div class="module-copy">
+        <h3 data-pt="Desempenho: mês, status, dia e companhia">Performance: month, status, day and airline</h3>
+        <p data-pt="Olhe para os gráficos de faturamento e lucro por mês, o status das emissões, as emissões por dia e o lucro por companhia. Embaixo, o resultado de cada mês fica em tabela.">Look at the charts of revenue and profit by month, issue status, issues per day and profit by airline. Below, each month's result is in a table.</p>
+      </div>
     </div>
-    <p class="note" data-pt="Uso interno de uma agência de milhas; o código é privado. As telas são do terminal rodando num servidor local de demonstração: sem login real, com a planilha, os nomes, o pedido e a resposta da leitura por IA de exemplo. A busca nas companhias e a leitura por IA não rodam nesta página.">Internal tool of a miles agency; the code is private. The screens are the terminal running on a local demo server: no real sign-in, with a sample sheet, names, request and AI reading result. The airline searches and the AI reading don't run on this page.</p>
-    <div class="cta">
-      <a href="./#projetos" class="btn btn-p"><span data-pt="Ver os outros projetos">See the other projects</span><svg width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></a>
-      <a href="./#contato" class="btn btn-s" data-pt="Falar comigo">Get in touch</a>
+
+    <div class="screen-pair">
+      <figure>
+        <a class="shot-link" href="screenshots/muse-miles-preenchido.webp"><picture><source media="(max-width:700px)" srcset="screenshots/muse-miles-buscador-preenchido-celular.webp" width="539" height="375" /><img src="screenshots/muse-miles-preenchido.webp" width="1280" height="800" loading="lazy" alt="Flight search module after reading the screenshot: AI extracted origin GIG, destination LIS and both dates" /></picture></a>
+        <figcaption class="shot-cap"><b data-pt="Buscador: o print vira formulário">Flight search: the screenshot becomes a form</b><span data-pt="A pessoa cola o print do pedido. A IA lê origem, destino e datas e preenche os campos.">The person pastes the request screenshot. AI reads origin, destination and dates and fills in the fields.</span><span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot-link" href="screenshots/miles-mt-buscador-links.webp"><picture><source media="(max-width:700px)" srcset="screenshots/muse-miles-buscador-links-celular.webp" width="602" height="353" /><img src="screenshots/miles-mt-buscador-links.webp" width="1280" height="800" loading="lazy" alt="Eight generated search links, in miles and in cash, for Smiles, LATAM Pass, Azul Fidelidade and American Airlines" /></picture></a>
+        <figcaption class="shot-cap"><b data-pt="Buscador: quatro companhias de uma vez">Flight search: four airlines at once</b><span data-pt="Um clique gera oito links com os mesmos dados: Smiles, LATAM Pass, Azul Fidelidade e American Airlines, em milhas e em dinheiro.">One click builds eight links with the same details: Smiles, LATAM Pass, Azul Fidelidade and American Airlines, in miles and in cash.</span><span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span></figcaption>
+      </figure>
     </div>
-  </div>
-</section>
+
+    <div class="screen-pair uneven">
+      <figure>
+        <a class="shot-link" href="screenshots/miles-mt-cuv.webp"><picture><source media="(max-width:700px)" srcset="screenshots/muse-miles-cuv-celular.webp" width="545" height="499" /><img src="screenshots/miles-mt-cuv.webp" width="1280" height="800" loading="lazy" alt="CUV module filled with a sample LATAM order: points, fees, sale and cost rates and commission, with the customer statement ready beside it" /></picture></a>
+        <figcaption class="shot-cap"><b data-pt="CUV: preço e extratos da venda LATAM">CUV: price and statements for a LATAM sale</b><span data-pt="Pontos, taxas, milheiro de venda e de custo e comissão. Daí saem o extrato do cliente e o do fornecedor, prontos para colar.">Points, fees, sale and cost rates and commission. From these come the customer and supplier statements, ready to paste.</span><span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span></figcaption>
+      </figure>
+      <figure>
+        <a class="shot-link" href="screenshots/miles-mt-inicio.webp"><picture><source media="(max-width:700px)" srcset="screenshots/muse-miles-inicio-celular.webp" width="625" height="396" /><img src="screenshots/miles-mt-inicio.webp" width="1280" height="800" loading="lazy" alt="Miles Terminal home: a table of modules showing what the person fills in and what they get" /></picture></a>
+        <figcaption class="shot-cap"><b data-pt="Início">Home</b><span data-pt="Menu fixo à esquerda; cada módulo abre ao lado sem recarregar a página. Tutoriais em vídeo para quem chega.">Fixed menu on the left; each module opens beside it without reloading the page. Video tutorials for newcomers.</span><span class="dark-note" data-pt="Dados fictícios, cores escurecidas para o portfólio.">Fictitious data, colors darkened for the portfolio.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="como-foi-feito" aria-labelledby="t-how">
+    <div class="section-head"><h2 id="t-how" data-pt="Por baixo">Under the hood</h2></div>
+    <ul class="tech-row" aria-label="Stack">
+      <li>JavaScript</li><li>Tailwind</li><li>Chart.js</li><li data-pt="SheetJS em Web Worker">SheetJS in a Web Worker</li><li>Node.js</li><li>Express</li><li>Python</li><li data-pt="IA de visão">Vision AI</li><li>OCR</li><li>Puppeteer</li><li>Playwright</li><li data-pt="Login Google com lista de acesso">Google sign-in with an allow-list</li><li>Docker Swarm</li><li>Traefik</li><li>Claude Code</li>
+    </ul>
+    <p class="note-block" data-pt="Uso interno de uma agência de milhas; o código é privado. As telas são do terminal rodando num servidor local de demonstração: sem login real, com a planilha, os nomes, o pedido e a resposta da leitura por IA de exemplo. A busca nas companhias e a leitura por IA não rodam nesta página.">Internal tool of a miles agency; the code is private. The screens are the terminal running on a local demo server: no real sign-in, with a sample sheet, names, request and AI reading result. The airline searches and the AI reading don't run on this page.</p>
+  </section>
+
+  <section class="contact in-contact section" aria-labelledby="h-contact">
+    <div class="l"><h2 id="h-contact" data-pt="Falar comigo">Get in touch</h2><span data-pt="Outros sistemas estão na página principal do portfólio.">Other systems are on the portfolio home page.</span></div>
+    <div class="row-btns"><a class="btn btn-p" href="./#projetos"><span data-pt="Ver os outros projetos">See the other projects</span></a><a class="btn btn-s" href="./#contato"><span data-pt="Contato">Contact</span></a></div>
+  </section>
+  <footer><span>© 2026 Gabriel Belcastro</span><a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a><a href="./">gabrielbelcastro.labsaero.com</a></footer>
 </main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Gabriel Belcastro</span><a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a><a href="./">gabrielbelcastro.labsaero.com</a></div>
-</footer>
-
+</div>
 <script>
   (function(){
     var els=document.querySelectorAll('[data-pt]');
@@ -351,6 +219,7 @@
         b.querySelector('.l-en').classList.toggle('on', l==='en');
         b.querySelector('.l-pt').classList.toggle('on', l==='pt');
       });
+      document.getElementById('nav').setAttribute('aria-label', l==='pt'?'Página':'Page');
       try{ localStorage.setItem('lang',l); }catch(e){}
       calc();
     }
@@ -397,15 +266,10 @@
     $('bt-zerar').addEventListener('click',function(){ zerar(); btLer.focus(); });
 
     apply(lang);
-
-    // phone: the bar hides going down and comes back going up
-    var bar=document.querySelector('.band'), lastY=window.scrollY;
-    window.addEventListener('scroll', function(){
-      var y=window.scrollY;
-      if(Math.abs(y-lastY)<6) return;
-      bar.classList.toggle('off', y>lastY && y>120);
-      lastY=y;
-    }, {passive:true});
+    var links=document.querySelectorAll('.nav a[data-sec]');
+    function mark(id){ links.forEach(function(l){ var on=l.dataset.sec===id; l.classList.toggle('on', on); if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current'); }); }
+    function onScroll(){ var y=window.innerHeight*0.35,best='experimentar',bestTop=-Infinity; links.forEach(function(l){ var el=document.getElementById(l.dataset.sec); if(!el)return; var t=el.getBoundingClientRect().top; if(t<=y&&t>bestTop+8){best=l.dataset.sec;bestTop=t;} }); mark(best); }
+    var tick=false; window.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll();});} },{passive:true}); onScroll();
   })();
 </script>
 </body>
