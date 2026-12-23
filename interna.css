@@ -74,9 +74,9 @@ button.ln.ag b{color:var(--info)}
 .jobs p{font-size:16px;color:var(--txt-2);max-width:58ch}
 .panel-shot{width:100%;min-width:0}
 .security-table td:first-child{width:190px;font-weight:650;color:var(--txt)}
-.tech-row{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;margin:18px 0 0;padding:0;font-size:14px;line-height:1.45;color:var(--txt-2)}
-.tech-row li{display:inline-flex;align-items:center;min-height:28px}
-.tech-row li:not(:last-child)::after{content:"·";margin:0 10px;color:var(--ouro);font-weight:700}
+.tech-row{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;overflow:hidden;margin:18px 0 0;padding:0;font-size:14px;line-height:1.45;color:var(--txt-2)}
+.tech-row li{display:inline-flex;align-items:center;min-height:28px;position:relative;left:-24px}
+.tech-row li::before{content:"·";flex:0 0 24px;text-align:center;color:var(--ouro);font-weight:700}
 .note-block{margin-top:12px;font-size:16px;color:var(--txt-3);max-width:68ch}
 
 @media(max-width:1120px){
