@@ -38,3 +38,7 @@ Links têm altura mínima de `1.5rem`, equivalente a 24 px na base padrão. Aç�
 A página inicia em inglês. `data-pt` contém apenas texto e fica em elementos sem filhos. A chave `lang` guarda a preferência. Imagens funcionais e controles têm alternativas localizadas. Cronômetros usam a mesma notação nos dois idiomas.
 
 Preservar os destinos públicos, a transcrição, o áudio original, os avisos de simulação, as âncoras de entrada, o SEO, a medição e a privacidade ao evoluir a composição. Este documento descreve a inicial.
+
+## Páginas internas
+
+As páginas de projeto, a de privacidade e a 404 usam `projeto.css`, com as mesmas cores, letras e distâncias da inicial. A abertura tem título e texto à esquerda e a prova à direita (tela, vídeo ou percurso). Os números vêm logo abaixo, com período. As listas longas usam `dl.reading-list`, com o nome do item à esquerda e a explicação à direita. O azul-escuro aparece no percurso, na gravação e no contato.

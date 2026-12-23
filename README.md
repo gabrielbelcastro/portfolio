@@ -2,12 +2,13 @@
 
 Automation and AI developer: agents and voice AI. Self-contained static pages, no build step, vanilla JS, PT/EN toggle.
 
-Design: résumé-first, light and quiet (Geist and Geist Mono, near-white background, ink text, one blue accent #2747E6, dark cards only for the test call and the contact). See `DESIGN.md`.
+Design: light and quiet (Manrope for titles, DM Sans for text, near-white background, ink text, blue #174FA9 for links, deep blue #16335D only for the test call and the contact). See `DESIGN.md`.
 
 **Live:** https://gabrielbelcastro.labsaero.com/ (canonical). https://portfolio.labsaero.com/ keeps working: it is the GitHub Pages domain in `CNAME`, and the canonical address proxies it.
 
 ## Pages
-- `index.html`: home. Opens with the voice AI work: a player with a test call by Clara, the Domus voice assistant (`audio/clara-ligacao-de-teste.mp3`, 1:42, fictitious data, simulated agent), how the call center works and the full transcript. Then the Domus ecosystem, the Labs Aero tools, more projects, about and contact.
+- `index.html`: home. Opens with a player for a test call by Clara, the Domus voice assistant (`audio/clara-ligacao-de-teste.mp3`, 1:42, fictitious data, simulated agent). Then selected work, the index of 18 projects, the details and full transcript of the call, websites, experience, about and contact. Its styles live in the page.
+- `projeto.css`: shared styles of every other page, with the same colors, type and spacing as the home.
 - `miles-terminal.html`: case page for Miles Terminal. Linked from the home (projects table and card).
 - `capturador-azul.html`: case page for Capturador Azul, the Domus ticketing team's Chrome extension.
 - `central-de-atendimento.html`: case page for the Domus call center (voice agent).

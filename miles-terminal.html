@@ -6,422 +6,276 @@
 <title>Miles Terminal — Demo · Gabriel Belcastro</title>
 <meta name="description" content="Demo of Miles Terminal, a web terminal for a miles agency's ticketing team: sales per person, flight links from a screenshot read by AI, and a price calculator." />
 <link rel="canonical" href="https://gabrielbelcastro.labsaero.com/miles-terminal.html" />
-<meta name="theme-color" content="#0b151b" />
+<meta name="theme-color" content="#16335d" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://gabrielbelcastro.labsaero.com/miles-terminal.html" />
 <meta property="og:title" content="Miles Terminal — Demo · Gabriel Belcastro" />
 <meta property="og:description" content="A web terminal for a miles agency's ticketing team: performance per person, flight links from a screenshot read by AI, and the price calculator." />
 <meta property="og:image" content="https://gabrielbelcastro.labsaero.com/screenshots/miles-mt-desempenho-kpis.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --ouro:#e9c176; --ouro-forte:#c5a059; --sobre-ouro:#412d00;
-    --fundo:#0b151b; --sup-2:#0f181e; --sup:#131d23; --sup-3:#1b242b; --linha:#4e4639;
-    --txt:#dae4ec; --txt-2:#d1c5b4; --txt-3:#9a8f80; --txt-forte:#ffffff;
-    --ok:#8fd3a6; --atencao:#e9c176; --info:#9db9c9;
-    --f-display:'Cinzel',Georgia,serif; --f-sans:'Inter',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--fundo);color:var(--txt);font-family:var(--f-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:var(--ouro);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--ouro);outline-offset:2px;border-radius:4px}
-  h1,h2,h3,p,figure{margin:0}
-  img,video{max-width:100%;height:auto;display:block}
-  html[lang="en"] .only-pt, html[lang="pt-BR"] .only-en{display:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-  .wrap-l{max-width:1240px}
-  .rot{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--txt-3)}
-  .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-  .card{background:var(--sup);border:1px solid var(--linha);border-radius:8px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.2px;text-decoration:none!important;line-height:1.2;border:0;cursor:pointer;font-family:inherit}
-  .btn-p{background:var(--ouro);color:var(--sobre-ouro)!important}
-  .btn-p:hover{background:var(--ouro-forte)}
-  .btn-s{background:var(--sup-3);color:var(--txt)!important;border:1px solid var(--linha)}
-  .btn-s:hover{border-color:var(--txt-3)}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-
-  /* top band */
-  .band{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
-  .band-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-  .back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--txt-2)}
-  .back:hover{color:var(--txt);text-decoration:none}
-  .back svg{transition:transform .2s}
-  .back:hover svg{transform:translateX(-3px)}
-  .brand{display:flex;align-items:center;gap:10px;color:inherit}
-  .brand:hover{text-decoration:none}
-  .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.3px solid var(--ouro-forte);padding:2px;background:var(--fundo)}
-  .brand-name{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ouro);white-space:nowrap}
-  .lang{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:none;border:1px solid var(--linha);border-radius:999px;padding:5px 12px;color:var(--txt-3);cursor:pointer;font-family:inherit}
-  .lang .on{color:var(--txt)}
-
-  /* hero */
-  .hero{padding:56px 0 0}
-  .hero .rot{color:var(--ouro)}
-  .hero h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance;max-width:24ch}
-  .hero hr{width:48px;height:2px;background:var(--ouro-forte);border:0;margin:4px 0}
-  .lead{font-size:clamp(16px,1.6vw,18px);color:var(--txt-2);max-width:52ch;text-wrap:pretty}
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-  .stat{padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
-  .stat b{font-size:30px;font-weight:600;line-height:1;color:var(--txt-forte)}
-  .stat span{font-size:12.5px;color:var(--txt-3);line-height:1.45}
-
-  /* sections */
-  .sec{padding-top:64px}
-  .stack{display:flex;flex-direction:column;gap:18px}
-  .sec-h{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--linha)}
-  .sec-h h2{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.6vw,28px);letter-spacing:.02em;color:var(--txt-forte);text-wrap:balance}
-  .sec-h p{color:var(--txt-2);max-width:70ch}
-
-  /* video + screenshots */
-  .player{overflow:hidden}
-  .player video{width:100%;background:#000;border-bottom:1px solid var(--linha)}
-  .shot{overflow:hidden}
-  .shot img{width:100%;border-bottom:1px solid var(--linha);background:#000}
-  .shot figcaption,.player figcaption{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px}
-  .shot figcaption b,.player figcaption b{font-size:14.5px;font-weight:600;color:var(--txt)}
-  .shot figcaption span,.player figcaption span{font-size:14px;color:var(--txt-2);max-width:90ch}
-  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-
-  /* simulation */
-  .sim{padding:20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
-  .sim-print{display:flex;flex-direction:column;gap:12px}
-  .sim-print .ph{position:relative;border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:#fff}
-  .sim-print .scan{position:absolute;left:0;right:0;height:3px;background:var(--ouro);box-shadow:0 0 14px var(--ouro);top:0;opacity:0}
-  .sim-print .ph.lendo .scan{opacity:1;animation:scan 1.6s linear infinite}
-  @keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
-  .sim-act{display:flex;flex-wrap:wrap;gap:8px}
-  .sim-out{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .status{font-family:var(--f-mono);font-size:12.5px;color:var(--txt-3);min-height:20px}
-  .status.ok{color:var(--ok)}
-  .status.go{color:var(--ouro)}
-  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) repeat(2,minmax(0,1.4fr)) minmax(0,.7fr);gap:8px}
-  .fld{display:flex;flex-direction:column;gap:4px;min-width:0}
-  .fld label{font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--txt-3)}
-  .fld output{display:block;font-family:var(--f-mono);font-size:14px;color:var(--txt);background:var(--sup-2);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-height:39px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .3s,background .3s}
-  .fld output.cheio{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--sup-2))}
-  .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .lk{padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--sup-2);border:1px solid color-mix(in srgb,var(--linha) 70%,transparent);border-radius:8px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
-  .lk.on{opacity:1;transform:none}
-  .lk b{font-size:13.5px;color:var(--txt)}
-  .lk span{font-family:var(--f-mono);font-size:12px;color:var(--txt-3);overflow-wrap:anywhere}
-  .lk i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ok)}
-
-  /* calculator */
-  .calc{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-  .calc-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .calc-in label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--txt-3)}
-  .calc-in input{font-family:var(--f-mono);font-size:14px;color:var(--txt);background:var(--sup-2);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
-  .calc-in input:focus{outline:none;border-color:var(--ouro)}
-  .calc-out{display:flex;flex-direction:column;gap:8px}
-  .res{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:8px;background:var(--sup-2);border:1px solid color-mix(in srgb,var(--linha) 70%,transparent)}
-  .res span{font-size:13px;color:var(--txt-2)}
-  .res b{font-family:var(--f-mono);font-size:17px;color:var(--txt-forte);white-space:nowrap}
-  .res.lucro{border-color:var(--ok)}
-  .res.lucro b{color:var(--ok)}
-  .res.neg{border-color:#e08a7a}
-  .res.neg b{color:#e08a7a}
-  .formula{font-family:var(--f-mono);font-size:11.5px;color:var(--txt-3);overflow-wrap:anywhere}
-
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chips span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--sup-3);border:1px solid color-mix(in srgb,var(--linha) 60%,transparent);color:var(--txt-2)}
-  .note{font-size:13px;color:var(--txt-3);max-width:54ch}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  footer{margin-top:72px;border-top:1px solid var(--linha);padding:22px 0 30px;font-size:12px;color:var(--txt-3)}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-  @media(max-width:900px){
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .sim,.calc{grid-template-columns:1fr}
-    .sim-print .ph{max-width:420px}
-  }
-  @media(max-width:640px){
-    .wrap{padding:0 16px}
-    .band .brand-name{display:none}
-    .hero{padding-top:36px}
-    .sec{padding-top:48px}
-    .stat b{font-size:26px}
-    .g2{grid-template-columns:1fr}
-    .sim,.calc{padding:14px}
-    .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .links{grid-template-columns:1fr}
-  }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back svg,.lk{transition:none}.sim-print .ph.lendo .scan{animation:none;top:50%}}
-  html{scrollbar-width:thin;scrollbar-color:var(--txt-3) var(--fundo)}
-  .back,.lang{min-height:24px}
-  footer a{display:inline-flex;align-items:center;min-height:24px}
-  @media(max-width:900px){
-    .band{transition:transform .2s}
-    .band.off{transform:translateY(-100%)}
-    .band:has(:focus-visible){transform:none}
-  }
-  @media(prefers-reduced-motion:reduce){.band{transition:none}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="projeto.css">
 <script defer src="medicao.js"></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </defs></svg>
-
-<nav class="band" aria-label="Page">
-  <div class="wrap band-in">
-    <a href="./#projetos" class="back"><svg width="18" height="18" aria-hidden="true"><use href="#i-left"/></svg><span data-pt="Voltar ao portfólio">Back to portfolio</span></a>
-    <a href="./" class="brand" aria-label="Gabriel Belcastro">
-      <img class="avatar" src="foto.jpg" alt="" width="32" height="32" />
-      <span class="brand-name">Gabriel Belcastro</span>
-    </a>
-    <button class="lang" type="button" data-lang-btn aria-label="Português / English"><span class="l-pt">PT</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
+<a class="skip" href="#main" data-pt="Pular para o projeto">Skip to project</a>
+<header class="band"><div class="shell"><div class="mast">
+  <a class="brand" href="./"><img src="foto.jpg" alt="" width="160" height="160"><span>Gabriel Belcastro</span></a>
+  <nav><a class="back" href="./#projetos" data-pt="Voltar ao portfólio">Back to portfolio</a>
+    <button class="language" type="button" data-lang-btn aria-label="Switch to Portuguese"><span class="l-pt">PT</span> / <span class="l-en on">EN</span></button>
+  </nav>
+</div></div></header>
+<main id="main">
+<div class="shell">
+  <div class="intro spread video-case">
+    <header>
+      <h1>Miles Terminal</h1>
+      <p class="lead" data-pt="Construí o terminal web da Labs Aero usado pela equipe de emissão. No mesmo lugar, cada pessoa consulta o próprio desempenho a partir da planilha de vendas, transforma um print do cliente em buscas nas quatro companhias e fecha o preço da venda.">I built the Labs Aero web terminal used by the ticketing team. Each person can review their performance from the sales sheet, turn a customer’s screenshot into searches across four airlines and settle the sale price in one place.</p>
+      <div class="actions jump"><a href="#t-try" data-pt="Experimentar o buscador">Try flight search</a><a href="#calculator" data-pt="Usar a calculadora">Use the calculator</a></div>
+    </header>
+    <section aria-labelledby="t-run">
+      <h2 class="media-title" id="t-run" data-pt="Os três módulos em 36 segundos">The three modules in 36 seconds</h2>
+      <figure>
+        <video class="frame" controls muted playsinline preload="metadata" poster="screenshots/miles-mt-video-poster.webp" width="1280" height="800" aria-labelledby="t-run">
+          <source src="video/miles-terminal-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong data-pt="Terminal real, gravado sem cortes de tela.">Uncut recording of the real terminal.</strong> <span data-pt="A planilha entra no Desempenho, o Buscador lê o pedido até gerar os quatro links e o CUV aparece preenchido. A gravação usa servidor local de demonstração, sem login real, com planilha, nomes, valores e pedido de exemplo.">A sheet loads in Performance, Flight search reads the request and produces four links, and CUV displays the completed sale. The recording uses a local demo server without a real sign-in, with a sample sheet, names, amounts and request.</span></figcaption>
+      </figure>
+    </section>
   </div>
-</nav>
 
-<main>
-<header class="hero">
-  <div class="wrap stack" style="gap:16px">
-    <span class="rot" data-pt="Terminal web · usado pela equipe de emissão · Labs Aero">Web terminal · used by the ticketing team · Labs Aero</span>
-    <h1>Miles Terminal</h1>
-    <hr />
-    <p class="lead" data-pt="O terminal de trabalho de quem emite passagem com milhas. Num só lugar, a pessoa vê o próprio desempenho a partir da planilha de vendas, transforma o print do pedido do cliente em links de busca nas quatro companhias e fecha o preço da venda.">The workspace of the people who issue tickets with miles. In one place, each person sees their own performance from the sales sheet, turns the customer's request screenshot into search links on four airlines, and settles the sale price.</p>
-    <div class="stats">
-      <div class="card stat"><b class="num">84</b><span data-pt="acessos de 33 pessoas, de abril a junho de 2026">sign-ins by 33 people, April to June 2026</span></div>
-      <div class="card stat"><b class="num">3</b><span data-pt="módulos: Desempenho, CUV/Extratos e Buscador de voos">modules: Performance, CUV/Statements and Flight search</span></div>
-      <div class="card stat"><b class="num">4</b><span data-pt="companhias com link de busca a partir de um print">airlines with a search link from one screenshot</span></div>
-      <div class="card stat"><b class="num">0</b><span data-pt="linhas da planilha enviadas ao servidor: o desempenho é calculado no navegador">sheet rows sent to the server: performance is worked out in the browser</span></div>
-    </div>
-  </div>
-</header>
+  <dl class="metrics">
+    <div><dt class="number">84</dt><dd data-pt="acessos de 33 pessoas, de abril a junho de 2026">sign-ins by 33 people, April to June 2026</dd></div>
+    <div><dt class="number">3</dt><dd data-pt="módulos: Desempenho, CUV/Extratos e Buscador de voos">modules: Performance, CUV/Statements and Flight search</dd></div>
+    <div><dt class="number">4</dt><dd data-pt="companhias com link de busca a partir de um print">airlines with a search link from one screenshot</dd></div>
+    <div><dt class="number">0</dt><dd data-pt="linhas da planilha enviadas ao servidor. O navegador calcula o desempenho.">sheet rows sent to the server. The browser calculates performance.</dd></div>
+  </dl>
 
-<section class="sec" aria-labelledby="t-run">
-  <div class="wrap wrap-l stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Execução">Run</span>
-      <h2 id="t-run" data-pt="Os três módulos em 36 segundos">The three modules in 36 seconds</h2>
-    </div>
-    <figure class="card player">
-      <video controls muted playsinline preload="metadata" poster="screenshots/miles-mt-video-poster.webp" width="1280" height="800">
-        <source src="video/miles-terminal-demo.mp4" type="video/mp4" />
-      </video>
-      <figcaption><b data-pt="Gravação do terminal rodando, sem cortes de tela">Recording of the terminal running, screens uncut</b><span data-pt="Uma planilha de vendas carregada no Desempenho, o print de um pedido lido no Buscador até os quatro links, e o CUV preenchido. Nomes, valores e o pedido são de exemplo.">A sales sheet loaded into Performance, a request screenshot read in Flight search through to the four links, and CUV filled in. Names, amounts and the request are sample data.</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="t-try">
-  <div class="wrap stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Experimente">Try it</span>
-      <h2 id="t-try" data-pt="Do print do cliente aos links de busca">From the customer's screenshot to search links</h2>
-      <p data-pt="Uma simulação do fluxo do Buscador, aqui no navegador. Na ferramenta, a leitura do print é feita por IA no servidor; aqui o resultado é o mesmo do vídeo.">A simulation of the Flight search flow, right here in the browser. In the tool, the screenshot is read by AI on the server; here the result is the same as in the video.</p>
-    </div>
-    <div class="card sim">
-      <div class="sim-print">
-        <span class="rot" data-pt="Print recebido do cliente">Screenshot from the customer</span>
-        <div class="ph" id="ph"><img src="screenshots/miles-mt-print-exemplo.webp" alt="Sample itinerary card: Rio de Janeiro GIG to Lisbon LIS, out Friday March 12, 2027, back Friday March 26, 2027, 1 adult, economy" width="520" height="300" /><div class="scan" aria-hidden="true"></div></div>
-        <div class="sim-act">
-          <button class="btn btn-p" type="button" id="bt-ler"><span class="only-en">Read with AI</span><span class="only-pt">Ler com IA</span></button>
-          <button class="btn btn-s" type="button" id="bt-gerar" disabled><span class="only-en">Generate links</span><span class="only-pt">Gerar links</span></button>
-          <button class="btn btn-s" type="button" id="bt-zerar"><span class="only-en">Reset</span><span class="only-pt">Recomeçar</span></button>
+  <section class="chapter" aria-labelledby="t-try">
+    <header>
+      <h2 id="t-try" data-pt="Do print aos links de busca">From screenshot to search links</h2>
+      <p data-pt="Experimente com o pedido do vídeo. No terminal, a IA lê o print no servidor. Esta simulação local reproduz o resultado gravado, sem executar IA nem consultar as companhias.">Try the request from the video. In the terminal, AI reads the screenshot on the server. This local simulation reproduces the recorded result without running AI or searching the airlines.</p>
+    </header>
+    <div class="simulator">
+      <div>
+        <div class="frame request-image" id="ph"><img src="screenshots/miles-mt-print-exemplo.webp" width="520" height="300" alt="Sample itinerary card: Rio de Janeiro GIG to Lisbon LIS, out Friday March 12, 2027, back Friday March 26, 2027, 1 adult, economy" data-alt-pt="Pedido de exemplo: Rio de Janeiro GIG a Lisboa LIS, ida sexta-feira, 12 de março de 2027, volta sexta-feira, 26 de março de 2027, um adulto, econômica."><div class="scan" aria-hidden="true"></div></div>
+        <div class="actions sim-actions">
+          <button class="primary" type="button" id="bt-ler" data-pt="Ler com IA">Read with AI</button>
+          <button class="secondary" type="button" id="bt-gerar" disabled data-pt="Gerar links">Generate links</button>
+          <button class="secondary" type="button" id="bt-zerar" data-pt="Recomeçar">Reset</button>
         </div>
       </div>
-      <div class="sim-out">
-        <div class="status" id="st" role="status" aria-live="polite"><span class="only-en">Waiting for a screenshot.</span><span class="only-pt">Aguardando um print.</span></div>
+      <div>
+        <p class="status" id="st" role="status" aria-live="polite">
+          <span data-state="waiting" data-pt="Aguardando um print.">Waiting for a screenshot.</span>
+          <span data-state="reading" hidden data-pt="Processando imagem…">Reading the image…</span>
+          <span data-state="ready" hidden data-pt="IA extraiu: origem, destino, data de ida, data de volta.">AI extracted: origin, destination, departure date, return date.</span>
+          <span data-state="generated" hidden data-pt="4 links gerados: Smiles, LATAM Pass, Azul Fidelidade, American Airlines.">4 links ready: Smiles, LATAM Pass, Azul Fidelidade, American Airlines.</span>
+        </p>
         <div class="fields">
-          <div class="fld"><label for="f-o" data-pt="Origem">From</label><output id="f-o"></output></div>
-          <div class="fld"><label for="f-d" data-pt="Destino">To</label><output id="f-d"></output></div>
-          <div class="fld"><label for="f-i" data-pt="Ida">Out</label><output id="f-i"></output></div>
-          <div class="fld"><label for="f-v" data-pt="Volta">Back</label><output id="f-v"></output></div>
-          <div class="fld"><label for="f-a" data-pt="Adultos">Adults</label><output id="f-a"></output></div>
+          <label for="f-o"><span data-pt="Origem">From</span><output id="f-o"></output></label>
+          <label for="f-d"><span data-pt="Destino">To</span><output id="f-d"></output></label>
+          <label for="f-i"><span data-pt="Ida">Out</span><output id="f-i"></output></label>
+          <label for="f-v"><span data-pt="Volta">Back</span><output id="f-v"></output></label>
+          <label for="f-a"><span data-pt="Adultos">Adults</span><output id="f-a"></output></label>
         </div>
-        <div class="links" id="links">
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>Smiles</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>LATAM Pass</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>Azul Fidelidade</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
-          <div class="lk"><i data-pt="Link gerado">Link ready</i><b>American Airlines</b><span>GIG → LIS · 12/03 – 26/03 · 1</span></div>
-        </div>
-        <p class="note" data-pt="Na ferramenta, cada link abre a busca de milhas da companhia já preenchida. Aqui eles não abrem nada.">In the tool, each link opens the airline's award search already filled in. Here they don't open anything.</p>
+        <ul class="sim-links" id="links">
+          <li class="lk" hidden><b>Smiles</b><span data-pt="Link gerado · GIG a LIS · 12/03 a 26/03 · 1 adulto">Link ready · GIG to LIS · March 12 to 26 · 1 adult</span></li>
+          <li class="lk" hidden><b>LATAM Pass</b><span data-pt="Link gerado · GIG a LIS · 12/03 a 26/03 · 1 adulto">Link ready · GIG to LIS · March 12 to 26 · 1 adult</span></li>
+          <li class="lk" hidden><b>Azul Fidelidade</b><span data-pt="Link gerado · GIG a LIS · 12/03 a 26/03 · 1 adulto">Link ready · GIG to LIS · March 12 to 26 · 1 adult</span></li>
+          <li class="lk" hidden><b>American Airlines</b><span data-pt="Link gerado · GIG a LIS · 12/03 a 26/03 · 1 adulto">Link ready · GIG to LIS · March 12 to 26 · 1 adult</span></li>
+        </ul>
+        <p class="meta" data-pt="No terminal, cada link abre a busca de milhas da companhia já preenchida. Aqui eles não abrem nada.">In the terminal, each link opens the airline’s award search already filled in. Here they don’t open anything.</p>
       </div>
     </div>
+  </section>
 
-    <div class="card calc">
-      <div class="stack" style="gap:12px">
-        <span class="rot" data-pt="CUV · preço da venda">CUV · sale price</span>
-        <div class="calc-in">
-          <label><span data-pt="Pontos">Points</span><input id="c-pts" type="number" inputmode="numeric" min="0" step="100" value="39600" /></label>
-          <label><span data-pt="Taxas (R$)">Fees (R$)</span><input id="c-tax" type="number" inputmode="decimal" min="0" step="0.01" value="274.65" /></label>
-          <label><span data-pt="Milheiro de venda (R$)">Sale rate per 1,000 (R$)</span><input id="c-mv" type="number" inputmode="decimal" min="0" step="0.01" value="27.49" /></label>
-          <label><span data-pt="Milheiro de custo (R$)">Cost rate per 1,000 (R$)</span><input id="c-mc" type="number" inputmode="decimal" min="0" step="0.01" value="25.50" /></label>
-          <label><span data-pt="Comissão (R$)">Commission (R$)</span><input id="c-com" type="number" inputmode="decimal" min="0" step="0.01" value="50" /></label>
-        </div>
+  <section class="chapter" aria-labelledby="calculator">
+    <header><h2 id="calculator" data-pt="Calcule o preço da venda">Calculate the sale price</h2>
+      <p data-pt="Mude os valores do exemplo. É a mesma conta que o CUV faz antes de gerar os extratos do cliente e do fornecedor.">Change the sample values. This is the same calculation CUV runs before preparing the customer and supplier statements.</p>
+    </header>
+    <div class="calculator">
+      <div class="calc-inputs">
+        <label><span data-pt="Pontos">Points</span><input id="c-pts" type="number" inputmode="numeric" min="0" step="100" value="39600"></label>
+        <label><span data-pt="Taxas (R$)">Fees (R$)</span><input id="c-tax" type="number" inputmode="decimal" min="0" step="0.01" value="274.65"></label>
+        <label><span data-pt="Milheiro de venda (R$)">Sale rate per 1,000 (R$)</span><input id="c-mv" type="number" inputmode="decimal" min="0" step="0.01" value="27.49"></label>
+        <label><span data-pt="Milheiro de custo (R$)">Cost rate per 1,000 (R$)</span><input id="c-mc" type="number" inputmode="decimal" min="0" step="0.01" value="25.50"></label>
+        <label><span data-pt="Comissão (R$)">Commission (R$)</span><input id="c-com" type="number" inputmode="decimal" min="0" step="0.01" value="50"></label>
       </div>
-      <div class="calc-out" aria-live="polite">
-        <div class="res"><span data-pt="Cliente paga">Customer pays</span><b id="r-cli"></b></div>
-        <div class="res"><span data-pt="Custo com o fornecedor">Supplier cost</span><b id="r-for"></b></div>
-        <div class="res lucro" id="r-lucro-box"><span data-pt="Lucro, já sem a comissão">Profit, after commission</span><b id="r-lucro"></b></div>
+      <div aria-live="polite">
+        <div class="res"><span data-pt="Cliente paga">Customer pays</span><b id="r-cli">R$ 1,363.25</b></div>
+        <div class="res"><span data-pt="Custo com o fornecedor">Supplier cost</span><b id="r-for">R$ 1,284.45</b></div>
+        <div class="res lucro" id="r-lucro-box"><span data-pt="Lucro, já sem a comissão">Profit, after commission</span><b id="r-lucro">R$ 28.80</b></div>
         <p class="formula" id="r-form"></p>
-        <p class="note" data-pt="Mude os números: a conta é a mesma que o CUV faz antes de gerar os extratos do cliente e do fornecedor.">Change the numbers: it's the same math CUV runs before producing the customer and supplier statements.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" aria-labelledby="t-screens">
-  <div class="wrap wrap-l stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Telas">Screens</span>
-      <h2 id="t-screens" data-pt="O que a equipe vê">What the team sees</h2>
-    </div>
-    <div class="g2">
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-desempenho-kpis.webp" alt="Performance module with a sample sales sheet loaded for Ana Ribeiro: today's issues and revenue, then 563 issues, R$ 921,541.06 revenue, R$ 99,672.29 profit and 10.8% margin" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Desempenho: o número de cada pessoa">Performance: each person's numbers</b><span data-pt="A pessoa escolhe o próprio nome e vê emissões, faturamento, lucro, margem e ticket médio, do dia e do período. A planilha é lida no navegador e não vai a servidor nenhum.">The person picks their own name and sees issues, revenue, profit, margin and average ticket, for today and for the period. The sheet is read in the browser and goes to no server.</span></figcaption>
+  <section class="chapter" aria-labelledby="t-screens">
+    <header><h2 id="t-screens" data-pt="O que a equipe vê">What the team sees</h2>
+      <p data-pt="Seis telas do terminal real no servidor local de demonstração. A planilha, os nomes e o pedido são fictícios. Abra uma captura para ler os detalhes em tamanho original.">Six screens from the real terminal on the local demo server. The sheet, names and request are fictitious. Open a screenshot to read the details at full size.</p>
+    </header>
+    <div class="gallery">
+      <figure>
+        <a class="frame" href="screenshots/miles-mt-desempenho-kpis.webp"><img src="screenshots/miles-mt-desempenho-kpis.webp" width="1280" height="800" loading="lazy" alt="Ana Ribeiro’s example sheet with today’s figures and period totals: 563 tickets, R$ 921,541.06 revenue, R$ 99,672.29 profit and 10.8% margin." data-alt-pt="Planilha de exemplo de Ana Ribeiro com os números do dia e do período: 563 emissões, R$ 921.541,06 de faturamento, R$ 99.672,29 de lucro e margem de 10,8%."></a>
+        <figcaption><strong data-pt="Desempenho individual">Individual performance</strong><span data-pt="Cada pessoa escolhe seu nome e vê emissões, faturamento, lucro, margem e ticket médio do dia e do período. A planilha é lida no navegador e não vai a servidor nenhum.">Each person selects their name to see tickets, revenue, profit, margin and average ticket for the day and the period. The browser reads the sheet without sending it to a server.</span></figcaption>
       </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-desempenho-graficos.webp" alt="Performance charts: revenue and profit by month, issue status, issues per day and split by airline" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Desempenho: mês, status, dia e companhia">Performance: month, status, day and airline</b><span data-pt="Gráficos de faturamento e lucro por mês, status das emissões, emissões por dia e divisão por companhia.">Charts of revenue and profit by month, issue status, issues per day and split by airline.</span></figcaption>
+      <figure>
+        <a class="frame" href="screenshots/miles-mt-desempenho-graficos.webp"><img src="screenshots/miles-mt-desempenho-graficos.webp" width="1280" height="800" loading="lazy" alt="Monthly revenue and profit alongside booking status, daily tickets and the airline breakdown." data-alt-pt="Faturamento e lucro por mês, situação das emissões, emissões por dia e divisão por companhia."></a>
+        <figcaption><strong data-pt="Desempenho no período">Performance over time</strong><span data-pt="Os gráficos mostram faturamento e lucro por mês, status das emissões, emissões por dia e divisão por companhia.">The charts show monthly revenue and profit, booking status, tickets per day and the split by airline.</span></figcaption>
       </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-buscador-preenchido.webp" alt="Flight search module after reading the screenshot: AI extracted origin GIG, destination LIS and both dates" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Buscador: o print vira formulário">Flight search: the screenshot becomes a form</b><span data-pt="A pessoa cola o print do pedido. A IA lê origem, destino e datas e preenche os campos.">The person pastes the request screenshot. AI reads origin, destination and dates and fills in the fields.</span></figcaption>
+      <figure>
+        <a class="frame" href="screenshots/miles-mt-buscador-preenchido.webp"><img src="screenshots/miles-mt-buscador-preenchido.webp" width="1280" height="800" loading="lazy" alt="Flight search filled from the request screenshot with GIG, LIS and both dates." data-alt-pt="Buscador preenchido a partir do print do pedido com GIG, LIS e as duas datas."></a>
+        <figcaption><strong data-pt="Do print ao formulário">From screenshot to form</strong><span data-pt="A pessoa cola o print do pedido. A IA lê origem, destino e datas e preenche os campos.">The person pastes the request screenshot. AI reads the origin, destination and dates and fills in the fields.</span></figcaption>
       </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-buscador-links.webp" alt="Four generated search links: Smiles, LATAM Pass, Azul Fidelidade and American Airlines" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Buscador: quatro companhias de uma vez">Flight search: four airlines at once</b><span data-pt="Um clique gera a busca de Smiles, LATAM Pass, Azul Fidelidade e American Airlines com os mesmos dados.">One click builds the Smiles, LATAM Pass, Azul Fidelidade and American Airlines searches with the same details.</span></figcaption>
+      <figure>
+        <a class="frame" href="screenshots/miles-mt-buscador-links.webp"><img src="screenshots/miles-mt-buscador-links.webp" width="1280" height="800" loading="lazy" alt="Search results for Smiles, LATAM Pass, Azul Fidelidade and American Airlines." data-alt-pt="Links de busca para Smiles, LATAM Pass, Azul Fidelidade e American Airlines."></a>
+        <figcaption><strong data-pt="Uma busca, quatro companhias">One request, four airlines</strong><span data-pt="Um clique gera as buscas de Smiles, LATAM Pass, Azul Fidelidade e American Airlines com os mesmos dados.">One click builds the Smiles, LATAM Pass, Azul Fidelidade and American Airlines searches with the same details.</span></figcaption>
       </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-cuv.webp" alt="CUV module filled with a sample LATAM order: sale and cost rates, points, fees and commission" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="CUV: preço e extratos da venda LATAM">CUV: price and statements for a LATAM sale</b><span data-pt="Pontos, taxas, milheiro de venda e de custo e comissão. Daí saem o extrato do cliente e o do fornecedor, prontos para colar.">Points, fees, sale and cost rates and commission. From these come the customer and supplier statements, ready to paste.</span></figcaption>
+      <figure>
+        <a class="frame" href="screenshots/miles-mt-cuv.webp"><img src="screenshots/miles-mt-cuv.webp" width="1280" height="800" loading="lazy" alt="CUV filled with a sample LATAM order, points, fees, rates and commission." data-alt-pt="CUV preenchido com pedido LATAM de exemplo, pontos, taxas, milheiros e comissão."></a>
+        <figcaption><strong data-pt="Preço e extratos da venda LATAM">Price and statements for a LATAM sale</strong><span data-pt="O CUV usa pontos, taxas, milheiros de venda e custo e comissão para preparar os extratos do cliente e do fornecedor, prontos para colar.">CUV uses points, fees, sale and cost rates and commission to prepare customer and supplier statements ready to paste.</span></figcaption>
       </figure>
-      <figure class="card shot">
-        <img src="screenshots/miles-mt-inicio.webp" alt="Miles Terminal home with the module list on the left and cards for Performance, CUV/Statements and Flight search" width="1280" height="800" loading="lazy" />
-        <figcaption><b data-pt="Início">Home</b><span data-pt="Menu fixo à esquerda; cada módulo abre ao lado sem recarregar a página. Tutoriais em vídeo para quem chega.">Fixed menu on the left; each module opens beside it without reloading the page. Video tutorials for newcomers.</span></figcaption>
+      <figure>
+        <a class="frame" href="screenshots/miles-mt-inicio.webp"><img src="screenshots/miles-mt-inicio.webp" width="1280" height="800" loading="lazy" alt="Terminal home with the module list on the left and Performance, CUV/Statements and Flight search beside it." data-alt-pt="Início do terminal com menu à esquerda e acessos a Desempenho, CUV/Extratos e Buscador de voos."></a>
+        <figcaption><strong data-pt="Início do terminal">Terminal home</strong><span data-pt="Cada módulo abre ao lado do menu fixo à esquerda sem recarregar a página. Tutoriais em vídeo orientam quem chega.">Each module opens beside the fixed left menu without reloading the page. Video tutorials guide newcomers.</span></figcaption>
       </figure>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" aria-labelledby="t-how">
-  <div class="wrap stack">
-    <div class="sec-h">
-      <span class="rot" data-pt="Como foi feito">How it's built</span>
-      <h2 id="t-how" data-pt="Por baixo">Under the hood</h2>
+  <section class="chapter spread" aria-labelledby="t-how">
+    <h2 id="t-how" data-pt="Como foi feito">How it was built</h2>
+    <div class="prose">
+      <p data-pt="JavaScript · Tailwind · Chart.js · SheetJS em Web Worker · Node.js · Express · Python · IA de visão · OCR · Puppeteer · Playwright · Login Google com lista de acesso · Docker Swarm · Traefik · Claude Code">JavaScript · Tailwind · Chart.js · SheetJS in a Web Worker · Node.js · Express · Python · Vision AI · OCR · Puppeteer · Playwright · Google sign-in with an allow-list · Docker Swarm · Traefik · Claude Code</p>
+      <p class="note" data-pt="Ferramenta interna de uma agência de milhas. O código é privado.">Internal tool of a miles agency. The code is private.</p>
     </div>
-    <div class="chips" aria-label="Stack">
-      <span>JavaScript</span><span>Tailwind</span><span>Chart.js</span><span data-pt="SheetJS em Web Worker">SheetJS in a Web Worker</span><span>Node.js</span><span>Express</span><span>Python</span><span data-pt="IA de visão">Vision AI</span><span>OCR</span><span>Puppeteer</span><span>Playwright</span><span data-pt="Login Google com lista de acesso">Google sign-in with an allow-list</span><span>Docker Swarm</span><span>Traefik</span><span>Claude Code</span>
-    </div>
-    <p class="note" data-pt="Uso interno de uma agência de milhas; o código é privado. A gravação e as telas são do terminal de verdade, rodando num servidor local de demonstração: sem login real, com a planilha, os nomes e o pedido inventados. A busca nas companhias e a leitura por IA não rodam nesta página.">Internal tool of a miles agency; the code is private. The recording and the screens are the real terminal, running on a local demo server: no real sign-in, with a made-up sheet, names and request. The airline searches and the AI reading don't run on this page.</p>
-    <div class="cta">
-      <a href="./#projetos" class="btn btn-p"><span data-pt="Ver os outros projetos">See the other projects</span><svg width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></a>
-      <a href="./#contato" class="btn btn-s" data-pt="Falar comigo">Get in touch</a>
-    </div>
-  </div>
-</section>
+  </section>
+</div>
+<section class="closing"><div class="shell"><h2 data-pt="Vamos conversar">Let’s talk</h2><div class="actions"><a class="button" href="./#contato" data-pt="Falar comigo">Get in touch</a><a href="./#projetos" data-pt="Ver os outros projetos">See the other projects</a></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Gabriel Belcastro</span><a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a><a href="./">gabrielbelcastro.labsaero.com</a></div>
-</footer>
-
+<footer class="shell foot"><span>© 2026 Gabriel Belcastro</span><a href="./privacidade.html" data-pt="Visitas medidas com Microsoft Clarity · Privacidade">Visits measured with Microsoft Clarity · Privacy</a><a href="./">gabrielbelcastro.labsaero.com</a></footer>
 <script>
-  (function(){
-    var els=document.querySelectorAll('[data-pt]');
-    els.forEach(function(e){ e.setAttribute('data-en', e.textContent); });
-    var lang=null;
-    try{ lang=localStorage.getItem('lang'); }catch(e){}
-    if(lang!=='pt' && lang!=='en') lang=((navigator.language||'en').toLowerCase().indexOf('pt')===0)?'pt':'en';
-    var $=function(id){return document.getElementById(id);};
+(() => {
+  const get = id => document.getElementById(id);
+  const texts = document.querySelectorAll('[data-pt]');
+  const images = document.querySelectorAll('[data-alt-pt]');
+  const languageButton = document.querySelector('[data-lang-btn]');
+  const englishTitle = document.title;
+  texts.forEach(el => { el.dataset.en = el.textContent; });
+  images.forEach(el => { el.dataset.altEn = el.alt; });
+  let lang = /^pt/i.test(navigator.language) ? 'pt' : 'en';
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'pt' || saved === 'en') lang = saved;
+  } catch {}
 
-    /* --- CUV calculator --- */
-    function n(id){ var v=parseFloat($(id).value); return isFinite(v)?v:0; }
-    function brl(v){
-      var loc=(lang==='pt')?'pt-BR':'en-US';
-      return 'R$ '+v.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2});
-    }
-    function calc(){
-      var mil=n('c-pts')/1000, tax=n('c-tax');
-      var cli=Math.round((mil*n('c-mv')+tax)*100)/100;
-      var forn=Math.round((mil*n('c-mc')+tax)*100)/100;
-      var lucro=Math.round((cli-forn-n('c-com'))*100)/100;
-      $('r-cli').textContent=brl(cli);
-      $('r-for').textContent=brl(forn);
-      $('r-lucro').textContent=brl(lucro);
-      $('r-lucro-box').className='res '+(lucro<0?'neg':'lucro');
-      var k=mil.toLocaleString((lang==='pt')?'pt-BR':'en-US',{maximumFractionDigits:3});
-      $('r-form').textContent=(lang==='pt')
-        ? 'cliente = '+k+' mil × milheiro de venda + taxas · lucro = cliente − fornecedor − comissão'
-        : 'customer = '+k+'k × sale rate + fees · profit = customer − supplier − commission';
-    }
-    ['c-pts','c-tax','c-mv','c-mc','c-com'].forEach(function(id){ $(id).addEventListener('input',calc); });
+  function number(id) {
+    const value = parseFloat(get(id).value);
+    return Number.isFinite(value) ? value : 0;
+  }
+  function currency(value) {
+    return 'R$ ' + value.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+  }
+  function calculate() {
+    const thousands = number('c-pts') / 1000;
+    const fees = number('c-tax');
+    const customer = Math.round((thousands * number('c-mv') + fees) * 100) / 100;
+    const supplier = Math.round((thousands * number('c-mc') + fees) * 100) / 100;
+    const profit = Math.round((customer - supplier - number('c-com')) * 100) / 100;
+    get('r-cli').textContent = currency(customer);
+    get('r-for').textContent = currency(supplier);
+    get('r-lucro').textContent = currency(profit);
+    get('r-lucro-box').className = 'res ' + (profit < 0 ? 'neg' : 'lucro');
+    const k = thousands.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', {maximumFractionDigits: 3});
+    get('r-form').textContent = lang === 'pt'
+      ? 'cliente = ' + k + ' mil × milheiro de venda + taxas · lucro = cliente − fornecedor − comissão'
+      : 'customer = ' + k + 'k × sale rate + fees · profit = customer − supplier − commission';
+  }
+  ['c-pts','c-tax','c-mv','c-mc','c-com'].forEach(id => get(id).addEventListener('input', calculate));
 
-    function apply(l){
-      lang=l;
-      els.forEach(function(e){ e.textContent=(l==='pt')?e.getAttribute('data-pt'):e.getAttribute('data-en'); });
-      document.documentElement.lang=(l==='pt')?'pt-BR':'en';
-      document.title=(l==='pt')?'Miles Terminal — Demonstração · Gabriel Belcastro':'Miles Terminal — Demo · Gabriel Belcastro';
-      document.querySelectorAll('[data-lang-btn]').forEach(function(b){
-        b.querySelector('.l-en').classList.toggle('on', l==='en');
-        b.querySelector('.l-pt').classList.toggle('on', l==='pt');
+  function apply(next) {
+    lang = next;
+    const pt = lang === 'pt';
+    document.documentElement.lang = pt ? 'pt-BR' : 'en';
+    document.title = pt ? 'Miles Terminal — Demonstração · Gabriel Belcastro' : englishTitle;
+    texts.forEach(el => { el.textContent = pt ? el.dataset.pt : el.dataset.en; });
+    images.forEach(el => { el.alt = pt ? el.dataset.altPt : el.dataset.altEn; });
+    languageButton.querySelector('.l-pt').classList.toggle('on', pt);
+    languageButton.querySelector('.l-en').classList.toggle('on', !pt);
+    languageButton.setAttribute('aria-label', pt ? 'Mudar para inglês' : 'Switch to Portuguese');
+    try { localStorage.setItem('lang', next); } catch {}
+    calculate();
+  }
+  languageButton.addEventListener('click', () => apply(lang === 'pt' ? 'en' : 'pt'));
+
+  const readButton = get('bt-ler');
+  const generateButton = get('bt-gerar');
+  const fields = [['f-o','GIG'],['f-d','LIS'],['f-i','12/03/2027'],['f-v','26/03/2027'],['f-a','1']];
+  const links = Array.from(document.querySelectorAll('#links .lk'));
+  const messages = document.querySelectorAll('#st [data-state]');
+  let timers = [];
+  function later(callback, delay) { timers.push(setTimeout(callback, delay)); }
+  function showStatus(state) {
+    messages.forEach(message => { message.hidden = message.dataset.state !== state; });
+  }
+  function reset() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    get('ph').classList.remove('lendo');
+    fields.forEach(([id]) => {
+      get(id).textContent = '';
+      get(id).classList.remove('cheio');
+    });
+    links.forEach(link => { link.hidden = true; });
+    readButton.disabled = false;
+    generateButton.disabled = true;
+    showStatus('waiting');
+  }
+  readButton.addEventListener('click', () => {
+    reset();
+    readButton.disabled = true;
+    get('ph').classList.add('lendo');
+    showStatus('reading');
+    later(() => {
+      get('ph').classList.remove('lendo');
+      fields.forEach(([id, value], index) => {
+        later(() => {
+          get(id).textContent = value;
+          get(id).classList.add('cheio');
+        }, index * 180);
       });
-      try{ localStorage.setItem('lang',l); }catch(e){}
-      calc();
-    }
-    document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click',function(){ apply(lang==='pt'?'en':'pt'); }); });
+      later(() => {
+        showStatus('ready');
+        generateButton.disabled = false;
+        generateButton.focus();
+      }, fields.length * 180);
+    }, 1800);
+  });
+  generateButton.addEventListener('click', () => {
+    generateButton.disabled = true;
+    links.forEach((link, index) => later(() => { link.hidden = false; }, index * 160));
+    later(() => showStatus('generated'), 4 * 160);
+  });
+  get('bt-zerar').addEventListener('click', () => { reset(); readButton.focus(); });
+  apply(lang);
 
-    /* --- Flight search simulation (sample data only) --- */
-    var ph=$('ph'), st=$('st'), btLer=$('bt-ler'), btGerar=$('bt-gerar');
-    var campos=[['f-o','GIG'],['f-d','LIS'],['f-i','12/03/2027'],['f-v','26/03/2027'],['f-a','1']];
-    var timers=[];
-    function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
-    function status(en,pt,cls){
-      st.className='status'+(cls?' '+cls:'');
-      st.textContent='';
-      var a=document.createElement('span'); a.className='only-en'; a.textContent=en;
-      var b=document.createElement('span'); b.className='only-pt'; b.textContent=pt;
-      st.appendChild(a); st.appendChild(b);
-    }
-    function zerar(){
-      timers.forEach(clearTimeout); timers=[];
-      ph.classList.remove('lendo');
-      campos.forEach(function(c){ var o=$(c[0]); o.textContent=''; o.classList.remove('cheio'); });
-      document.querySelectorAll('#links .lk').forEach(function(l){ l.classList.remove('on'); });
-      btLer.disabled=false; btGerar.disabled=true;
-      status('Waiting for a screenshot.','Aguardando um print.');
-    }
-    btLer.addEventListener('click',function(){
-      zerar(); btLer.disabled=true;
-      ph.classList.add('lendo');
-      status('Reading the image…','Processando imagem…','go');
-      later(function(){
-        ph.classList.remove('lendo');
-        campos.forEach(function(c,i){ later(function(){ var o=$(c[0]); o.textContent=c[1]; o.classList.add('cheio'); },i*180); });
-        later(function(){
-          status('AI extracted: origin, destination, departure date, return date.','IA extraiu: origem, destino, data de ida, data de volta.','ok');
-          btGerar.disabled=false; btGerar.focus();
-        },campos.length*180);
-      },1800);
-    });
-    btGerar.addEventListener('click',function(){
-      btGerar.disabled=true;
-      document.querySelectorAll('#links .lk').forEach(function(l,i){ later(function(){ l.classList.add('on'); },i*160); });
-      later(function(){ status('4 links ready: Smiles, LATAM Pass, Azul Fidelidade, American Airlines.','4 links gerados: Smiles, LATAM Pass, Azul Fidelidade, American Airlines.','ok'); },4*160);
-    });
-    $('bt-zerar').addEventListener('click',function(){ zerar(); btLer.focus(); });
-
-    apply(lang);
-
-    // phone: the bar hides going down and comes back going up
-    var bar=document.querySelector('.band'), lastY=window.scrollY;
-    window.addEventListener('scroll', function(){
-      var y=window.scrollY;
-      if(Math.abs(y-lastY)<6) return;
-      bar.classList.toggle('off', y>lastY && y>120);
-      lastY=y;
-    }, {passive:true});
-  })();
+  const band = document.querySelector('.band');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 6) return;
+    band.classList.toggle('off', y > lastY && y > 120);
+    lastY = y;
+  }, {passive:true});
+})();
 </script>
 </body>
 </html>
