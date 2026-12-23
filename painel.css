@@ -49,7 +49,7 @@ span[id][aria-hidden="true"]:empty{position:absolute;width:0;height:0}
 .side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--linha);display:flex;flex-direction:column;gap:10px;min-width:0}
 .where{font-size:14px;line-height:1.45;color:var(--txt-3)}
 .side-links{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.side-links a{display:inline-flex;align-items:center;min-height:32px;max-width:100%;font-size:14px;font-weight:600;line-height:1.35;color:var(--txt-2);overflow-wrap:anywhere}
+.side-links a{display:inline-flex;align-items:center;min-height:32px;max-width:100%;font-size:14px;font-weight:600;line-height:1.35;color:var(--txt-2);overflow-wrap:break-word}
 .side-links a:hover{color:var(--ouro)}
 .lang{display:inline-flex;gap:7px;align-items:center;min-height:44px;padding:6px 0;background:none;border:0;color:var(--txt-3);font:inherit;font-size:14px;font-weight:700;cursor:pointer;align-self:flex-start}
 .lang .on{color:var(--ouro)}
@@ -239,14 +239,15 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
   .section-head h2,.clara h2{font-size:27px}
   .systems-grid{grid-template-columns:1fr;gap:30px}
   .table-wrap{border-left:0;border-right:0;border-radius:0}
-  .proj .tb thead{display:none}
+  .proj .tb,.proj .tb tbody{display:block}
+  .proj .tb thead,.proj .tb colgroup{display:none}
   .proj .tb tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 2px;border-bottom:1px solid #22313b}
   .proj .tb tr:last-child{border-bottom:0}
   .proj .tb td{padding:0;border:0;font-size:14px;line-height:1.4}
-  .proj .tb .nm{font-size:15px}
+  .proj .tb .nm{font-size:15px;grid-column:1/-1;grid-row:1}
   .proj .tb .wh{grid-column:1;grid-row:2}
   .proj .tb .ds{grid-column:1/-1;grid-row:3;font-size:14px}
-  .proj .tb .lg{grid-column:2;grid-row:1;text-align:right}
+  .proj .tb .lg{grid-column:2;grid-row:2;text-align:right}
   .proj-note{padding-left:2px;padding-right:2px}
   .steps th,.steps td{padding:10px 12px;font-size:14px}
   .sites-grid{grid-template-columns:1fr;gap:22px}
