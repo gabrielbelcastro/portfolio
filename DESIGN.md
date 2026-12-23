@@ -1,88 +1,46 @@
----
-name: Gabriel Belcastro portfolio
-description: A résumé first, a showcase second. In the first screen a recruiter reads who Gabriel is, what he does and that he is available, and can play a real test call.
-colors:
-  background: "#FBFBFA"
-  surface: "#FFFFFF"
-  line: "#E3E5E8"
-  line-strong: "#D5D8DD"
-  ink: "#0E1116"
-  text: "#2B3038"
-  muted: "#5B616B"
-  accent: "#2747E6"
-  accent-hover: "#1A33B8"
-  accent-soft: "#8FA3FF"
-  dark: "#0E1116"
-  dark-raised: "#1A1E25"
-  ok-text: "#1F6B3A"
-  ok-surface: "#E8F4EC"
-typography:
-  display:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "clamp(44px, 6.4vw, 76px)"
-    fontWeight: 600
-    letterSpacing: "-0.035em"
-    lineHeight: 1.02
-  headline:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "clamp(28px, 3.4vw, 40px)"
-    fontWeight: 600
-    letterSpacing: "-0.03em"
-  body:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "16px"
-    lineHeight: 1.6
-  label:
-    fontFamily: "Geist Mono, ui-monospace, monospace"
-    fontSize: "12px"
-    letterSpacing: "0.06em"
-    textTransform: uppercase
-radius:
-  button: "10px"
-  card: "14px-16px"
-  pill: "999px"
----
+# Sistema visual da inicial de Gabriel Belcastro
 
-# Design
+## Identidade e hierarquia
 
-Redone in December 2026 with Claude Design. The previous version (airport signage: black
-plates, signal yellow, Barlow Condensed in every heading) read as a warning sign, not as a
-résumé, and opened on the voice demo instead of on the person.
+A assinatura é a foto pequena com o nome. O nome por extenso é o único `h1`. O cargo vem imediatamente depois, com a redação do currículo em cada idioma. A disponibilidade precede o nome e a ação primária abre um e-mail.
 
-## Principles
+A peça dominante é a ligação da Clara. Tela, áudio e legenda formam uma unidade. O violeta reaparece no contato e liga a demonstração ao próximo passo do visitante. O dourado, o azul das companhias e as cores dos painéis pertencem às capturas dos produtos.
 
-1. **Résumé first.** The first screen answers who, what role, available or not, and how to
-   reach him. The test call sits beside that, not in place of it.
-2. **One accent.** Blue `#2747E6` only on the primary button, links in text and small labels.
-   Everything else is ink on near-white.
-3. **Dark only where it means something.** The call card (a real recording) and the contact box
-   are the only dark surfaces, so the eye lands on them.
-4. **Numbers in view.** Commits, projects and results sit in a stats strip under the hero, not
-   inside tables.
-5. **Screens carry the projects.** Each project card leads with a real screenshot; the text is
-   two lines and the stack.
+## Paleta
 
-## Page order (index.html)
+| Uso | Valor |
+|---|---|
+| Fundo da página | `#FAFAFA` |
+| Títulos, corpo e botão principal | `#191722` |
+| Legendas, contexto e metadados | `#595762` |
+| Divisórias leves | `#D5D2DA` |
+| Links e controles de expansão | `#5134A0` |
+| Fundo do áudio e do contato | `#33235C` |
+| Texto secundário e botão de reprodução sobre violeta | `#E4DBFF` |
+| Disponibilidade | `#236646` |
 
-Nav · hero (name, role, pitch, buttons, location) + call card · stats strip · experience
-timeline · project grid + smaller list · voice AI section (steps with real/simulated tags,
-transcript) · how I work (skills in four groups) · contact · footer.
+A disponibilidade tem descrição escrita. Os passos da ligação identificam em texto o que foi medido, produzido e simulado. Em áreas claras, o foco usa um contorno ocre. Sobre violeta, usa amarelo claro.
 
-## Components
+## Tipografia
 
-- **Buttons:** 44px high, 10px radius. Primary is accent on white text; ghost is a 1px
-  `line-strong` border. On dark surfaces: light button and outline button with a transparent
-  background.
-- **Labels:** Geist Mono, 12px, uppercase, 0.06em tracking, muted or accent.
-- **Cards and frames:** white surface, 1px `line` border, 14–16px radius, soft shadow only on
-  screenshot frames.
-- **Proof tags:** green `ok-text` on `ok-surface` for what is real; neutral for simulated.
+Manrope desenha o nome, títulos e números. DM Sans serve à leitura contínua. Ambas têm fallback para a fonte de sistema. O corpo parte de `1rem` com entrelinha de `1.55`. Legendas e datas usam `0.9375rem`. A entrelinha apertada de `.96` é exclusiva do nome em duas linhas. Títulos de seção usam `1.08`. Contagens e durações conservam o formato de cada idioma ou do relógio.
 
-## Rules kept from before
+## Grade e ritmo
 
-- No build step, vanilla JS. PT/EN: elements with `data-pt` hold text only; the script swaps
-  `textContent` and stores `data-en`.
-- The player keeps the real RMS peaks, click/drag/arrow seeking and the ARIA slider.
-- `prefers-reduced-motion` turns transitions off.
-- The subpages (`capturador-azul.html`, `miles-terminal.html`) use the same tokens and link
-  back to `./#projetos`.
+O conteúdo fica centralizado em até `91rem`, incluindo margens internas fluidas. A abertura tem duas colunas e alinha o nome ao conjunto da demonstração. A seleção visual usa duas larguras diferentes. Um pequeno deslocamento no segundo projeto marca a passagem de um exemplo ao outro. Na experiência e no método, o título ocupa a coluna mais curta, deixando uma medida confortável para a leitura.
+
+As seções principais guardam de `3.5rem` a `7rem` entre si. Dentro de uma seção, legenda e imagem ficam próximas. Divisórias de um pixel delimitam capítulos e entradas do índice. Abaixo de `45rem`, a composição segue a ordem do HTML em uma coluna. No topo móvel ficam assinatura, acesso aos projetos e idiomas. O contato direto permanece na apresentação.
+
+## Componentes
+
+- **Abertura.** Uma ação primária de e-mail e um link para LinkedIn. A foto de 160 px permanece pequena.
+- **Ligação.** Imagem real com recorte no celular, legenda visível, onda derivada da gravação, botão com nome acessível e posição ajustável por teclado. O áudio nativo atende à versão sem JavaScript. O link abaixo leva à transcrição e às condições do teste.
+- **Projetos selecionados.** Duas capturas com fundo discreto, nome clicável e uma frase que explica o trabalho poupado ou a decisão apoiada pela tela.
+- **Índice.** Uma expansão nativa contém os 18 projetos em HTML. Cada entrada preserva finalidade, repositório, linguagem e destino quando disponível. Os números de produção, commits e pull requests trazem sua unidade e seu contexto.
+- **Sites.** Miniatura integral, nome e finalidade. Destinos fora do ar recebem descrição de estado.
+- **Contato.** E-mail visível e selecionável, link `mailto:`, ação de cópia com confirmação e perfis públicos.
+- **Idioma.** Inglês no HTML. `data-pt` só em elementos de texto. A troca também atualiza título, idioma do documento, alternativas das imagens e nomes dos controles. O armazenamento usa a chave existente `lang`.
+
+## Continuidade
+
+Ao acrescentar projetos, escolha a tela pelo que ela permite entender. Preserve as âncoras públicas mesmo se o título visível mudar. A qualificação de uma demonstração deve viajar com ela em qualquer nova composição. Este sistema descreve a inicial entregue nesta rodada. A aplicação às páginas internas depende da aprovação visual.
