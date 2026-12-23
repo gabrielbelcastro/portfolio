@@ -77,7 +77,7 @@ button.ln.ag b{color:var(--info)}
 .tech-row{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;overflow:hidden;margin:18px 0 0;padding:0;font-size:14px;line-height:1.45;color:var(--txt-2)}
 .tech-row li{display:inline-flex;align-items:center;min-height:28px;position:relative;left:-24px}
 .tech-row li::before{content:"·";flex:0 0 24px;text-align:center;color:var(--ouro);font-weight:700}
-.note-block{margin-top:12px;font-size:16px;color:var(--txt-3);max-width:68ch}
+.note-block{margin-top:12px;font-size:16px;color:var(--txt-3);max-width:54ch}
 
 @media(max-width:1120px){
   .in-intro{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -136,7 +136,7 @@ html[lang="en"] .only-pt,html[lang="pt-BR"] .only-en{display:none}
 .demo-panel{border:1px solid var(--linha);border-radius:6px;background:var(--fundo-2);padding:22px}
 .demo-panel+.demo-panel{margin-top:18px}
 .demo-panel h3{font-size:22px;line-height:1.25;letter-spacing:-.015em}
-.demo-intro{margin-top:7px;font-size:16px;color:var(--txt-2);max-width:68ch}
+.demo-intro{margin-top:7px;font-size:16px;color:var(--txt-2);max-width:50ch}
 .sim-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start;margin-top:18px}
 .sim-print h4,.calc-grid h4{margin:0 0 10px;font-size:16px;line-height:1.35}
 .ph{position:relative;max-width:502px;border:1px solid var(--linha);border-radius:6px;overflow:hidden;background:var(--sup)}
@@ -209,6 +209,7 @@ html[lang="en"] .only-pt,html[lang="pt-BR"] .only-en{display:none}
 .privacy-summary ul{list-style:none;margin:10px 0 0;padding:0}
 .privacy-summary li{padding:11px 0;border-bottom:1px solid var(--linha);font-size:16px;color:var(--txt-2)}
 .privacy-contact{font-size:17px;line-height:1.6;color:var(--txt-2);max-width:68ch}
+.privacy-contact a{display:inline-block;padding:3px 0}
 .privacy-contact a{overflow-wrap:anywhere}
 .not-found-main{justify-content:center}
 .not-found{max-width:62ch}
