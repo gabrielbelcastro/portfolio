@@ -46,6 +46,7 @@ span[id][aria-hidden="true"]:empty{position:absolute;width:0;height:0}
 .nav a{display:flex;align-items:center;min-height:42px;padding:9px 12px;border-radius:6px;color:var(--txt-2);font-size:15px;font-weight:550;text-decoration:none!important}
 .nav a:hover{background:var(--sup);color:var(--txt)}
 .nav a.on{background:var(--sup);color:var(--txt);box-shadow:inset 3px 0 0 var(--ouro)}
+.nav .curto{display:none}
 .side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--linha);display:flex;flex-direction:column;gap:10px;min-width:0}
 .where{font-size:14px;line-height:1.45;color:var(--txt-3)}
 .side-links{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
@@ -153,6 +154,17 @@ details.log[open] summary::after{content:"−"}
 .tech-list li{display:flex;align-items:center;min-height:28px}
 .clara .note{margin-top:12px}
 
+/* IA local e segurança */
+.machine{margin-top:22px}
+.models td,.models th{padding-left:12px;padding-right:12px}
+.models .num{font-size:14px;color:var(--txt-2);white-space:nowrap}
+#seguranca .table-wrap+.note{margin-top:12px}
+.sec-h3{margin-top:36px;font-size:20px;line-height:1.3;letter-spacing:-.015em}
+.sec-intro{margin:8px 0 18px;font-size:16px;color:var(--txt-2);max-width:78ch}
+.sec-h3+.jobs{margin-top:14px}
+.attacks{table-layout:fixed}
+.attacks th:first-child{width:20%}
+
 /* Sites */
 .sites-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .site img{display:block;width:100%;height:auto;aspect-ratio:1280/750;object-fit:cover;object-position:top;border:1px solid var(--linha);border-radius:6px;background:var(--sup)}
@@ -226,7 +238,10 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
   .clara-panel{padding:22px 18px}
 }
 @media(max-width:640px){
-  .nav a:first-child{display:none}
+  .nav a:first-child,.nav .longo{display:none}
+  .nav .curto{display:inline}
+  .nav{column-gap:0}
+  .nav a{padding:8px}
   .hero h1{font-size:39px}
   .hero .row-btns{width:100%}
   .hero .btn{flex:1 1 150px}
@@ -250,6 +265,15 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
   .proj .tb .lg{grid-column:2;grid-row:2;text-align:right}
   .proj-note{padding-left:2px;padding-right:2px}
   .steps th,.steps td{padding:10px 12px;font-size:14px}
+  .models th,.models td{padding-left:6px;padding-right:6px}
+  .attacks thead,.attacks tbody{display:block}
+  .attacks tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:12px 2px;border-bottom:1px solid #22313b}
+  .attacks tbody tr:last-child{border-bottom:0}
+  .attacks th:first-child{display:none}
+  .attacks thead tr{padding:0;background:var(--sup)}
+  .attacks th{padding:10px 2px;border:0}
+  .attacks td{padding:0;border:0}
+  .attacks .nm{grid-column:1/-1}
   .sites-grid{grid-template-columns:1fr;gap:22px}
   .site{display:grid;grid-template-columns:148px minmax(0,1fr);gap:16px;align-items:start}
   .site figcaption{padding-top:0}

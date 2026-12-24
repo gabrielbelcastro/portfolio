@@ -40,10 +40,11 @@
     <a href="#top" data-sec="top" class="on"><span data-pt="Visão geral">Overview</span></a>
     <a href="#sistemas" data-sec="sistemas"><span data-pt="Sistemas">Systems</span></a>
     <a href="#projetos" data-sec="projetos"><span data-pt="Projetos">Projects</span></a>
-    <a href="#voz" data-sec="voz"><span data-pt="Ligação da Clara">Clara's call</span></a>
+    <a href="#voz" data-sec="voz"><span class="longo" data-pt="Ligação da Clara">Clara's call</span><span class="curto" data-pt="IA de voz">Voice AI</span></a>
+    <a href="#seguranca" data-sec="seguranca"><span data-pt="Segurança">Security</span></a>
     <a href="#sites" data-sec="sites"><span data-pt="Sites">Sites</span></a>
     <a href="#experiencia" data-sec="experiencia"><span data-pt="Experiência">Experience</span></a>
-    <a href="#sobre" data-sec="sobre"><span data-pt="Como eu trabalho">How I work</span></a>
+    <a href="#sobre" data-sec="sobre"><span class="longo" data-pt="Como eu trabalho">How I work</span><span class="curto" data-pt="Sobre">About</span></a>
     <a href="#contato" data-sec="contato"><span data-pt="Contato">Contact</span></a>
   </nav>
   <div class="side-foot">
@@ -269,6 +270,75 @@
     </div>
   </section>
 
+  <section class="section" id="seguranca" aria-labelledby="segurancaTitle">
+    <div class="section-head">
+      <h2 id="segurancaTitle" data-pt="IA local e segurança">Local AI and security</h2>
+      <p class="note" data-pt="Teste ofensivo só com autorização do dono do sistema">Offensive testing only with the system owner's permission</p>
+    </div>
+    <div class="how-grid">
+      <div>
+        <p class="how-intro" data-pt="Os modelos rodam na minha placa de vídeo, sem nuvem. Os abliterados tiveram a recusa removida dos pesos e respondem sobre ataque e defesa.">The models run on my own graphics card, no cloud. The abliterated ones had refusals removed from the weights and answer about attack and defense.</p>
+        <div class="stack-rows machine">
+          <div><span data-pt="Placa de vídeo">Graphics card</span><span>NVIDIA RTX 5070 Ti, 16 GB</span></div>
+          <div><span data-pt="Processador">Processor</span><span>AMD Ryzen 7 5700G</span></div>
+          <div><span data-pt="Memória">Memory</span><span>32 GB</span></div>
+          <div><span data-pt="Motores">Engines</span><span data-pt="llama.cpp com CUDA e Basalt; o llama-swap troca de modelo">llama.cpp with CUDA and Basalt; llama-swap switches models</span></div>
+          <div><span data-pt="Contexto">Context</span><span data-pt="64 mil tokens">64k tokens</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="table-wrap"><table class="tb models">
+          <thead><tr><th data-pt="Modelo">Model</th><th data-pt="Recusa">Refusals</th><th data-pt="Acertos">Correct</th><th>Tokens/s</th></tr></thead>
+          <tbody>
+          <tr><td class="nm">Qwen4 35B</td><td class="ds" data-pt="padrão">standard</td><td class="num">123</td><td class="num">272</td></tr>
+          <tr><td class="nm" data-pt="Qwen4 35B abliterado">Qwen4 35B abliterated</td><td class="ds" data-pt="removida">removed</td><td class="num">122</td><td class="num">258</td></tr>
+          <tr><td class="nm">Inkling 2 Mini Unbound</td><td class="ds" data-pt="removida">removed</td><td class="num">118</td><td class="num" data-pt="86 a 138">86 to 138</td></tr>
+          <tr><td class="nm">Qwen4 35B Cyber</td><td class="ds" data-pt="removida">removed</td><td class="num">116</td><td class="num">155</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" data-pt="Bateria minha de 136 perguntas: matemática, conhecimento e português. Na nota eles empatam; a diferença está na velocidade e na memória que cada um pede.">My own set of 136 questions: math, knowledge and Portuguese. On score they tie; the difference is speed and how much memory each one needs.</p>
+      </div>
+    </div>
+
+    <h3 class="sec-h3" data-pt="Auditoria do conector de WhatsApp">Audit of the WhatsApp connector</h3>
+    <p class="sec-intro" data-pt="Uma IA acusa a falha, outra tenta derrubar a acusação, e só fica o que se confirma no código. Cinco falhas foram consertadas e publicadas em 22/12/2026, e nove testes repetem os ataques. O Inkling abliterado, rodando no meu PC, leu o login e a interface e também achou a última da lista; o resto foi lido com o Claude.">One AI reports the flaw, another tries to knock the report down, and only what the code confirms stays. Five flaws were fixed and shipped on December 22, 2026, and nine tests repeat the attacks. The abliterated Inkling, running on my PC, read the login and the interface and also found the last one on the list; the rest was read with Claude.</p>
+    <div class="table-wrap"><table class="tb attacks">
+        <thead><tr><th data-pt="Ataque">Attack</th><th data-pt="O que acontecia">What happened</th><th data-pt="Como ficou">Now</th></tr></thead>
+        <tbody>
+          <tr><td class="nm" data-pt="Contato falso">Fake contact</td><td class="ds" data-pt="Quem se chamasse “Mãe” no perfil podia receber a mensagem da mãe.">Anyone whose profile name was “Mom” could receive the message meant for mom.</td><td class="ds" data-pt="Nome de perfil aparece marcado e nunca cobre o nome salvo.">Profile names are marked and never override a saved name.</td></tr>
+          <tr><td class="nm" data-pt="Nome parecido">Similar name</td><td class="ds" data-pt="O envio ia para a primeira conversa que casasse com o texto.">Messages went to the first chat that matched the text.</td><td class="ds" data-pt="Só envia com nome completo, número inteiro ou identificador.">It only sends with a full name, a full number or an ID.</td></tr>
+          <tr><td class="nm" data-pt="Fala forjada">Forged line</td><td class="ds" data-pt="Uma quebra de linha imitava uma mensagem minha na leitura da IA.">A line break could pass for a message of mine when the AI read the chat.</td><td class="ds" data-pt="A quebra vira um sinal visível na mesma linha.">The break becomes a visible mark on the same line.</td></tr>
+          <tr><td class="nm" data-pt="Mensagem reescrita">Rewritten message</td><td class="ds" data-pt="Repetir um identificador trocava o texto de outra pessoa.">Reusing an ID replaced someone else's text.</td><td class="ds" data-pt="Só o autor da mensagem consegue atualizar.">Only the message's author can update it.</td></tr>
+          <tr><td class="nm" data-pt="Enxurrada de códigos">Code flood</td><td class="ds" data-pt="Qualquer um podia pedir autorização sem parar e tentar adivinhar o código.">Anyone could request authorization nonstop and try to guess the code.</td><td class="ds" data-pt="Há limite por hora e por dia.">There is an hourly and a daily limit.</td></tr>
+        </tbody>
+    </table></div>
+
+    <h3 class="sec-h3" data-pt="Outros testes, em sistemas meus">Other tests, on my own systems</h3>
+    <div class="jobs">
+      <article class="job">
+        <span class="when num" data-pt="dez 2026">Dec 2026</span>
+        <div>
+          <span class="role" data-pt="Engenharia reversa em laboratório">Reverse engineering in a lab</span>
+          <span class="ds" data-pt="Seis programas de treino meus, cada um escondendo uma senha de um jeito. Cinco entregaram a senha só com a leitura do arquivo, com Ghidra e as ferramentas do Go. O SHA-256 de senha longa resistiu.">Six training programs of my own, each hiding a password in a different way. Five gave it up just from reading the file, with Ghidra and the Go tools. SHA-256 of a long password held.</span>
+        </div>
+      </article>
+      <article class="job">
+        <span class="when num" data-pt="dez 2026">Dec 2026</span>
+        <div>
+          <span class="role" data-pt="Checagem dos modelos baixados">Check on downloaded models</span>
+          <span class="ds" data-pt="72 arquivos GGUF lidos, nenhum com gatilho escondido no molde de conversa. A checagem não cobre os pesos.">72 GGUF files read, none with a hidden trigger in the chat template. The check does not cover the weights.</span>
+        </div>
+      </article>
+      <article class="job">
+        <span class="when num" data-pt="abr 2026">Apr 2026</span>
+        <div>
+          <span class="role" data-pt="Teste de invasão do Capturador Smiles">Penetration test on Capturador Smiles</span>
+          <span class="ds" data-pt="Subagentes do Claude Code atacaram a extensão em paralelo: senha mestre, cofre, tela e abas simultâneas. Saíram 19 correções, com testes de regressão.">Claude Code subagents attacked the extension in parallel: master password, vault, interface and simultaneous tabs. It led to 19 fixes, with regression tests.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="section" id="sites" aria-labelledby="sitesTitle">
     <div class="section-head">
       <h2 id="sitesTitle" data-pt="Sites">Sites</h2>
@@ -349,6 +419,7 @@
       <div class="stack-rows">
         <div><span data-pt="Fluxo com IA">AI workflow</span><span data-pt="Claude Code com subagentes, hooks, skills e MCP; graphify; Obsidian">Claude Code with subagents, hooks, skills and MCP; graphify; Obsidian</span></div>
         <div><span data-pt="IA e voz">AI and voice</span><span>Claude Code, Claude API, GPT-4.1, ElevenLabs, Millis AI, Whisper</span></div>
+        <div><span data-pt="IA local e segurança">Local AI and security</span><span data-pt="llama.cpp, llama-swap, modelos abertos e abliterados, Ghidra">llama.cpp, llama-swap, open and abliterated models, Ghidra</span></div>
         <div><span data-pt="Automação">Automation</span><span data-pt="Playwright, n8n, extensões do Chrome">Playwright, n8n, Chrome extensions</span></div>
         <div><span data-pt="Stealth e anti-bot">Stealth and anti-bot</span><span data-pt="Playwright-extra com Stealth, Patchright, CloakBrowser, Chrome real por CDP, Dolphin Anty, Proxyman">Playwright-extra with Stealth, Patchright, CloakBrowser, real Chrome over CDP, Dolphin Anty, Proxyman</span></div>
         <div><span data-pt="Backend e dados">Backend and data</span><span>Python, Node.js, PHP, PostgreSQL, Docker</span></div>
@@ -448,7 +519,7 @@
     function mark(id){
       links.forEach(function(l){ var on=l.dataset.sec===id; l.classList.toggle('on', on); if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current'); });
     }
-    var ids=['top','sistemas','projetos','voz','sites','experiencia','sobre','contato'];
+    var ids=['top','sistemas','projetos','voz','seguranca','sites','experiencia','sobre','contato'];
     function onScroll(){
       var y=window.innerHeight*0.35, best='top';
       if(Date.now()<lock) return;
