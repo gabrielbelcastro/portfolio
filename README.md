@@ -23,6 +23,8 @@ Design: résumé-first, light and quiet (Geist and Geist Mono, near-white backgr
 ## Images
 Pages load the `.webp` files in `screenshots/`. The `.jpg` next to each one is the source, and the social preview tags (`og:image`) keep using JPG.
 
+Below 640 px the home page swaps each screenshot for a tighter `*-celular.webp` crop and folds the details behind the `.mais` buttons (`painel.css`). On wider screens, or without JavaScript, everything stays visible.
+
 ## Links out
 - Domus dashboard demo (fictitious data): https://domuspi.com.br/demonstracao.html
 - Domus website: https://domuspi.com.br/servicos.html
