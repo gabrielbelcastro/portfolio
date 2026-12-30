@@ -1,0 +1,34 @@
+/* Faixa e diálogo comuns às reproduções. Visual do portfólio, isolado do visual de cada site. */
+:root{--demo-h:44px}
+html{scroll-padding-top:calc(var(--demo-h) + 76px)}
+body{padding-top:var(--demo-h)!important}
+body header.fixed,body .navbar,body #root [role="dialog"].fixed{top:var(--demo-h)}
+/* O recuo da âncora já vem do scroll-padding acima; o do site somaria duas vezes. */
+#root .scroll-mt-24{scroll-margin-top:0}
+#demo-faixa,#demo-dialogo{font-family:"Inter","Segoe UI",system-ui,sans-serif;letter-spacing:normal;-webkit-font-smoothing:antialiased}
+#demo-faixa{position:fixed;inset:0 0 auto 0;height:var(--demo-h);z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;background:#0b151b;border-bottom:1px solid #2d3d47;color:#c3ced5;font-size:13.5px;line-height:1.3}
+#demo-faixa p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#demo-faixa .demo-curto{display:none}
+#demo-faixa a{flex:none;display:inline-flex;align-items:center;gap:7px;height:100%;color:#e9c176;font-weight:600;text-decoration:none}
+#demo-faixa a:hover{text-decoration:underline;text-underline-offset:4px}
+#demo-faixa a:focus-visible,#demo-dialogo button:focus-visible{outline:2px solid #e9c176;outline-offset:3px}
+#demo-faixa a:focus-visible{outline-offset:-3px}
+#demo-faixa svg{width:15px;height:15px}
+@media (max-width:860px){
+  #demo-faixa{padding:0 16px;font-size:13px}
+  #demo-faixa .demo-longo{display:none}
+  #demo-faixa .demo-curto{display:block}
+}
+@media (max-width:380px){#demo-faixa{padding:0 12px;gap:10px;font-size:12px}}
+#demo-dialogo{margin:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:26px;overflow:auto;border:1px solid #2d3d47;border-radius:14px;background:#101d25;color:#e7eef3;font-size:15px;line-height:1.55;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+#demo-dialogo::backdrop{background:rgba(4,9,12,.72)}
+#demo-dialogo h2{margin:0;font-family:inherit;font-size:19px;line-height:1.3;font-weight:650;color:#e7eef3;text-wrap:balance}
+#demo-dialogo p{margin:8px 0 0;color:#c3ced5}
+#demo-dialogo .demo-balao{margin:16px 0 0;padding:14px 16px;border-radius:12px 12px 2px 12px;background:#12382f;color:#e7eef3;white-space:pre-wrap;overflow-wrap:anywhere}
+#demo-dialogo .demo-balao strong{font-weight:700}
+#demo-dialogo .demo-balao + p{margin-top:16px}
+#demo-dialogo button{display:block;margin:22px 0 0 auto;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:#e9c176;color:#2d2000;font:inherit;font-weight:650;cursor:pointer}
+#demo-dialogo button:hover{background:#f1cf8d}
+@media (prefers-reduced-motion:no-preference){#demo-dialogo[open]{animation:demo-entra .18s ease-out}}
+@keyframes demo-entra{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -16,6 +16,7 @@ Design: résumé-first, light and quiet (Geist and Geist Mono, near-white backgr
 - `privacidade.html`: what the visit measurement collects, for how long and how to refuse it. Linked from every footer.
 - `medicao.js`: visit measurement (Microsoft Clarity, no cookies). Runs only on the canonical address. A new page needs this script in the head and the privacy link in the footer.
 - `404.html`: not-found page, bilingual, with a link back home (GitHub Pages serves it).
+- `demos/`: replicas of client sites whose original addresses were retired (Renda Aérea, Apple House, Turistaê, Viajá). Sample contacts, nothing is sent, `noindex`, no measurement script and no line in the sitemap. Generated files: do not edit by hand.
 - `sitemap.xml` and `robots.txt`: a new page needs a line in the sitemap.
 - `favicon.svg`: icon used by every page.
 
@@ -25,7 +26,7 @@ Pages load the `.webp` files in `screenshots/`. The `.jpg` next to each one is t
 ## Links out
 - Domus dashboard demo (fictitious data): https://domuspi.com.br/demonstracao.html
 - Domus website: https://domuspi.com.br/servicos.html
-- Capturador Smiles on the Chrome Web Store, labsaero.com, rendaaerea.com.br, houseacessoriosmcz.com.br, LinkedIn, GitHub
+- Capturador Smiles on the Chrome Web Store, labsaero.com, LinkedIn, GitHub
 
 ## i18n rule
 Elements with `data-pt` hold text only (the script swaps `textContent`), never child elements.
